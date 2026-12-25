@@ -46,16 +46,19 @@ siguientes fases.
 
 ## Compilar e instalar
 
-1. Sube el repo a GitHub y ejecuta el workflow **Package IPA** (Actions →
-   Package IPA → Run workflow).
-2. Al terminar, descarga el artefacto **OneStateRP-ModMenu-IPA** (y la dylib
-   suelta en **OneStateMenu-dylib-final**).
+Repositorio: https://github.com/axelmunoz106-prog/OneStateModMenu-ios (público,
+porque Actions en un repo privado de esta cuenta está bloqueado por facturación).
+
+1. Entra en Actions → **Package IPA** → **Run workflow**.
+2. Al terminar (~6 min), descarga el artefacto **OneStateRP-ModMenu-IPA** (el IPA
+   ya con la dylib dentro) y la dylib suelta en **OneStateMenu-dylib-final**.
 3. Instala el IPA con TrollStore, ESign, Sideloader o AltStore. El IPA original
    está desencriptado y sin firmar, así que la herramienta de instalación debe
    volver a firmarlo.
 
 Para solo compilar la dylib: ejecuta **Build dylib** y descarga
-**OneStateMenu-dylib**.
+**OneStateMenu-dylib** (compila en Linux con clang + SDK de iPhoneOS de
+theos/sdks; una pasada tarda ~20 s).
 
 ## Notas técnicas
 
