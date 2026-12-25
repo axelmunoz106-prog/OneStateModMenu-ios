@@ -1,5 +1,6 @@
 name: Build dylib
 
+# Compila OneStateMenu.dylib contra el SDK de iPhoneOS y la publica como artefacto.
 on:
   push:
     paths:
