@@ -519,8 +519,8 @@ static void OSResolveRigidbody(void) {
         NSLog(@"[OneState] Mundo: no se encontró componente para %s", label);
         return;
     }
-    for (NSValue *value in objects) {
-        void *object = value.pointerValue;
+    for (NSValue *entry in objects) {
+        void *object = entry.pointerValue;
         void *klass = os_il2cpp_object_class(object);
         if (!klass) continue;
         long offset = OSFindTypedField(klass, fieldNames, "System.Single");
