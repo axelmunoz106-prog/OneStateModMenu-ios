@@ -372,13 +372,32 @@ static void *OSFindBone(void *root, const char *const *names) {
     self.localTeam = localTeam;
     self.localPlayer = localPlayer;
 
+    // Si no hay componentes de juego enumerables (el juego es ECS y sus datos
+    // viven en datagramas), se usan los objetos de la escena por su nombre.
+    if (found.count == 0) {
+        NSMutableArray<OSWorldEntity *> *byName = [NSMutableArray array];
+        [byName addObjectsFromArray:[self entitiesFromTransformsWithKeywords:@[@"ped", @"player"]
+                                                                    isPlayer:YES limit:64]];
+        [byName addObjectsFromArray:[self entitiesFromTransformsWithKeywords:@[@"vehicle", @"car", @"moto", @"bike", @"truck"]
+                                                                    isPlayer:NO limit:64]];
+        if (byName.count > 0) {
+            self.entities = byName;
+            static BOOL logged = NO;
+            if (!logged) {
+                logged = YES;
+                NSLog(@"[OneState] Mundo: %lu entidades por nombre de objeto (sin clases de juego)",
+                      (unsigned long)byName.count);
+            }
+        }
+    }
+
     // Si ninguna entidad de jugador se marca como local, se toma la más
     // cercana a la cámara como jugador local.
-    if (!self.localPlayer && found.count > 0) {
+    if (!self.localPlayer && self.entities.count > 0) {
         OSVec3 cameraPosition = [self cameraPosition];
         OSWorldEntity *nearest = nil;
         float bestDistance = FLT_MAX;
-        for (OSWorldEntity *entity in found) {
+        for (OSWorldEntity *entity in self.entities) {
             if (!entity.isPlayer) continue;
             OSVec3 position = [self positionOf:entity];
             float dx = position.x - cameraPosition.x;
@@ -399,6 +418,28 @@ static void *OSFindBone(void *root, const char *const *names) {
             }
         }
     }
+}
+
+- (NSArray<OSWorldEntity *> *)entitiesFromTransformsWithKeywords:(NSArray<NSString *> *)keywords
+                                                        isPlayer:(BOOL)isPlayer
+                                                           limit:(NSInteger)limit {
+    NSArray<NSValue *> *transforms = [self transformsWithNamesContaining:keywords limit:limit];
+    NSMutableArray<OSWorldEntity *> *result = [NSMutableArray arrayWithCapacity:transforms.count];
+    for (NSValue *value in transforms) {
+        void *transform = value.pointerValue;
+        if (!transform) continue;
+        OSWorldEntity *entity = [OSWorldEntity new];
+        entity.object = transform;
+        entity.transform = transform;
+        entity.isPlayer = isPlayer;
+        NSString *name = gGetObjectName ? OSReadManagedString(gGetObjectName(transform)) : nil;
+        if (name.length > 0) {
+            entity.hasName = YES;
+            entity.name = name;
+        }
+        [result addObject:entity];
+    }
+    return result;
 }
 
 #pragma mark - Cámara y proyección
