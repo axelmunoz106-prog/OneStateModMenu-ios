@@ -62,7 +62,18 @@ bool resolveApi(void) {
 
     gApi.ready = gApi.domain_get && gApi.domain_get_assemblies && gApi.assembly_get_image &&
                  gApi.class_from_name && gApi.class_get_field_from_name && gApi.field_get_offset &&
-                 gApi.class_get_method_from_name && gApi.resolve_icall && gApi.class_get_name;
+                 gApi.class_get_method_from_name && gApi.class_get_name;
+    if (!gApi.ready) {
+        static bool logged = false;
+        if (!logged) {
+            logged = true;
+            NSLog(@"[OneState] il2cpp símbolos: domain=%d assemblies=%d image=%d class=%d field=%d offset=%d method=%d icall=%d name=%d",
+                  gApi.domain_get != NULL, gApi.domain_get_assemblies != NULL, gApi.assembly_get_image != NULL,
+                  gApi.class_from_name != NULL, gApi.class_get_field_from_name != NULL,
+                  gApi.field_get_offset != NULL, gApi.class_get_method_from_name != NULL,
+                  gApi.resolve_icall != NULL, gApi.class_get_name != NULL);
+        }
+    }
     return gApi.ready;
 }
 
@@ -135,11 +146,30 @@ extern "C" void *os_il2cpp_class_from_name(const char *namespaze, const char *na
 extern "C" void *os_il2cpp_class_any_namespace(const char *name) {
     if (!resolveApi() || !name) return NULL;
 
-    // Primero con espacio de nombres vacío, que es donde suelen estar las clases del juego.
-    void *klass = os_il2cpp_class_from_name("", name);
-    if (klass) return klass;
+    // Un candidato puede venir como "Espacio.Nombre|Clase" desde GameNames.h.
+    const char *bar = strchr(name, '|');
+    if (bar) {
+        char ns[320];
+        size_t len = (size_t)(bar - name);
+        if (len >= sizeof(ns)) len = sizeof(ns) - 1;
+        memcpy(ns, name, len);
+        ns[len] = '\0';
+        return os_il2cpp_class_from_name(ns, bar + 1);
+    }
 
-    // Después recorriendo todas las clases de cada imagen.
+    // Las clases de Unity y de sistema viven en estos espacios de nombres.
+    static const char *const namespaces[] = {
+        "", "UnityEngine", "UnityEngine.Rendering", "UnityEngine.Rendering.Universal",
+        "UnityEngine.UI", "UnityEngine.Events", "UnityEngine.SceneManagement",
+        "UnityEngine.TextCore.Text", "System", "System.Collections",
+        "System.Collections.Generic", "TMPro", NULL
+    };
+    for (int i = 0; namespaces[i]; i++) {
+        void *klass = os_il2cpp_class_from_name(namespaces[i], name);
+        if (klass) return klass;
+    }
+
+    // Como último recurso, recorrer todas las clases de cada imagen.
     if (!gApi.image_get_class_count || !gApi.image_get_class) return NULL;
     size_t count = 0;
     void **images = assemblyImages(&count);

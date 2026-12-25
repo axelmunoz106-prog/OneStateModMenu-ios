@@ -1,5 +1,7 @@
 #import "OSMenuWindow.h"
 #import "OSAimbot.h"
+#import "OSActions.h"
+#import "OSControls.h"
 #import "OSESP.h"
 #import "OSMenuViewController.h"
 #import "OSMods.h"
@@ -10,6 +12,7 @@
 @property (nonatomic, strong) UIButton *bubbleButton;
 @property (nonatomic, strong) OSMenuViewController *menu;
 @property (nonatomic, strong) UIView *panelContainer;
+@property (nonatomic, strong) NSMutableDictionary<NSString *, OSControlListView *> *categoryWindows;
 @property (nonatomic, assign) BOOL panelVisible;
 @property (nonatomic, assign) BOOL overlayHidden;
 @property (nonatomic, assign) BOOL appearanceObserved;
@@ -43,6 +46,13 @@
     [[OSMods shared] start];
     [[OSSJobs shared] start];
 
+    if (!self.categoryWindows) {
+        self.categoryWindows = [NSMutableDictionary dictionary];
+        [OSControlListView setExtraSectionsProvider:^NSArray<OSSection *> *(NSString *tabKey) {
+            return OSDynamicSectionsForTab(tabKey);
+        }];
+    }
+
     if (!self.bubbleButton) {
         UIButton *button = [UIButton buttonWithType:UIButtonTypeCustom];
         button.frame = CGRectMake(0, 0, 56, 56);
@@ -73,6 +83,9 @@
         __weak OSMenuWindow *weakSelf = self;
         self.menu.onClose = ^{
             [weakSelf setPanelVisible:NO animated:YES];
+        };
+        self.menu.onOpenTab = ^(OSTab *tab) {
+            [weakSelf openTab:tab];
         };
         [self.rootViewController addChildViewController:self.menu];
         UIView *panel = self.menu.view;
@@ -122,8 +135,66 @@
                             [key isEqualToString:@"menu.accent"] || [key isEqualToString:@"*"]) {
                             [weakSelf applyMenuAppearance];
                         }
+                        if ([key isEqualToString:@"menu.accent"] || [key isEqualToString:@"*"]) {
+                            for (OSControlListView *window in weakSelf.categoryWindows.allValues) {
+                                [window reloadValues];
+                            }
+                        }
                     }];
     }
+}
+
+#pragma mark - Ventanas de categoría
+
+- (void)openTab:(OSTab *)tab {
+    if (!tab || !self.rootViewController) return;
+    UIView *rootView = self.rootViewController.view;
+    OSControlListView *window = self.categoryWindows[tab.key];
+    if (!window) {
+        window = [[OSControlListView alloc] initWithTab:tab];
+        __weak OSMenuWindow *weakSelf = self;
+        window.onClose = ^{
+            [weakSelf closeTabWithKey:tab.key];
+        };
+        window.onAction = ^(OSRow *row) {
+            [OSActions performRow:row
+                        presenter:weakSelf.rootViewController
+                       completion:^(NSString *message) {
+                [weakSelf showToast:message];
+                for (OSControlListView *open in weakSelf.categoryWindows.allValues) {
+                    [open reloadValues];
+                }
+            }];
+        };
+        self.categoryWindows[tab.key] = window;
+        [rootView addSubview:window];
+        [window restorePositionInBounds:rootView.bounds];
+        window.alpha = 0.0;
+        [UIView animateWithDuration:0.18 animations:^{
+            window.alpha = 1.0;
+        }];
+    } else {
+        [window.superview bringSubviewToFront:window];
+        [window reloadValues];
+    }
+    [self showToast:[NSString stringWithFormat:@"%@ abierto", tab.title]];
+}
+
+- (void)closeTabWithKey:(NSString *)key {
+    OSControlListView *window = self.categoryWindows[key];
+    if (!window) return;
+    [self.categoryWindows removeObjectForKey:key];
+    [UIView animateWithDuration:0.15 animations:^{
+        window.alpha = 0.0;
+    } completion:^(BOOL finished) {
+        [window removeFromSuperview];
+    }];
+}
+
+- (void)showToast:(NSString *)message {
+    if (message.length == 0) return;
+    NSLog(@"[OneState] %@", message);
+    [self.menu showToast:message];
 }
 
 - (void)layoutSubviews {
@@ -253,9 +324,15 @@
     if (self.overlayHidden) {
         self.bubbleButton.hidden = YES;
         self.panelContainer.hidden = YES;
+        for (OSControlListView *window in self.categoryWindows.allValues) {
+            window.hidden = YES;
+        }
     } else {
         self.bubbleButton.hidden = NO;
         self.panelContainer.hidden = !self.panelVisible;
+        for (OSControlListView *window in self.categoryWindows.allValues) {
+            window.hidden = NO;
+        }
     }
 }
 

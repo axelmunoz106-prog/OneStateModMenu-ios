@@ -1,15 +1,18 @@
 #import <UIKit/UIKit.h>
 
+#import "OSSchema.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-/// Panel principal del mod menu: cabecera, buscador, pestañas y lista de ajustes.
+/// Inicio del menú: rejilla de categorías que abren cada una su propia ventana
+/// y buscador de funciones.
 @interface OSMenuViewController : UIViewController
 
-/// Se llama al pulsar la X; el propietario decide si minimiza a la burbuja.
 @property (nonatomic, copy, nullable) void (^onClose)(void);
+@property (nonatomic, copy, nullable) void (^onOpenTab)(OSTab *tab);
 
-/// Vuelve a leer los ajustes y repinta el panel.
 - (void)reloadFromSettings;
+- (void)showToast:(NSString *)text;
 
 @end
 
