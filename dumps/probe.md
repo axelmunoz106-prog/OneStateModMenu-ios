@@ -701,6 +701,566 @@
 - campos: private static int _animatorPropertyHash @0x0, private Animator animator @0x20, private bool _locked @0x28
 - métodos: get_State/0, EnableAnimator/0, DisableAnimator/0, DisableAnimatorEvent/0, .ctor/0, .cctor/0
 
+## Clases clave del controlador de personaje y vehículos (Lightbug, ruedas, cámara)
+
+### `dev.Scripts.GUI.GuiElements.ColorPickers|ColorWheelCore` · base `MonoBehaviour, IPointerDownHandler, IEventSystemHandler, IDragHandler`
+- campos: private Transform wheelHandle @0x20, private float minDistance @0x28, private float maxDistance @0x2C, public Action<float> HueChanged @0x30, private float _currentAngle @0x38, private RectTransform _rectTransform @0x40, private Texture2D _originalTexture @0x48, private RawImage _rawImage @0x50
+- métodos: get_HandleOffset/0, SetHue/1, Awake/0, Update/0, CutTextureToRange/0, ApplyValue/1, OnDrag/1, OnPointerDown/1, GetRelativeMousePosition/1, GetAngle/1, .ctor/0
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.UnityComponents.VehicleWheel|WheelViewVisualHelper` · base `MonoBehaviour`
+- campos: public ColorItem[] RimsRecolorItems @0x20, public Renderer ShadowCaster @0x28, public List<Material> AllClonedMaterials @0x30, public List<Material> TargetMaterials @0x38
+- métodos: OnDestroy/0, Clear/0, .ctor/0
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Systems.VehicleWheel|VehicleViewInitWheelsAngularVelocitySystem` · base `IDirect`
+- campos: private World <World>k__BackingField @0x10, private Filter _filter @0x18, private readonly Stash<VehicleViewSubStepData> _vehicleViewSubStepData @0x20, private readonly TagStash _vehicleViewInitWheelsAngularVelocity @0x28, private readonly Stash<VehicleViewWheels> _vehicleViewWheels @0x30, private readonly Stash<WheelViewHit> _wheelViewHit @0x38, private readonly NanoProfilerSystemUpdateMiddleware __updateMiddleware0 @0x40
+- métodos: get_World/0, set_World/1, IsEnabled/0, OnAwake/0, OnUpdate/1, TryInitWheelAngularVelocity/2, Dispose/0, .ctor/1, CallAwake/0, CallUpdate/1, CallDispose/0
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Systems.VehicleWheel|WheelSkidmarksCleanupSystem` · base `IDirect, IInjectable`
+- campos: private SkidServiceSystem _skidService @0x10, private World <World>k__BackingField @0x18, private readonly Stash<GameLoopStateUpdated> _gameLoopStateUpdated @0x20, private readonly NanoProfilerSystemUpdateMiddleware __updateMiddleware0 @0x28
+- métodos: get_World/0, set_World/1, IsEnabled/0, OnAwake/0, Dispose/0, OnUpdate/1, Inject/1, .ctor/1, CallAwake/0, CallUpdate/1, CallDispose/0
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Systems.VehicleWheel|WheelViewCustomInstantiateSystem` · base `IDirect`
+- campos: private Filter _filter @0x10, private World <World>k__BackingField @0x18, private readonly Stash<WheelViewVisualRoot> _wheelViewVisualRoot @0x20, private readonly Stash<WheelViewVisualCustomSet> _wheelViewVisualCustomSet @0x28, private readonly Stash<WheelViewVisualDefaultSetState> _wheelViewVisualDefaultSetState @0x30, private readonly Stash<WheelViewCustomAssetRequest> _wheelViewCustomAssetRequest @0x38, private readonly TagStash _wheelViewVisualColorRefresh @0x40, private readonly Stash<WheelCustomId> _wheelCustomId @0x48, private readonly TagStash _wheelViewCustomInstantiateRequest @0x50, private readonly NanoProfilerSystemUpdateMiddleware __updateMiddleware0 @0x58
+- métodos: get_World/0, set_World/1, IsEnabled/0, OnAwake/0, OnUpdate/1, Dispose/0, .ctor/1, CallAwake/0, CallUpdate/1, CallDispose/0
+
+### `|WheelViewPrePhysicsSystem.PrepareInitialData` · base `IJobFor`
+- campos: public NativeArray<Entity> entities @0x0, public NativeStash<WheelViewHit> wheelViewHit @0x10, public NativeStash<WheelViewSteerAngle> wheelViewSteerAngle @0x50, public NativeArray<RaycastCommand> raycastCommands @0x90, public int layersMask @0xA0
+- métodos: Execute/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Systems.VehicleWheel|WheelViewPrePhysicsSystem` · base `IDirect, IInjectable`
+- campos: private PhysicsMaterialMapSystem _physicsMaterialMap @0x10, private VehiclePhysicsParams _vehiclePhysicsParams @0x18, private VehicleStaticDataStorageSystem _vehicleStaticDataStorageSystem @0x20, private World <World>k__BackingField @0x28, private Filter _filter @0x30, private NativeList<Entity> _entities @0x38, private readonly Stash<WheelView> _wheelView @0x40, private readonly Stash<WheelViewHit> _wheelViewHit @0x48, private readonly Stash<WheelViewGroundParams> _wheelViewGroundParams @0x50, private readonly Stash<WheelViewSteerAngle> _wheelViewSteerAngle @0x58, private readonly Stash<WheelViewVehicleViewLink> _wheelViewVehicleViewLink @0x60, private readonly Stash<VehicleViewInternals> _vehicleViewInternals @0x68, private readonly Stash<UnityColliders> _unityColliders @0x70, private readonly TagStash _vehicleViewPartBroken @0x78, private readonly Stash<WheelViewFrontAxle> _wheelViewFrontAxle @0x80, private readonly Stash<WheelViewRearAxle> _wheelViewRearAxle @0x88, private readonly Stash<Model> _model @0x90, private readonly NanoProfilerSystemUpdateMiddleware __updateMiddleware0 @0x98
+- métodos: get_World/0, set_World/1, IsEnabled/0, OnAwake/0, OnUpdate/1, GetTireLoadScale/1, IsOwnCollider/2, Dispose/0, Inject/1, .ctor/1, CallAwake/0, CallUpdate/1, CallDispose/0
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Systems.VehicleWheel|WheelViewPreviousSuspensionLength` · base `IDataComponent, IComponent`
+- campos: public float Value @0x0
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Systems.VehicleWheel|WheelViewStorage` · base `IDirect`
+- campos: private World <World>k__BackingField @0x10, private readonly Stash<WheelViewVisualRoot> _wheelViewVisualRoot @0x18, private readonly Stash<WheelViewCustomAssetRequest> _wheelViewCustomAssetRequest @0x20, private readonly TagStash _wheelViewCustomInstantiateRequest @0x28
+- métodos: get_World/0, set_World/1, OnAwake/0, DestroyCustomWheel/1, Dispose/0, .ctor/1, CallAwake/0, CallDispose/0
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Systems.VehicleWheel|WheelViewVisualColorRefreshSystem` · base `IDirect`
+- campos: private World <World>k__BackingField @0x10, private Filter _filter @0x18, private readonly int COLOR_PROPERTY @0x20, private readonly List<Material> _tmpMaterials @0x28, private readonly Stash<WheelCustomId> _wheelCustomId @0x30, private readonly Stash<WheelViewVisualRoot> _wheelViewVisualRoot @0x38, private readonly Stash<WheelViewVisualColor> _wheelViewVisualColor @0x40, private readonly TagStash _wheelViewVisualColorRefresh @0x48, private readonly Stash<WheelViewVehicleViewLink> _wheelViewVehicleViewLink @0x50, private readonly Stash<Model> _model @0x58, private readonly NanoProfilerSystemUpdateMiddleware __updateMiddleware0 @0x60
+- métodos: get_World/0, set_World/1, IsEnabled/0, OnAwake/0, OnUpdate/1, Dispose/0, ApplyColor/2, .ctor/1, CallAwake/0, CallUpdate/1, CallDispose/0
+
+### `|WheelViewVisualCustomSetSystem.` · base `-`
+- campos: public static readonly WheelViewVisualCustomSetSystem.<>c <>9 @0x0, public static Action<object, Entity, AssetRequest<GameObject>> <>9__8_0 @0x8
+- métodos: .cctor/0, .ctor/0, <OnUpdate>b__8_0/3
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Systems.VehicleWheel|WheelViewVisualCustomSetSystem` · base `IDirect, IInjectable`
+- campos: private WheelViewStorage _wheelViewStorage @0x10, private Filter _filter @0x18, private World <World>k__BackingField @0x20, private readonly Stash<WheelViewVisualRoot> _wheelViewVisualRoot @0x28, private readonly Stash<WheelViewVisualCustomSet> _wheelViewVisualCustomSet @0x30, private readonly Stash<WheelViewVisualDefaultSetState> _wheelViewVisualDefaultSetState @0x38, private readonly Stash<WheelViewCustomAssetRequest> _wheelViewCustomAssetRequest @0x40, private readonly TagStash _wheelViewVisualColorRefresh @0x48, private readonly Stash<WheelCustomId> _wheelCustomId @0x50, private readonly TagStash _wheelViewCustomInstantiateRequest @0x58, private readonly NanoProfilerSystemUpdateMiddleware __updateMiddleware0 @0x60
+- métodos: get_World/0, set_World/1, IsEnabled/0, OnAwake/0, OnUpdate/1, Dispose/0, Inject/1, .ctor/1, CallAwake/0, CallUpdate/1, CallDispose/0
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Systems.VehicleWheel|WheelViewVisualDefaultSetStateSystem` · base `IDirect`
+- campos: private World <World>k__BackingField @0x10, private Filter _filter @0x18, private readonly Stash<WheelViewVisualRoot> _wheelViewVisualRoot @0x20, private readonly Stash<WheelViewVisualDefaultSetState> _wheelViewVisualDefaultSetState @0x28, private readonly TagStash _wheelViewVisualColorRefresh @0x30, private readonly NanoProfilerSystemUpdateMiddleware __updateMiddleware0 @0x38
+- métodos: get_World/0, set_World/1, IsEnabled/0, OnAwake/0, OnUpdate/1, Dispose/0, .ctor/1, CallAwake/0, CallUpdate/1, CallDispose/0
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Systems.VehicleWheel|WheelViewVisualEffectsSystem` · base `IDirect, IInjectable`
+- campos: private SmokeService _smokeService @0x10, private SkidServiceSystem _skidService @0x18, private BrokenWheelVfxOverrides _brokenWheelVfxOverrides @0x20, private World <World>k__BackingField @0x28, private Filter _filter @0x30, private Filter _smokeFilter @0x38, private Filter _sparksBrokenWheelFilter @0x40, private bool _isWheelSmoke @0x48, private bool _isBrokenWheelSparksEnabled @0x49, private readonly Stash<WheelView> _wheelView @0x50, private readonly Stash<WheelViewHit> _wheelViewHit @0x58, private readonly Stash<WheelViewGroundParams> _wheelViewGroundParams @0x60, private readonly Stash<WheelViewSkidmark> _wheelViewSkidmark @0x68, private readonly Stash<WheelSmoke> _wheelSmoke @0x70, private readonly Stash<SparksBrokenWheel> _sparksBrokenWheel @0x78, private readonly TagStash _vehicleViewPartBroken @0x80, private readonly Stash<WheelViewTires> _wheelViewTires @0x88, private readonly NanoProfilerSystemUpdateMiddleware __updateMiddleware0 @0x90
+- métodos: get_World/0, set_World/1, IsEnabled/0, OnAwake/0, OnUpdate/1, Dispose/0, Inject/1, .ctor/1, CallAwake/0, CallUpdate/1, CallDispose/0
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Systems.VehicleWheel|WheelViewVisualsSystem` · base `IDirect`
+- campos: private World <World>k__BackingField @0x10, private Filter _filter @0x18, private readonly Stash<WheelViewHit> _wheelViewHit @0x20, private readonly Stash<WheelViewVisualRoot> _wheelViewVisualRoot @0x28, private readonly Stash<WheelView> _wheelView @0x30, private readonly NanoProfilerSystemUpdateMiddleware __updateMiddleware0 @0x38
+- métodos: get_World/0, set_World/1, IsEnabled/0, OnAwake/0, OnUpdate/1, Dispose/0, .ctor/1, CallAwake/0, CallUpdate/1, CallDispose/0
+
+### `|VehicleBodyPhysicsSystem.ProcessWheelsJob.WheelStep` · base `-`
+- campos: public float3 Up @0x0, public float3 Right @0xC, public float3 Forward @0x18, public float3 Point @0x24
+
+### `|VehicleBodyPhysicsSystem.ProcessWheelsJob` · base `IJobFor`
+- campos: public NativeFilter entities @0x0, public NativeStash<VehicleViewSubStepData> vehicleViewSubStepData @0x38, public NativeStash<VehicleViewWheelsIdsUnsafe> vehicleViewWheelsIds @0x78, public NativeStash<WheelViewHit> wheelViewHit @0xB8, public NativeStash<WheelViewTorque> wheelViewTorque @0xF8, public float deltaTime @0x138, public float3 gravity @0x13C, public float airDensity @0x148, public float holdStiffnessFactor @0x14C, public float holdBlendSpeed @0x150, public float holdRelaxDistance @0x154
+- métodos: Execute/1, InitializeSubStepData/1, AdvanceSubStep/2, GetPointVelocity/2, AddForce/2, AddForceAtPosition/3, ComputeHoldForce/6, ResolveLateralFriction/8, ResolveStaticFriction/4, CalculateFriction/28
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Systems.VehicleBody|VehicleViewSetCustomWheelsSystem` · base `IDirect, IInjectable`
+- campos: private AddressableLocator _locator @0x10, private LabelHashCache _labelHash @0x18, private World <World>k__BackingField @0x20, private Filter _filter @0x28, private readonly Stash<VehicleViewWheels> _vehicleViewWheels @0x30, private readonly Stash<VehicleViewSetCustomWheels> _vehicleViewSetCustomWheels @0x38, private readonly Stash<WheelViewVisualCustomSet> _wheelViewVisualCustomSet @0x40, private readonly NanoProfilerSystemUpdateMiddleware __updateMiddleware0 @0x48
+- métodos: get_World/0, set_World/1, IsEnabled/0, OnAwake/0, OnUpdate/1, Dispose/0, Inject/1, .ctor/1, CallAwake/0, CallUpdate/1, CallDispose/0
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Systems.VehicleBody|VehicleViewSteeringWheelSystem` · base `IDirect, IInjectable`
+- campos: private World <World>k__BackingField @0x10, private Filter _filter @0x18, private VehicleStaticDataStorageSystem _vehicleStaticDataStorageSystem @0x20, private VehicleViewUtility _vehicleViewUtility @0x28, private readonly Stash<VehicleViewSteeringWheel> _vehicleViewSteeringWheel @0x30, private readonly Stash<VehicleViewWheels> _vehicleViewWheels @0x38, private readonly Stash<Model> _model @0x40, private readonly Stash<VehicleBehaviourBike> _vehicleBehaviourBike @0x48, private readonly Stash<UnityRigidbody> _unityRigidbody @0x50, private readonly NanoProfilerSystemUpdateMiddleware __updateMiddleware0 @0x58
+- métodos: get_World/0, set_World/1, IsEnabled/0, OnAwake/0, OnUpdate/1, Dispose/0, Inject/1, .ctor/1, CallAwake/0, CallUpdate/1, CallDispose/0
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Systems.VehicleBody|VehicleViewWheelsColorSystem` · base `IDirect`
+- campos: private World <World>k__BackingField @0x10, private Filter _filter @0x18, private readonly Stash<VehicleViewWheels> _vehicleViewWheels @0x20, private readonly Stash<VehicleViewWheelsColorSet> _vehicleViewWheelsColorSet @0x28, private readonly Stash<WheelViewVisualColor> _wheelViewVisualColor @0x30, private readonly TagStash _wheelViewVisualColorRefresh @0x38, private readonly NanoProfilerSystemUpdateMiddleware __updateMiddleware0 @0x40
+- métodos: get_World/0, set_World/1, IsEnabled/0, OnAwake/0, OnUpdate/1, Dispose/0, .ctor/1, CallAwake/0, CallUpdate/1, CallDispose/0
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Systems.VehicleBody|VehicleViewWheelSoundPlaySystem` · base `IInjectable, IDirect`
+- campos: private ClientConfig _clientConfig @0x10, private SoundFmodPriorityService _soundFmodPriorityService @0x18, private Filter _filter @0x20, private IntHashSet _groundOccurenceBuffer @0x28, private World <World>k__BackingField @0x30, private readonly Stash<VehicleViewWheelSoundLinks> _vehicleViewWheelSoundLinks @0x38, private readonly TagStash _vehicleViewWheelSoundPlaying @0x40, private readonly Stash<VehicleView> _vehicleView @0x48, private readonly TagStash _vehicleViewSoundAudible @0x50, private readonly Stash<UnityRigidbody> _unityRigidbody @0x58, private readonly Stash<UnityTransform> _unityTransform @0x60, private readonly Stash<VehicleViewSpeed> _vehicleViewSpeed @0x68, private readonly Stash<VehicleViewWheels> _vehicleViewWheels @0x70, private readonly Stash<WheelViewHit> _wheelViewHit @0x78, private readonly Stash<WheelViewGroundParams> _wheelViewGroundParams @0x80, private readonly Stash<SoundFmodEventReference> _soundFmodEventReference @0x88, private readonly Stash<SoundFmodEventPlay> _soundFmodEventPlay @0x90, private readonly Stash<WheelView> _wheelView @0x98, private readonly NanoProfilerSystemUpdateMiddleware __updateMiddleware0 @0xA0
+- métodos: get_World/0, set_World/1, IsEnabled/0, OnAwake/0, Dispose/0, OnUpdate/1, CreateEnoughSurfaceEvents/2, CreateWheelSoundEntity/4, Inject/1, .ctor/1, CallAwake/0, CallUpdate/1, CallDispose/0
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Systems.VehicleBody|VehicleViewWheelSoundStopSystem` · base `IDirect`
+- campos: private Filter _filter @0x10, private World <World>k__BackingField @0x18, private readonly Stash<VehicleViewWheelSoundLinks> _vehicleViewWheelSoundLinks @0x20, private readonly TagStash _vehicleViewWheelSoundPlaying @0x28, private readonly Stash<VehicleViewSpeed> _vehicleViewSpeed @0x30, private readonly Stash<Destroy> _destroy @0x38, private readonly NanoProfilerSystemUpdateMiddleware __updateMiddleware0 @0x40
+- métodos: get_World/0, set_World/1, IsEnabled/0, OnAwake/0, Dispose/0, OnUpdate/1, .ctor/1, CallAwake/0, CallUpdate/1, CallDispose/0
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Systems.VehicleBody|VehicleViewWheelSoundUpdateSystem` · base `IInjectable, IDirect`
+- campos: private VehicleViewFmodStorage _vehicleViewFmodStorage @0x10, private ClientConfig _clientConfig @0x18, private Filter _filter @0x20, private World <World>k__BackingField @0x28, private readonly Stash<VehicleViewWheelSoundLinks> _vehicleViewWheelSoundLinks @0x30, private readonly Stash<VehicleViewSoundSpatialParam> _vehicleViewSoundSpatialParam @0x38, private readonly Stash<SoundFmodEventInstance> _soundFmodEventInstance @0x40, private readonly NanoProfilerSystemUpdateMiddleware __updateMiddleware0 @0x48
+- métodos: get_World/0, set_World/1, IsEnabled/0, OnAwake/0, Dispose/0, OnUpdate/1, Inject/1, .ctor/1, CallAwake/0, CallUpdate/1, CallDispose/0
+
+### `|WheelAllOneProvider.WheelAxle` · base `-`
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Providers|WheelAllOneProvider` · base `EntityProvider`
+- campos: private WheelView _wheelView @0x28, private WheelViewSlipSound _wheelViewSlipSound @0x48, private WheelViewVisualRoot _wheelViewVisualRoot @0x58, private WheelAllOneProvider.WheelAxle _wheelAxle @0xA0, private bool _hasViewTuning @0xA4, private WheelViewTuning _wheelViewTuning @0xA8, private WheelViewTires _wheelViewTires @0xB0
+- métodos: Initialize/0, Deinitialize/0, OnDestroy/0, .ctor/0
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.DataContainers.VehicleWheel|BrokenWheelVfxOverrides` · base `ScriptableObject`
+- campos: private WheelVfxPerMaterialOverrides[] _parameters @0x18, public float MinAngularVelocityForSparks @0x20, public float BrakeSparksSlipTreshold @0x24, public float SparksIntensity @0x28, public float SparksVelocityMultiplier @0x2C, public EventReference WheelExplosionSoundEvent @0x30
+- métodos: GetOverrides/1, .ctor/0
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.DataContainers.VehicleWheel|WheelTuningParams` · base `-`
+- campos: public float additionalForwardSlip @0x0, public float additionalForwardForce @0x4, public float additionalSidewaysSlip @0x8, public float additionalSidewaysForce @0xC
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.DataContainers.VehicleWheel|WheelVfxPerMaterialOverrides` · base `-`
+- campos: public AssetReferencePhysicMaterial PhysicMaterial @0x0, public bool DisableSkidmarks @0x8, public int SkidmarkIndex @0xC, public bool EnableSparks @0x10, public bool DisableFrictionSmoke @0x11
+- métodos: CreateDefault/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.DataContainers.VehicleWheel|WheelViewParams` · base `ScriptableObject`
+- campos: public float mass @0x18, public float radius @0x1C, public float rimRadius @0x20, public float forwardSlipCoefficient @0x24, public float forwardForceCoefficient @0x28, public float sidewaysSlipCoefficient @0x2C, public float sidewaysForceCoefficient @0x30, public float frictionCircleStrength @0x34, public float frictionCircleShape @0x38, public float maxForce @0x3C, public float maxLength @0x40, public float restLength @0x44, public float bumpForce @0x48, public float reboundForce @0x4C, public float minVisualLength @0x50, public float maxVisualLength @0x54, public WheelTuningParams wheelTuning @0x58, public SuspensionTuningParams suspensionTuning @0x68, public bool useOverrideSlipVFX @0x74, public float overrideSlipVFXFactor @0x78
+- métodos: GetRimRadius/0, .ctor/0
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.DataContainers.VehicleWheel|WheelViewTuningParams` · base `ScriptableObject`
+- campos: public float maxCamberAngle @0x18
+- métodos: .ctor/0
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleWheel|VehicleViewInitWheelsAngularVelocity` · base `ITagComponent, IComponent`
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleWheel|WheelCustomId` · base `IDataComponent, IComponent`
+- campos: public int Value @0x0
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleWheel|WheelView` · base `IDataComponent, IComponent`
+- campos: public WheelViewParams value @0x0, public Transform transform @0x8, public float skidWidth @0x10, public Vector3 cachedScale @0x14
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleWheel|WheelViewCustomAssetRequest` · base `IDataComponent, IComponent`
+- campos: public AssetRequest<GameObject> Value @0x0, public int CustomId @0x10
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleWheel|WheelViewCustomInstantiateRequest` · base `ITagComponent, IComponent`
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleWheel|WheelViewFrontAxle` · base `IDataComponent, IComponent`
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleWheel|WheelViewGroundParams` · base `IDataComponent, IComponent`
+- campos: public PhysicsMaterialParameters value @0x0, public bool HasSurfaceParams @0x8
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleWheel|WheelViewHit` · base `IDataComponent, IComponent`
+- campos: public bool grounded @0x0, public float3 originPosition @0x4, public quaternion originRotation @0x10, public float3 up @0x20, public float3 forward @0x2C, public float3 right @0x38, public float distance @0x44, public float maxDistance @0x48, public float3 point @0x4C, public float3 normal @0x58, public float3 velocity @0x64, public float suspensionLength @0x70, public float suspensionMaxLength @0x74, public float suspensionMinVisualLength @0x78, public float suspensionMaxForce @0x7C, public float suspensionBumpForce @0x80, public float suspensionReboundForce @0x84, public float forwardSlip @0x88, public float sidewaysSlip @0x8C, public float holdAnchor @0x90, public float holdWeight @0x94, public float3 wheelPosition @0x98, public float angularVelocity @0xA4, public float angle @0xA8
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleWheel|WheelViewLeft` · base `IDataComponent, IComponent`
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleWheel|WheelViewRearAxle` · base `IDataComponent, IComponent`
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleWheel|WheelViewRight` · base `IDataComponent, IComponent`
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleWheel|WheelViewSkidmark` · base `IDataComponent, IComponent`
+- campos: public int lastIndex @0x0, public int lastGroundIndex @0x4, public float intensity @0x8
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleWheel|WheelViewSlipSound` · base `IDataComponent, IComponent`
+- campos: public float volume @0x0, public AudioSource audioSource @0x8
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleWheel|WheelViewSteerAngle` · base `IDataComponent, IComponent`
+- campos: public float value @0x0
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleWheel|WheelViewTires` · base `IDataComponent, IComponent`
+- campos: public Renderer[] Value @0x0
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleWheel|WheelViewTorque` · base `IDataComponent, IComponent`
+- campos: public float gas @0x0, public float brake @0x4
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleWheel|WheelViewTuning` · base `IDataComponent, IComponent`
+- campos: public WheelViewTuningParams value @0x0
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleWheel|WheelViewVehicleViewLink` · base `IDataComponent, IComponent`
+- campos: public Entity value @0x0
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleWheel|WheelViewVisualColor` · base `IDataComponent, IComponent`
+- campos: public Color value @0x0
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleWheel|WheelViewVisualColorRefresh` · base `ITagComponent, IComponent`
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleWheel|WheelViewVisualCustomSet` · base `IDataComponent, IComponent`
+- campos: public bool value @0x0, public AssetReference location @0x8, public int Id @0x10
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleWheel|WheelViewVisualDefaultSetState` · base `IDataComponent, IComponent`
+- campos: public bool value @0x0
+- métodos: GetStash/1
+
+### `|WheelViewVisualRoot.SuspensionVisualizationType` · base `-`
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleWheel|WheelViewVisualRoot` · base `IDataComponent, IComponent`
+- campos: public WheelViewVisualRoot.SuspensionVisualizationType suspensionVisualizationType @0x0, public Transform wheelAxisPosition @0x8, public Transform value @0x10, public Quaternion rotationOffset @0x18, public float maxVisualLength @0x28, public GameObject stockVisualObj @0x30, public AssetReference customVisualAssetLocation @0x38, public GameObject customVisualObj @0x40
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleBody|VehicleView` · base `IDataComponent, IComponent`
+- campos: public VehicleViewAudioParams AudioParams @0x0, public VehicleViewVisualBodyColorHelper BodyHelper @0x8, public VehicleViewVisualWindowsColorHelper WindowsHelper @0x10, public bool BodyHelperIsPresent @0x18, public bool WindowsHelperIsPresent @0x19
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleBody|VehicleViewSetCustomWheels` · base `IDataComponent, IComponent`
+- campos: public string value @0x0, public int Id @0x8
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleBody|VehicleViewSteeringWheel` · base `IDataComponent, IComponent`
+- campos: public Transform value @0x0, public float maxAngle @0x8, public float bikeMaxRollAngle @0xC
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleBody|VehicleViewWheels` · base `IDataComponent, IComponent`
+- campos: public Entity[] all @0x0, public Entity[] steering @0x8, public Entity[] powering @0x10
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleBody|VehicleViewWheelsColorSet` · base `IDataComponent, IComponent`
+- campos: public Color value @0x0
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleBody|VehicleViewWheelsIdsUnsafe` · base `IDataComponent, IComponent`
+- campos: public SimpleNativeArray<Entity> value @0x0
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleBody|VehicleViewWheelSoundLinks` · base `IDataComponent, IComponent`
+- campos: public FastList<VehicleViewGroundSound> EventPerGround @0x0, public float SurfaceSpeed @0x8, public float SkidSpeed @0xC, public float RotateSpeed @0x10
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleBody|VehicleViewWheelSoundPlaying` · base `ITagComponent, IComponent`
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleTuningFeature.Systems|VehicleWheelsChangeSystem` · base `IDirect`
+- campos: private Filter _filter @0x10, private World <World>k__BackingField @0x18, private readonly Stash<ViewEntityLink> _viewEntityLink @0x20, private readonly Stash<VehicleWheels> _vehicleWheels @0x28, private readonly Stash<Model> _model @0x30, private readonly Stash<VehicleViewSetCustomWheels> _vehicleViewSetCustomWheels @0x38, private readonly Stash<VehicleWheelsUpdate> _vehicleWheelsUpdate @0x40, private readonly NanoProfilerSystemUpdateMiddleware __updateMiddleware0 @0x48
+- métodos: get_World/0, set_World/1, IsEnabled/0, OnAwake/0, OnUpdate/1, GetWheelsModelNameById/2, Dispose/0, .ctor/1, CallAwake/0, CallUpdate/1, CallDispose/0
+
+### `dev.Scripts.ECS.Morpeh.Features.VehicleTuningFeature.Systems|VehicleWheelsColorChangeSystem` · base `IDirect`
+- campos: private Filter _filter @0x10, private World <World>k__BackingField @0x18, private readonly Stash<ViewEntityLink> _viewEntityLink @0x20, private readonly Stash<VehicleWheelsColor> _vehicleWheelsColor @0x28, private readonly Stash<VehicleViewWheelsColorSet> _vehicleViewWheelsColorSet @0x30, private readonly Stash<VehicleWheelsColorUpdate> _vehicleWheelsColorUpdate @0x38, private readonly NanoProfilerSystemUpdateMiddleware __updateMiddleware0 @0x40
+- métodos: get_World/0, set_World/1, IsEnabled/0, OnAwake/0, OnUpdate/1, Dispose/0, .ctor/1, CallAwake/0, CallUpdate/1, CallDispose/0
+
+### `dev.Scripts.ECS.Morpeh.Features.VehiclesFeature.ComponentsExtended|LiftVehicleOnWheels` · base `ITagComponent, IComponent`
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehiclesFeature.ComponentsExtended|VehicleWheels` · base `IDataComponent, IComponent`
+- campos: public int value @0x0
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehiclesFeature.ComponentsExtended|VehicleWheelsColor` · base `IDataComponent, IComponent`
+- campos: public Color value @0x0
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehiclesFeature.ComponentsExtended|VehicleWheelsColorUpdate` · base `IDataComponent, IComponent`
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.VehiclesFeature.ComponentsExtended|VehicleWheelsUpdate` · base `IDataComponent, IComponent`
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.PedViewFeature.Components|PedView` · base `IDataComponent, IComponent`
+- campos: public PedGender pedGender @0x0, public AnimancerComponent animancer @0x8, public CharacterActor actor @0x10, public Transform root @0x18, public Transform bonesRoot @0x20, public Transform hips @0x28, public Transform chest @0x30, public Transform probeAnchor @0x38, public Transform[] allBones @0x40, public Transform[] getUpBones @0x48, public Transform[] lookAtBones @0x50, public LimbIkBones RightHandIkBones @0x58, public LimbIkBones LeftHandIkBones @0x70, public LimbIkBones RightLegIkBones @0x88, public LimbIkBones LeftLegIkBones @0xA0, public Transform[] SpineIkBones @0xB8, public Rigidbody rigidbody @0xC0, public Transform headBone @0xC8, public Transform headRoot @0xD0, public Transform clothesRoot @0xD8, public Transform rightHandWeaponPivot @0xE0, public Transform rightHandSubweaponBone @0xE8, public Transform walkieTalkieParent @0xF0, public Transform phoneParent @0xF8
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.SettingsFeature.Components|SparksBrokenWheel` · base `IDataComponent, IComponent`
+- campos: public bool Value @0x0
+- métodos: GetStash/1
+
+### `dev.Scripts.ECS.Morpeh.Features.SettingsFeature.Components|WheelSmoke` · base `IDataComponent, IComponent`
+- campos: public bool value @0x0
+- métodos: GetStash/1
+
+### `|WheelEvent.` · base `-`
+- campos: public static readonly WheelEvent.<>c <>9 @0x0
+- métodos: .cctor/0, .ctor/0, <.cctor>b__0_0/0
+
+### `UnityEngine.UIElements|WheelEvent` · base `MouseEventBase<WheelEvent>`
+- campos: private Vector3 <delta>k__BackingField @0xB8
+- métodos: .cctor/0, get_delta/0, set_delta/1, GetPooled/1, GetPooled/3, GetPooled/2, Init/0, LocalInit/0, .ctor/0
+
+### `Lightbug.Utilities|BooleanButtonAttribute` · base `PropertyAttribute`
+- campos: public string Label @0x10, public string FalseLabel @0x18, public string TrueLabel @0x20, public bool FalseLabelFirst @0x28
+- métodos: .ctor/4
+
+### `Lightbug.Utilities|BoxColliderComponent3D` · base `ColliderComponent3D`
+- campos: private BoxCollider boxCollider @0x28
+- métodos: get_Size/0, set_Size/1, get_BoundsSize/0, get_Offset/0, set_Offset/1, InternalOverlapBody/6, Awake/0, .ctor/0
+
+### `Lightbug.Utilities|BreakVector2Attribute` · base `PropertyAttribute`
+- campos: public string XLabel @0x10, public string YLabel @0x18
+- métodos: .ctor/2
+
+### `Lightbug.Utilities|BreakVector3Attribute` · base `PropertyAttribute`
+- campos: public string XLabel @0x10, public string YLabel @0x18, public string ZLabel @0x20
+- métodos: .ctor/3
+
+### `Lightbug.Utilities|CapsuleColliderComponent3D` · base `ColliderComponent3D`
+- campos: private CapsuleCollider capsuleCollider @0x28
+- métodos: get_Size/0, set_Size/1, get_BoundsSize/0, get_Offset/0, set_Offset/1, InternalOverlapBody/6, Awake/0, .ctor/0
+
+### `Lightbug.Utilities|ColliderComponent` · base `MonoBehaviour`
+- métodos: get_Center/0, CreateInstance/2, Awake/0, .ctor/0
+
+### `Lightbug.Utilities|ColliderComponent3D` · base `ColliderComponent`
+- campos: protected Collider collider @0x20, private static PhysicMaterial _material @0x0, private static readonly Collider[] <UnfilteredOverlaps>k__BackingField @0x8, private static readonly List<Collider> <FilteredOverlaps>k__BackingField @0x10, private static bool _overlapInProgress @0x18
+- métodos: get_UnfilteredOverlaps/0, get_FilteredOverlaps/0, get_Material/0, set_Material/1, OverlapBody/3, ComputePenetration/4, ComputePenetrationVector/4, InternalHitFilter/1, InternalOverlapFilter/1, FilterValidOverlaps/4, Awake/0, OnEnable/0, OnDisable/0, GetPhysicsMaterial/0, .ctor/0, .cctor/0
+
+### `Lightbug.Utilities|ConditionAttribute` · base `PropertyAttribute`
+- campos: public string[] conditionPropertyNames @0x10, public ConditionAttribute.ConditionType[] conditionTypes @0x18, public float[] values @0x20, public ConditionAttribute.VisibilityType visibilityType @0x28
+- métodos: .ctor/4, .ctor/4
+
+### `Lightbug.Utilities|Contact` · base `-`
+- campos: public readonly bool firstContact @0x0, public readonly Vector3 point @0x4, public readonly Vector3 normal @0x10, public readonly Collider collider3D @0x20, public readonly bool isRigidbody @0x28, public readonly bool isKinematicRigidbody @0x29, public readonly Vector3 relativeVelocity @0x2C, public readonly Vector3 pointVelocity @0x38, public readonly GameObject gameObject @0x48
+- métodos: .ctor/3, .ctor/4
+
+### `Lightbug.Utilities|CustomClassDrawer` · base `PropertyAttribute`
+- métodos: .ctor/0
+
+### `Lightbug.Utilities|CustomHeaderAttribute` · base `PropertyAttribute`
+- campos: public TextAlignment m_textAlignment @0x10, public string m_text @0x18, public bool m_colorThemeByProSkin @0x20, public bool m_filledBackground @0x21, public CustomHeaderAttribute.HeaderColor m_colorTheme @0x24
+- métodos: .ctor/1, .ctor/2, .ctor/3, .ctor/4
+
+### `Lightbug.Utilities|Direction` · base `-`
+
+### `Lightbug.Utilities|CustomUtilities` · base `-`
+- métodos: Add/2, Substract/2, Multiply/2, Multiply/3, AddMagnitude/2, ChangeMagnitude/2, ChangeDirection/2, ChangeDirectionOntoPlane/2, GetMagnitudeAndDirection/3, ProjectOnTangent/3, DeflectVector/4, GetPerpendicularDirection/2, GetTriangleValue/6, SetPositive<T>/1, SetNegative<T>/1, SetMin<T>/2, SetMax<T>/2, SetRange<T>/3, isBetween/4, isBetween/4, isCloseTo/3, isCloseTo/3, TransformVectorUnscaled/2, InverseTransformVectorUnscaled/2
+
+### `Lightbug.Utilities|ExpandAttribute` · base `PropertyAttribute`
+- métodos: .ctor/0
+
+### `Lightbug.Utilities|HelpBoxMessageType` · base `-`
+
+### `Lightbug.Utilities|HelpBoxAttribute` · base `PropertyAttribute`
+- campos: public string Text @0x10, public HelpBoxMessageType MessageType @0x18
+- métodos: .ctor/2
+
+### `Lightbug.Utilities|HitInfo` · base `-`
+- campos: public readonly Vector3 normal @0x0, public readonly Vector3 point @0xC, public readonly Vector3 direction @0x18, public readonly float distance @0x24, public readonly bool hit @0x28, public readonly Transform transform @0x30, public readonly Collider collider3D @0x38, public readonly Rigidbody rigidbody3D @0x40, public readonly int layer @0x48
+- métodos: .ctor/2, get_Is2D/0, get_IsRigidbody/0, get_IsKinematicRigidbody/0, get_IsDynamicRigidbody/0
+
+### `Lightbug.Utilities|HitInfoFilter` · base `-`
+- campos: public readonly LayerMask collisionLayerMask @0x0, public readonly bool ignoreRigidbodies @0x4, public readonly bool ignoreTriggers @0x5, public readonly LayerMask ignorePhysicsLayerMask @0x8, public readonly float minimumDistance @0xC, public readonly float maximumDistance @0x10
+- métodos: .ctor/6
+
+### `Lightbug.Utilities|PhysicsComponent` · base `MonoBehaviour`
+- campos: private RigidbodyComponent rigidbodyComponent @0x20, private Coroutine postSimulationCoroutine @0x28, private LayerMask <CollisionLayerMask>k__BackingField @0x30
+- métodos: Raycast/6, SphereCast/7, CapsuleCast/8, BoxCast/8, OverlapSphere/4, OverlapCapsule/5, OverlapBox/5, get_CollisionLayerMask/0, set_CollisionLayerMask/1, Awake/0, Start/0, CreateInstance/1, .ctor/0
+
+### `Lightbug.Utilities|PhysicsComponent3D` · base `PhysicsComponent`
+- campos: private Rigidbody <Rigidbody>k__BackingField @0x38, private Collider <Collider>k__BackingField @0x40, private static readonly RaycastHit[] _hitsBuffer @0x0, private static readonly Collider[] _overlapsBuffer @0x8
+- métodos: get_Rigidbody/0, set_Rigidbody/1, get_Collider/0, set_Collider/1, Awake/0, Start/0, GetCollisionLayerMask/0, IgnoreCollision/2, IgnoreCollision/2, IgnoreCollision/2, IgnoreCollision/3, IgnoreLayerCollision/2, IgnoreLayerMaskCollision/2, InternalRaycast/5, InternalSphereCast/6, InternalCapsuleCast/7, InternalBoxCast/7, InternalOverlapSphere/4, InternalOverlapCapsule/5, InternalOverlapBox/5, FilterOverlaps/3, GetClosestHit/6, PerformHitCheck/4, CheckCollisionsWith/1
+
+### `Lightbug.Utilities|HitFilterDelegate` · base `MulticastDelegate`
+- métodos: .ctor/2, Invoke/1, BeginInvoke/3, EndInvoke/1
+
+### `Lightbug.Utilities|Hit3DFilterDelegate` · base `MulticastDelegate`
+- métodos: .ctor/2, Invoke/1, BeginInvoke/3, EndInvoke/2
+
+### `Lightbug.Utilities|OverlapFilterDelegate3D` · base `MulticastDelegate`
+- métodos: .ctor/2, Invoke/1, BeginInvoke/3, EndInvoke/1
+
+### `Lightbug.Utilities|PhysicsExtensions` · base `-`
+- métodos: GetFurthestHit/4, GetClosestHit/4
+
+### `Lightbug.Utilities|ReadOnlyAttribute` · base `PropertyAttribute`
+- métodos: .ctor/0
+
+### `Lightbug.Utilities|ActionAttribute` · base `PropertyAttribute`
+- métodos: .ctor/0
+
+### `Lightbug.Utilities|RigidbodyComponent` · base `MonoBehaviour`
+- campos: protected bool previousContinuousCollisionDetection @0x20, private Action OnBodyTypeChange @0x28
+- métodos: add_OnBodyTypeChange/1, remove_OnBodyTypeChange/1, OnBodyTypeChangeInternal/0, SetPositionAndRotation/2, Interpolate/2, Move/1, Rotate/1, MoveAndRotate/2, AddForce/3, AddExplosionForce/4, AddTorque/2, Awake/0, CreateInstance/1, .ctor/0
+
+### `Lightbug.Utilities|RigidbodyComponent3D` · base `RigidbodyComponent`
+- campos: private Rigidbody rigidbody @0x30
+- métodos: get_IsUsingContinuousCollisionDetection/0, Sweep/3, Awake/0, get_Mass/0, set_Mass/1, get_LinearDrag/0, set_LinearDrag/1, get_AngularDrag/0, set_AngularDrag/1, get_IsKinematic/0, set_IsKinematic/1, get_UseGravity/0, set_UseGravity/1, get_UseInterpolation/0, set_UseInterpolation/1, get_ContinuousCollisionDetection/0, set_ContinuousCollisionDetection/1, get_Constraints/0, set_Constraints/1, get_Position/0, set_Position/1, get_Rotation/0, set_Rotation/1, get_Velocity/0
+
+### `Lightbug.Utilities|SphereColliderComponent3D` · base `ColliderComponent3D`
+- campos: private SphereCollider sphereCollider @0x28
+- métodos: get_Size/0, set_Size/1, get_BoundsSize/0, get_Offset/0, set_Offset/1, InternalOverlapBody/6, Awake/0, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Implementation|CharacterActions` · base `-`
+- campos: public BoolAction jump @0x0, public BoolAction run @0x20, public BoolAction interact @0x40, public BoolAction jetPack @0x60, public BoolAction dash @0x80, public BoolAction crouch @0xA0, public FloatAction pitch @0xC0, public FloatAction roll @0xC4, public Vector2Action movement @0xC8
+- métodos: Reset/0, InitializeActions/0, SetValues/1, SetValues/1, Update/1
+
+### `Lightbug.CharacterControllerPro.Implementation|CharacterActionsAsset` · base `ScriptableObject`
+- campos: private string[] boolActions @0x18, private string[] floatActions @0x20, private string[] vector2Actions @0x28
+- métodos: .ctor/0
+
+### `Lightbug.CharacterControllerPro.Implementation|CharacterAIBehaviour` · base `MonoBehaviour`
+- campos: public CharacterActions characterActions @0x20, private CharacterActor <CharacterActor>k__BackingField @0xF0
+- métodos: EnterBehaviour/1, ExitBehaviour/1, get_CharacterActor/0, set_CharacterActor/1, Awake/0, SetMovementAction/1, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Implementation|CharacterBrain` · base `MonoBehaviour`
+- campos: public CharacterBrain.UpdateModeType UpdateMode @0x20, private bool isAI @0x24, private InputHandlerSettings inputHandlerSettings @0x28, private CharacterAIBehaviour aiBehaviour @0x30, private CharacterActions characterActions @0x38, private CharacterAIBehaviour currentAIBehaviour @0x108, private bool firstUpdateFlag @0x110
+- métodos: get_IsAI/0, get_CharacterActions/0, SetAction/1, SetBrainType/1, SetInputHandler/1, SetAIBehaviour/1, UpdateBrainValues/1, UpdateHumanBrainValues/1, UpdateAIBrainValues/1, Awake/0, OnEnable/0, OnDisable/0, Start/0, FixedUpdate/0, Update/0, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Implementation|CharacterState` · base `MonoBehaviour, IUpdatable`
+- campos: private bool overrideAnimatorController @0x20, private RuntimeAnimatorController runtimeAnimatorController @0x28, private int <StateNameHash>k__BackingField @0x30, private CharacterActor <CharacterActor>k__BackingField @0x38, private CharacterBrain CharacterBrain @0x40, private CharacterStateController <CharacterStateController>k__BackingField @0x48
+- métodos: get_StateNameHash/0, set_StateNameHash/1, get_RuntimeAnimatorController/0, get_OverrideAnimatorController/0, get_CharacterActor/0, set_CharacterActor/1, get_CharacterActions/0, get_CharacterStateController/0, set_CharacterStateController/1, Awake/0, Start/0, EnterBehaviour/2, PreUpdateBehaviour/1, PostUpdateBehaviour/1, PreCharacterSimulation/1, PostCharacterSimulation/1, ExitBehaviour/2, CheckExitTransition/0, CheckEnterTransition/1, UpdateIK/1, GetInfo/0, IsAnimatorValid/0, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Implementation|IUpdatable` · base `-`
+
+### `Lightbug.CharacterControllerPro.Implementation|CharacterStateController` · base `MonoBehaviour`
+- campos: public CharacterState initialState @0x20, private MovementReferenceParameters movementReferenceParameters @0x28, private Animator <Animator>k__BackingField @0x30, private readonly Dictionary<string, CharacterState> states @0x38, private CharacterActor <CharacterActor>k__BackingField @0x40, private CharacterBrain <CharacterBrain>k__BackingField @0x48, private Action<CharacterState, CharacterState> OnStateChange @0x50, private CharacterState <CurrentState>k__BackingField @0x58, private CharacterState <PreviousState>k__BackingField @0x60, private Queue<CharacterState> transitionsQueue @0x68, private bool machineStarted @0x70
+- métodos: get_MovementReferenceParameters/0, get_Animator/0, set_Animator/1, get_UseRootMotion/0, set_UseRootMotion/1, get_UpdateRootPosition/0, set_UpdateRootPosition/1, get_UpdateRootRotation/0, set_UpdateRootRotation/1, get_CharacterActor/0, set_CharacterActor/1, get_CharacterBrain/0, set_CharacterBrain/1, add_OnStateChange/2, remove_OnStateChange/2, get_CurrentState/0, set_CurrentState/1, get_PreviousState/0, set_PreviousState/1, GetState/1, GetState<T>/0, EnqueueTransition<T>/0, EnqueueTransition/1, EnqueueTransitionToPreviousState/0
+
+### `Lightbug.CharacterControllerPro.Implementation|MovementReferenceParameters` · base `-`
+- campos: public MovementReferenceParameters.MovementReferenceMode movementReferenceMode @0x10, public Transform externalReference @0x18, private CharacterActor characterActor @0x20, private Vector3 <InputMovementReference>k__BackingField @0x28, private Vector3 <MovementReferenceForward>k__BackingField @0x34, private Vector3 <MovementReferenceRight>k__BackingField @0x40, private Vector3 characterInitialForward @0x4C, private Vector3 characterInitialRight @0x58
+- métodos: get_InputMovementReference/0, set_InputMovementReference/1, get_MovementReferenceForward/0, set_MovementReferenceForward/1, get_MovementReferenceRight/0, set_MovementReferenceRight/1, Initialize/1, UpdateData/1, UpdateMovementReferenceData/0, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Implementation|BoolAction` · base `-`
+- campos: public bool value @0x0, private bool <Started>k__BackingField @0x1, private bool <Canceled>k__BackingField @0x2, private float <StartedElapsedTime>k__BackingField @0x4, private float <CanceledElapsedTime>k__BackingField @0x8, private float <ActiveTime>k__BackingField @0xC, private float <InactiveTime>k__BackingField @0x10, private float <LastActiveTime>k__BackingField @0x14, private float <LastInactiveTime>k__BackingField @0x18, private bool previousValue @0x1C, private bool previousStarted @0x1D, private bool previousCanceled @0x1E
+- métodos: get_Started/0, set_Started/1, get_Canceled/0, set_Canceled/1, get_StartedElapsedTime/0, set_StartedElapsedTime/1, get_CanceledElapsedTime/0, set_CanceledElapsedTime/1, get_ActiveTime/0, set_ActiveTime/1, get_InactiveTime/0, set_InactiveTime/1, get_LastActiveTime/0, set_LastActiveTime/1, get_LastInactiveTime/0, set_LastInactiveTime/1, Initialize/0, Reset/0, Update/1
+
+### `Lightbug.CharacterControllerPro.Implementation|FloatAction` · base `-`
+- campos: public float value @0x0
+- métodos: Reset/0
+
+### `Lightbug.CharacterControllerPro.Implementation|Vector2Action` · base `-`
+- campos: public Vector2 value @0x0
+- métodos: Reset/0, get_Detected/0, get_Right/0, get_Left/0, get_Up/0, get_Down/0
+
+### `Lightbug.CharacterControllerPro.Implementation|HumanInputType` · base `-`
+
+### `Lightbug.CharacterControllerPro.Implementation|InputHandler` · base `MonoBehaviour`
+- métodos: CreateInputHandler/2, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Implementation|InputHandlerSettings` · base `-`
+- campos: private HumanInputType humanInputType @0x10, private InputHandler inputHandler @0x18
+- métodos: get_InputHandler/0, set_InputHandler/1, Initialize/1, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Implementation|UIInputHandler` · base `InputHandler`
+- campos: private Dictionary<string, InputButton> inputButtons @0x20, private Dictionary<string, InputAxes> inputAxes @0x28
+- métodos: Awake/0, GetBool/1, GetFloat/1, GetVector2/1, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Implementation|UnityInputHandler` · base `InputHandler`
+- campos: private Dictionary<string, UnityInputHandler.Vector2Action> vector2Actions @0x20
+- métodos: GetBool/1, GetFloat/1, GetVector2/1, PrintInputWarning/1, PrintInputWarning/2, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Implementation|InputAxes` · base `MonoBehaviour, IDragHandler, IEventSystemHandler, IEndDragHandler, IUIVector2Action, IUIAction`
+- campos: private string actionName @0x20, private bool invertHorizontal @0x28, private bool invertVertical @0x29, private InputAxes.DeadZoneMode deadZoneMode @0x2C, private float deadZoneDistance @0x30, private int boundsRadius @0x34, private float returnLerpSpeed @0x38, private Vector2 vector2Value @0x3C, private Vector2 virtualPosition @0x44, private Vector2 visiblePosition @0x4C, private RectTransform rectTransform @0x58, private Vector2 origin @0x60, private bool drag @0x68
+- métodos: get_ActionName/0, get_Vector2Value/0, Awake/0, Update/0, OnDrag/1, OnEndDrag/1, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Implementation|InputButton` · base `MonoBehaviour, IPointerUpHandler, IEventSystemHandler, IPointerDownHandler, IUIBoolAction, IUIAction`
+- campos: private string actionName @0x20, private bool boolValue @0x28
+- métodos: get_ActionName/0, get_BoolValue/0, OnPointerDown/1, OnPointerUp/1, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Implementation|IUIAction` · base `-`
+
+### `Lightbug.CharacterControllerPro.Implementation|IUIBoolAction` · base `IUIAction`
+
+### `Lightbug.CharacterControllerPro.Implementation|IUIFloatAction` · base `IUIAction`
+
+### `Lightbug.CharacterControllerPro.Implementation|IUIVector2Action` · base `IUIAction`
+
+### `Lightbug.CharacterControllerPro.Demo|CharacterDetector` · base `MonoBehaviour`
+- campos: protected Dictionary<Transform, CharacterActor> characters @0x20, protected List<int> onEnterDirtyTransforms @0x28, protected List<int> onStayDirtyTransforms @0x30, protected List<int> onExitDirtyTransforms @0x38, private int <CharactersNumber>k__BackingField @0x40
+- métodos: ProcessEnterAction/1, ProcessStayAction/1, ProcessExitAction/1, get_CharactersNumber/0, set_CharactersNumber/1, FixedUpdate/0, ProcessAction/3, OnTriggerEnter/1, OnTriggerStay/1, OnTriggerExit/1, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Demo|SequenceType` · base `-`
+
+### `Lightbug.CharacterControllerPro.Demo|CharacterAIAction` · base `-`
+- campos: public SequenceType sequenceType @0x10, public float duration @0x14, public CharacterActions action @0x18
+- métodos: .ctor/0
+
+### `Lightbug.CharacterControllerPro.Core|AnimatorLink` · base `MonoBehaviour`
+- campos: private Animator _animator @0x20, private bool _resetIKWeightsFlag @0x28, private Action OnAnimatorMoveEvent @0x30, private Action<int> OnAnimatorIKEvent @0x38
+- métodos: add_OnAnimatorMoveEvent/1, remove_OnAnimatorMoveEvent/1, add_OnAnimatorIKEvent/1, remove_OnAnimatorIKEvent/1, ResetIKWeights/0, Awake/0, OnAnimatorMove/0, OnAnimatorIK/1, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Core|CharacterActor` · base `PhysicsActor`
+- campos: public LayerMask oneWayPlatformsLayerMask @0xD0, public float oneWayPlatformsValidArc @0xD4, public float slopeLimit @0xD8, public LayerMask stableLayerMask @0xDC, public bool allowCharactersAsStableSurfaces @0xE0, public bool preventUnstableClimbing @0xE1, public bool preventBadSteps @0xE2, public float stepUpDistance @0xE4, public float stepDownDistance @0xE8, public bool alwaysNotGrounded @0xEC, public bool forceGroundedAtStart @0xED, public bool edgeCompensation @0xEE, public bool useStableEdgeWhenLanding @0xEF, public bool detectGroundWhileAscending @0xF0, public LayerMask dynamicGroundLayerMask @0xF4, public bool rotateForwardDirection @0xF8, public float maxGroundVelocityChange @0xFC, public float inheritedGroundPlanarVelocityThreshold @0x100, public float inheritedGroundPlanarVelocityMultiplier @0x104, public float inheritedGroundVerticalVelocityThreshold @0x108, public float inheritedGroundVerticalVelocityMultiplier @0x10C, private bool resetVelocityOnTeleport @0x110, public CharacterActor.CharacterVelocityMode stablePostSimulationVelocity @0x114, public CharacterActor.CharacterVelocityMode unstablePostSimulationVelocity @0x118
+- métodos: get_StepOffset/0, OnValidate/0, SetUpRootMotion/2, SetUpRootMotion/4, get_RigidbodyComponent/0, get_ColliderComponent/0, get_PhysicsComponent/0, get_CharacterBody/0, set_CharacterBody/1, get_CurrentState/0, get_PreviousState/0, get_ObstaclesLayerMask/0, get_ObstaclesWithoutOWPLayerMask/0, get_IsOnEdge/0, get_EdgeAngle/0, get_IsGrounded/0, set_IsGrounded/1, get_GroundSlopeAngle/0, get_GroundContactPoint/0, get_GroundContactNormal/0, get_GroundStableNormal/0, get_GroundObject/0, get_GroundTransform/0, get_GroundCollider3D/0
+
+### `Lightbug.CharacterControllerPro.Core|CharacterActorState` · base `-`
+
+### `Lightbug.CharacterControllerPro.Core|CharacterBodyType` · base `-`
+
+### `Lightbug.CharacterControllerPro.Core|CharacterBody` · base `MonoBehaviour`
+- campos: private bool is2D @0x20, private Vector2 bodySize @0x24, private float mass @0x2C, private RigidbodyComponent <RigidbodyComponent>k__BackingField @0x30, private ColliderComponent <ColliderComponent>k__BackingField @0x38, private CharacterActor characterActor @0x40
+- métodos: get_Is2D/0, get_RigidbodyComponent/0, set_RigidbodyComponent/1, get_ColliderComponent/0, set_ColliderComponent/1, get_Mass/0, get_BodySize/0, Awake/0, OnValidate/0, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Core|CharacterCollisionInfo` · base `-`
+- campos: public Vector3 groundContactPoint @0x0, public Vector3 groundContactNormal @0xC, public Vector3 groundStableNormal @0x18, public float groundSlopeAngle @0x24, public bool isOnEdge @0x28, public float edgeAngle @0x2C, public GameObject groundObject @0x30, public int groundLayer @0x38, public Collider groundCollider3D @0x40, public Rigidbody groundRigidbody3D @0x48
+- métodos: Reset/0, SetGroundInfo/2, ResetGroundInfo/0
+
+### `Lightbug.CharacterControllerPro.Core|CharacterCollisions` · base `MonoBehaviour`
+- campos: private CharacterActor <CharacterActor>k__BackingField @0x20, private PhysicsComponent <PhysicsComponent>k__BackingField @0x28, private readonly CollisionInfo _collisionInfo @0x30, private readonly CollisionInfo _additionalCollisionInfo @0x38, protected Transform Transform @0x40
+- métodos: get_CharacterActor/0, set_CharacterActor/1, get_PhysicsComponent/0, set_PhysicsComponent/1, get_BackstepDistance/0, CreateInstance/1, CheckForGround/5, AdditionalCheckForGround/6, CheckForGroundRay/3, CastBody/6, CheckOverlapWithLayerMask/4, CheckOverlap/4, CheckBodySize/4, CheckBodySize/3, UpdateCollisionInfo/7, UpdateEdgeInfo/5, Awake/0, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Core|CharacterCollisions3D` · base `CharacterCollisions`
+- métodos: Awake/0, get_ContactOffset/0, get_CollisionRadius/0, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Core|CharacterConstants` · base `-`
+- métodos: .ctor/0
+
+### `Lightbug.CharacterControllerPro.Core|CharacterDebug` · base `MonoBehaviour`
+- campos: private CharacterActor characterActor @0x20, private Text text @0x28, private bool printEvents @0x30, private Renderer stabilityIndicator @0x38, private Color stableColor @0x40, private Color unstableColor @0x50, private int colorID @0x60, private float time @0x64
+- métodos: UpdateCharacterInfoText/0, OnWallHit/1, OnGroundedStateEnter/1, OnGroundedStateExit/0, OnStableStateEnter/1, OnStableStateExit/0, OnHeadHit/1, OnTeleportation/2, FixedUpdate/0, Update/0, OnEnable/0, OnDisable/0, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Core|CollisionInfo` · base `-`
+- campos: public HitInfo hitInfo @0x10, public Vector3 displacement @0x60, public float contactSlopeAngle @0x6C, public bool isAnEdge @0x70, public bool isAStep @0x71, public Vector3 edgeUpperNormal @0x74, public Vector3 edgeLowerNormal @0x80, public float edgeUpperSlopeAngle @0x8C, public float edgeLowerSlopeAngle @0x90, public float edgeAngle @0x94
+- métodos: Reset/0, SetData/3, SetData/5, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Core|CharacterGraphics` · base `MonoBehaviour`
+- campos: private CharacterActor <CharacterActor>k__BackingField @0x20
+- métodos: get_CharacterActor/0, set_CharacterActor/1, get_CharacterBody/0, OnValidate/0, Awake/0, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Core|CharacterGraphics2DRotator` · base `CharacterGraphics`
+- campos: public CharacterGraphics2DRotator.FacingDirectionMode facingDirectionMode @0x28, private CharacterGraphics2DRotator.VectorComponent scaleAffectedComponent @0x2C, private Vector3 initialScale @0x30, private Vector3 initialForward @0x3C
+- métodos: HandleRotation/1, OnValidate/0, Awake/0, Start/0, LateUpdate/0, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Core|CharacterGraphicsRootController` · base `CharacterGraphics`
+- campos: private bool lerpRotation @0x28, private float rotationLerpSpeed @0x2C, private bool lerpVerticalDisplacement @0x30, private float positiveDisplacementSpeed @0x34, private float negativeDisplacementSpeed @0x38, private float recoveryDuration @0x3C, private float maxRecoverySpeed @0x40, private Vector3 previousPosition @0x44, private Quaternion previousRotation @0x50, private Vector3 initialLocalForward @0x60, private bool teleportFlag @0x6C, private float recoveryTimer @0x70
+- métodos: OnValidate/0, Start/0, OnEnable/0, OnDisable/0, OnTeleport/2, Update/0, HandleVerticalDisplacement/1, HandleRotation/1, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Core|CharacterGraphicsScaler` · base `CharacterGraphics`
+- campos: private CharacterGraphicsScaler.VectorComponent scaleHeightComponent @0x28, private Vector3 initialLocalScale @0x2C
+- métodos: Start/0, Update/0, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Core|CharacterRotationLerper` · base `CharacterGraphics`
+- campos: private float rotationLerpSpeed @0x28, private Quaternion previousRotation @0x2C, private bool teleportFlag @0x3C
+- métodos: OnValidate/0, Start/0, OnEnable/0, OnDisable/0, Update/0, OnTeleport/2, HandleRotation/1, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Core|CharacterSpriteRotator` · base `CharacterGraphics`
+- campos: private CharacterSpriteRotator.VectorComponent scaleAffectedComponent @0x28, private Vector3 initialScale @0x2C, private Vector3 initialForward @0x38
+- métodos: HandleRotation/1, OnValidate/0, Awake/0, Start/0, LateUpdate/0, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Core|CharacterStepLerper` · base `CharacterGraphics`
+- campos: private float positiveDisplacementSpeed @0x28, private float negativeDisplacementSpeed @0x2C, private float recoveryDuration @0x30, private float maxRecoverySpeed @0x34, private Vector3 previousPosition @0x38, private bool teleportFlag @0x44, private float recoveryTimer @0x48
+- métodos: OnValidate/0, Start/0, OnEnable/0, OnDisable/0, Update/0, OnTeleport/2, HandleVerticalDisplacement/1, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Core|PhysicsActor` · base `MonoBehaviour`
+- campos: public bool interpolateActor @0x20, public bool useContinuousCollisionDetection @0x21, public bool UseRootMotion @0x22, public bool UpdateRootPosition @0x23, public PhysicsActor.RootMotionVelocityType rootMotionVelocityType @0x24, public bool UpdateRootRotation @0x28, public PhysicsActor.RootMotionRotationType rootMotionRotationType @0x2C, private Action<float> OnPreSimulation @0x30, private Action<float> OnPostSimulation @0x38, private Vector3 startingPosition @0x40, private Vector3 targetPosition @0x4C, private Quaternion startingRotation @0x58, private Quaternion targetRotation @0x68, private Coroutine postSimulationUpdateCoroutine @0x78, private AnimatorLink animatorLink @0x80, private bool wasInterpolatingActor @0x88, private Animator <Animator>k__BackingField @0x90, private Action<Vector3, Quaternion> OnTeleport @0x98, private Action OnAnimatorMoveEvent @0xA0, private Action<int> OnAnimatorIKEvent @0xA8, private Vector3 <RootMotionDeltaPosition>k__BackingField @0xB0, private Quaternion <RootMotionDeltaRotation>k__BackingField @0xBC, private bool internalResetFlag @0xCC, private bool resetPositionFlag @0xCD
+- métodos: add_OnPreSimulation/1, remove_OnPreSimulation/1, add_OnPostSimulation/1, remove_OnPostSimulation/1, get_Animator/0, set_Animator/1, get_Velocity/0, set_Velocity/1, get_PlanarVelocity/0, set_PlanarVelocity/1, get_VerticalVelocity/0, set_VerticalVelocity/1, get_LocalVelocity/0, set_LocalVelocity/1, get_LocalPlanarVelocity/0, set_LocalPlanarVelocity/1, get_LocalVerticalVelocity/0, set_LocalVerticalVelocity/1, get_IsFalling/0, get_IsAscending/0, get_Position/0, set_Position/1, get_Rotation/0, set_Rotation/1
+
+### `Lightbug.CharacterControllerPro.Core|PhysicsActorSync` · base `MonoBehaviour`
+- campos: private PhysicsActor physicsActor @0x20
+- métodos: Awake/0, FixedUpdate/0, .ctor/0
+
+### `Lightbug.CharacterControllerPro.Core|VerticalAlignmentSettings` · base `-`
+- campos: public Transform alignmentReference @0x10, public VerticalAlignmentSettings.VerticalReferenceMode referenceMode @0x18, public Vector3 alignmentDirection @0x1C
+- métodos: .ctor/0
+
+### `Lightbug.CharacterControllerPro.Core|DynamicOneWayPlatform` · base `MonoBehaviour`
+- métodos: .ctor/0
+
+### `Lightbug.CharacterControllerPro.Core|ExecutionOrder` · base `-`
+
+### `UnityEngine|WheelFrictionCurve` · base `-`
+- campos: private float m_ExtremumSlip @0x0, private float m_ExtremumValue @0x4, private float m_AsymptoteSlip @0x8, private float m_AsymptoteValue @0xC, private float m_Stiffness @0x10
+
+### `UnityEngine|WheelHit` · base `-`
+- campos: private Vector3 m_Point @0x0, private Vector3 m_Normal @0xC, private Vector3 m_ForwardDir @0x18, private Vector3 m_SidewaysDir @0x24, private float m_Force @0x30, private float m_ForwardSlip @0x34, private float m_SidewaysSlip @0x38, private Collider m_Collider @0x40
+
+### `UnityEngine|WheelCollider` · base `Collider`
+- métodos: get_center/0, set_center/1, get_radius/0, set_radius/1, get_suspensionDistance/0, set_suspensionDistance/1, get_suspensionSpring/0, set_suspensionSpring/1, get_suspensionExpansionLimited/0, set_suspensionExpansionLimited/1, get_forceAppPointDistance/0, set_forceAppPointDistance/1, get_mass/0, set_mass/1, get_wheelDampingRate/0, set_wheelDampingRate/1, get_forwardFriction/0, set_forwardFriction/1, get_sidewaysFriction/0, set_sidewaysFriction/1, get_motorTorque/0, set_motorTorque/1, get_brakeTorque/0, set_brakeTorque/1
+
 ## Campos de vida (357)
 
 - `|Props` · public VfxWithParticleSystems[] vfxsWithParticles @0x30 · base `IDataComponent, IComponent`
