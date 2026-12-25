@@ -22,6 +22,15 @@ DYLIB_NAME = "OneStateMenu.dylib"
 LOAD_PATH = "@executable_path/Frameworks/" + DYLIB_NAME
 
 
+def patch_macho(binary) -> None:
+    """Añade LC_LOAD_DYLIB a un Mach-O concreto y quita la firma vieja."""
+    try:
+        binary.remove_signature()
+    except Exception:
+        pass
+    binary.add_library(LOAD_PATH)
+
+
 def add_dylib_load_command(path: str) -> None:
     """Añade LC_LOAD_DYLIB al Mach-O (thin o fat) indicado por path."""
     binary = lief.parse(path)
@@ -29,14 +38,17 @@ def add_dylib_load_command(path: str) -> None:
         raise RuntimeError("lief no pudo leer " + path)
 
     if isinstance(binary, lief.MachO.FatBinary):
-        slices = list(binary)
-        for macho in slices:
-            macho.add(lief.MachO.DylibCommand(LOAD_PATH))
-        binary.write(path)
-        return
+        for macho in binary:
+            patch_macho(macho)
+    else:
+        patch_macho(binary)
 
-    binary.add(lief.MachO.DylibCommand(LOAD_PATH))
     binary.write(path)
+
+    check = lief.parse(path)
+    if check is not None and not isinstance(check, lief.MachO.FatBinary):
+        if DYLIB_NAME not in " ".join(str(lib) for lib in check.libraries):
+            raise RuntimeError("La dylib no quedó registrada en el binario")
 
 
 def find_targets(names):
