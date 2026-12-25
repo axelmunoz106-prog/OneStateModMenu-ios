@@ -141,6 +141,19 @@ def main():
             lines.append("- métodos: %s" % ", ".join("%s/%d" % (n, a) for n, a in cls["methods"][:20]))
         lines.append("")
 
+    lines.append("## Clases clave del controlador de personaje y vehículos (Lightbug, ruedas, cámara)")
+    lines.append("")
+    for key, cls in classes.items():
+        namespace = cls["namespace"].lower()
+        name = cls["name"].lower()
+        if "lightbug" in namespace or "wheel" in name or name in ("camerabehaviour", "vehiclevelocity", "vehicleview", "pedview"):
+            lines.append("### `%s|%s` · base `%s`" % (cls["namespace"], cls["name"], cls["base"] or "-"))
+            if cls["fields"]:
+                lines.append("- campos: %s" % ", ".join("%s %s @0x%s" % (t, n, o) for t, n, o in cls["fields"][:24]))
+            if cls["methods"]:
+                lines.append("- métodos: %s" % ", ".join("%s/%d" % (n, a) for n, a in cls["methods"][:24]))
+            lines.append("")
+
     for group in ("vida", "equipo", "nombre", "dinero", "nivel", "xp", "velocidad", "salto", "armas", "vehiculo", "mundo"):
         hits = field_hits.get(group, [])
         lines.append("## Campos de %s (%d)" % (group, len(hits)))
