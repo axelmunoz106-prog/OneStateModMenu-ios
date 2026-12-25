@@ -1,0 +1,52 @@
+name: Build dylib
+
+on:
+  push:
+    paths:
+      - 'Sources/**'
+      - 'assets/**'
+      - 'scripts/**'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+  workflow_call:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generar el catálogo de vehículos
+        run: python3 scripts/gen_catalog.py assets/vehicles.json Sources/OSVehicleCatalog.h
+
+      - name: Compilar OneStateMenu.dylib
+        run: |
+          set -euo pipefail
+          SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
+          mkdir -p build
+          SRCS="$(find Sources -type f \( -name '*.m' -o -name '*.mm' \) | sort)"
+          echo "$SRCS"
+          xcrun --sdk iphoneos clang++ \
+            -arch arm64 \
+            -miphoneos-version-min=15.0 \
+            -isysroot "$SDK" \
+            -fobjc-arc \
+            -O2 \
+            -dynamiclib \
+            -install_name @executable_path/Frameworks/OneStateMenu.dylib \
+            -Wl,-adhoc_codesign \
+            -framework Foundation \
+            -framework UIKit \
+            -framework QuartzCore \
+            -framework CoreGraphics \
+            -o build/OneStateMenu.dylib $SRCS
+          file build/OneStateMenu.dylib
+          xcrun otool -hv build/OneStateMenu.dylib | head -n 5
+
+      - name: Publicar la dylib
+        uses: actions/upload-artifact@v4
+        with:
+          name: OneStateMenu-dylib
+          path: build/OneStateMenu.dylib
+          if-no-files-found: error

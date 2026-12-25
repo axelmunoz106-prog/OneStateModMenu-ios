@@ -1,0 +1,8 @@
+build/
+.venv/
+node_modules/
+package.json
+package-lock.json
+*.ipa
+Sources/OSVehicleCatalog.h
+.DS_Store

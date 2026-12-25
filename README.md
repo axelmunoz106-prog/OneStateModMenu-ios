@@ -1,0 +1,75 @@
+# One State Mod Menu
+
+Mod menu para **One State RP** (iOS, Unity con il2cpp) hecho como dylib en
+Objective-C++ que se inyecta en el IPA desencriptado
+`com.Chillgaming.oneState-1.5.1-Decrypted.ipa`.
+
+Estado actual: **fase 1 — menú base y pipeline**. El menú, las pestañas, los
+ajustes persistentes, el buscador y el catálogo de coches y motos ya funcionan;
+las funciones de juego (aimbot, ESP, mods, anti ban) se conectan en las
+siguientes fases.
+
+## Qué incluye
+
+- **Ventana flotante** arrastrable (burbuja `OS`) que se ancla al borde de la
+  pantalla; los toques fuera del menú siguen llegando al juego.
+- **Panel oscuro con blur** y esquinas redondeadas con:
+  - cabecera y botón de cerrar (minimiza a la burbuja),
+  - buscador de funciones y vehículos,
+  - pestañas con icono: Aimbot, ESP, Jugador, Vehículo, Mundo, Cuenta, Ajustes,
+  - interruptores estilo iOS, deslizadores con valor, selectores segmentados y
+    botones de acción.
+- **Ajustes persistentes** en su propio dominio de `NSUserDefaults`
+  (`com.onestate.osmenu`).
+- **Gesto de tres dedos** para ocultar y mostrar todo el menú.
+- **Catálogo de coches y motos**: la pestaña Vehículo lista todos los vehículos
+  de `assets/vehicles.json` (buscables desde el buscador) y cada fila encola la
+  aparición del vehículo en `OSVehicleSpawner`, que es el punto donde se
+  enganchará el spawn real en la fase de il2cpp.
+
+## Estructura
+
+| Ruta | Qué es |
+| --- | --- |
+| `Sources/OSEntry.mm` | Constructor de la dylib: arranca la ventana y el gesto de tres dedos. |
+| `Sources/OSMenuWindow.h/.m` | Ventana superpuesta, burbuja flotante, apertura del panel. |
+| `Sources/OSMenuViewController.h/.m` | Interfaz del panel: celdas, pestañas, buscador, avisos. |
+| `Sources/OSSchema.h/.m` | Definición de pestañas, secciones y filas (ajustes). |
+| `Sources/OSSettings.h/.m` | Persistencia de ajustes en `NSUserDefaults`. |
+| `Sources/OSVehicleSpawner.h/.m` | Catálogo y cola de peticiones de aparición. |
+| `assets/vehicles.json` | Lista de coches y motos que genera el catálogo. |
+| `scripts/gen_catalog.py` | Convierte el JSON en `Sources/OSVehicleCatalog.h`. |
+| `scripts/gofile_download.mjs` | Descarga el IPA de Gofile con Playwright. |
+| `scripts/inject.py` | Añade el `LC_LOAD_DYLIB` con lief y reempaqueta el IPA. |
+| `.github/workflows/build.yml` | Compila la dylib con clang contra el SDK de iPhoneOS. |
+| `.github/workflows/package.yml` | Compila, descarga el IPA, inyecta y publica el IPA. |
+
+## Compilar e instalar
+
+1. Sube el repo a GitHub y ejecuta el workflow **Package IPA** (Actions →
+   Package IPA → Run workflow).
+2. Al terminar, descarga el artefacto **OneStateRP-ModMenu-IPA** (y la dylib
+   suelta en **OneStateMenu-dylib-final**).
+3. Instala el IPA con TrollStore, ESign, Sideloader o AltStore. El IPA original
+   está desencriptado y sin firmar, así que la herramienta de instalación debe
+   volver a firmarlo.
+
+Para solo compilar la dylib: ejecuta **Build dylib** y descarga
+**OneStateMenu-dylib**.
+
+## Notas técnicas
+
+- La dylib se compila con `xcrun --sdk iphoneos clang++` para arm64, iOS 15 o
+  superior, y se enlaza contra Foundation, UIKit, QuartzCore y CoreGraphics.
+- El desenlace de la dylib va en `@executable_path/Frameworks/OneStateMenu.dylib`,
+  que es donde `scripts/inject.py` la copia dentro de
+  `Payload/<App>.app/Frameworks/`.
+- Gofile ya solo da el listado de archivos por API a cuentas Premium, por eso
+  `scripts/gofile_download.mjs` abre la página con Playwright y captura el
+  enlace de descarga que la web recibe.
+- `OSVehicleCatalog.h` no se versiona: lo generan tanto `build.yml` como el
+  script local `python3 scripts/gen_catalog.py assets/vehicles.json
+  Sources/OSVehicleCatalog.h`.
+- La lista de vehículos de `assets/vehicles.json` es una lista semilla: se
+  substituirá por el catálogo exacto de prefabs cuando se ejecute el dump de
+  il2cpp.

@@ -1,0 +1,65 @@
+name: Package IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      gofile_url:
+        description: 'Enlace de Gofile del IPA (por defecto One State RP 1.5.1)'
+        required: false
+        default: 'https://gofile.io/d/CUDbV7Jm'
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+
+  package:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instalar Playwright y Chromium
+        run: |
+          npm init -y >/dev/null
+          npm install playwright@1.49.0
+          npx playwright install --with-deps chromium
+
+      - name: Descargar el IPA original de Gofile
+        run: node scripts/gofile_download.mjs "${{ inputs.gofile_url }}" original.ipa
+
+      - name: Descargar la dylib compilada
+        uses: actions/download-artifact@v4
+        with:
+          name: OneStateMenu-dylib
+          path: build
+
+      - name: Inyectar la dylib y reempaquetar el IPA
+        run: |
+          set -euo pipefail
+          python3 -m venv .venv
+          . .venv/bin/activate
+          pip install --quiet --upgrade pip
+          pip install --quiet lief
+          python3 scripts/inject.py original.ipa build/OneStateMenu.dylib OneStateRP-1.5.1-ModMenu.ipa
+          ls -lh original.ipa OneStateRP-1.5.1-ModMenu.ipa
+
+      - name: Publicar el IPA modificado
+        uses: actions/upload-artifact@v4
+        with:
+          name: OneStateRP-ModMenu-IPA
+          path: OneStateRP-1.5.1-ModMenu.ipa
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Publicar la dylib suelta
+        uses: actions/upload-artifact@v4
+        with:
+          name: OneStateMenu-dylib-final
+          path: build/OneStateMenu.dylib
+          if-no-files-found: error
