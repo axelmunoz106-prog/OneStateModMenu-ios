@@ -453,11 +453,24 @@ def c_array(name, items):
     return "\n".join(lines)
 
 
+def namespaced(classes):
+    """Nombres de clase como 'Espacio|Nombre' para que el resolvedor no tenga
+    que recorrer todas las clases del juego."""
+    result = []
+    for cls in classes:
+        name = cls.get("name") or ""
+        if not name:
+            continue
+        namespace = cls.get("namespace") or ""
+        result.append(namespace + "|" + name if namespace else name)
+    return result
+
+
 def write_names_header(path, result, metadata_version, class_count):
     parts = [
         "// Generado por scripts/dump.py. No editar a mano.",
-        "// Fuente: dump.cs de One State RP (global-metadata %s, %d clases)."
-        % (metadata_version, class_count),
+        "// Fuente: dump.cs de One State RP (global-metadata %s, %s clases)."
+        % (metadata_version, class_count if class_count else "?"),
         "#ifndef OS_GAME_NAMES_H",
         "#define OS_GAME_NAMES_H",
         "",
@@ -465,13 +478,18 @@ def write_names_header(path, result, metadata_version, class_count):
     for category in result["categories"]:
         key = category["key"]
         parts.append("// %s: %d clases, %d miembros candidatos" % (category["title"], len(category["classes"]), len(category["members"])))
-        parts.append(c_array("OS%sClassNames" % key, [c["name"] for c in category["classes"]]))
+        parts.append(c_array("OS%sClassNames" % key, namespaced(category["classes"])))
         parts.append(c_array("OS%sMemberNames" % key, category["members"]))
         parts.append("")
     parts.append("#endif")
     parts.append("")
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text("\n".join(parts), encoding="utf-8")
+
+
+def load_names_json(path):
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    return data, {"categories": data.get("categories", [])}
 
 
 def write_report(path, result, metadata_version, class_count, field_count, method_count, dump_cs_path=None):
@@ -574,6 +592,7 @@ def main():
     parser.add_argument("ipa", nargs="?", help="IPA a analizar")
     parser.add_argument("--dumper", help="Ruta a Il2CppDumper (ejecutable o Il2CppDumper.dll)")
     parser.add_argument("--dump-cs", help="dump.cs ya generado (evita extraer el IPA y ejecutar el dumper)")
+    parser.add_argument("--from-json", help="names.json ya generado: solo regenera GameNames.h")
     parser.add_argument("--workdir", default="build/dump", help="Carpeta de trabajo")
     parser.add_argument("--report", default="dumps/report.md", help="Informe Markdown de salida")
     parser.add_argument("--names", default="Sources/Generated/GameNames.h", help="Header C de salida")
@@ -583,6 +602,15 @@ def main():
 
     metadata_version = None
     dump_cs = None
+    if args.from_json:
+        data, result = load_names_json(args.from_json)
+        metadata_version = data.get("metadataVersion")
+        write_names_header(args.names, result, metadata_version, 0)
+        print("GameNames.h regenerado desde %s" % args.from_json)
+        for category in result["categories"]:
+            listed = ", ".join(c.get("name", "?") for c in category.get("classes", [])[:4]) or "-"
+            print("%-9s %s" % (category["key"], listed))
+        return 0
     if args.dump_cs:
         dump_cs = Path(args.dump_cs)
         if not dump_cs.exists():
