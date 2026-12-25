@@ -21,6 +21,20 @@ static const char *const OSEnterMethods[] = {"Enter", "EnterVehicle", "GetIn", "
 static const char *const OSWeaponExtraClasses[] = {"WeaponItem", "WeaponController", "WeaponView", NULL};
 static const char *const OSMarkerCandidates[] = {"WaypointMarker", "MapMarker", "Waypoint", "GPSMarker", "NavigationMarker", "PinMarker", "Marker", NULL};
 
+// Mundo y economía.
+static const char *const OSEnvironmentClasses[] = {"TimeCycle", "DayNightCycle", "TimeOfDay", "WorldTime", "TimeManager", "WeatherManager", "EnvironmentManager", "WorldManager", NULL};
+static const char *const OSTimeOfDayFields[] = {"timeOfDay", "TimeOfDay", "hour", "Hour", "gameTime", NULL};
+static const char *const OSWeatherFields[] = {"weather", "Weather", "weatherType", "WeatherType", "weatherId", NULL};
+static const char *const OSWeatherMethods[] = {"SetWeather", "ChangeWeather", NULL};
+static const char *const OSFreeCameraClasses[] = {"FreeCamera", "FreeCam", "CameraController", "SpectatorCamera", NULL};
+static const char *const OSEnabledFields[] = {"enabled", "Enabled", "isActive", "IsActive", "active", NULL};
+static const char *const OSAnimatorSpeedFields[] = {"speed", "Speed", NULL};
+static const char *const OSMoneyPlayerFields[] = {"money", "Money", "cash", "Cash", "balance", "Balance", "coins", "Coins", "moneyAmount", NULL};
+static const char *const OSLevelPlayerFields[] = {"level", "Level", "playerLevel", "PlayerLevel", "rank", NULL};
+static const char *const OSXPPlayerFields[] = {"xp", "XP", "experience", "Experience", "exp", "Exp", NULL};
+static const char *const OSUnlockMethods[] = {"UnlockAll", "UnlockAllItems", "UnlockEverything", "UnlockAllObjects", NULL};
+static const char *const OSItemManagerClasses[] = {"ItemUnlocker", "Inventory", "ItemManager", "ItemsManager", "ShopManager", NULL};
+
 typedef struct {
     void *klass;
     long offset;
@@ -47,6 +61,11 @@ static void *gRigidbodyClass = NULL;
 static void *(*gGetComponent)(void *, void *) = NULL;
 static OSVec3 (*gRbGetVelocity)(void *) = NULL;
 static void (*gRbSetVelocity)(void *, OSVec3) = NULL;
+static void *(*gGetGameObject)(void *) = NULL;
+static void (*gSetActive)(void *, bool) = NULL;
+static void *gAnimatorClass = NULL;
+static void *gAnimatorTypeObject = NULL;
+static void (*gSetTimeScale)(float) = NULL;
 static BOOL gRigidbodyResolved = NO;
 
 @interface OSMods ()
@@ -56,6 +75,10 @@ static BOOL gRigidbodyResolved = NO;
 @property (nonatomic, assign) BOOL prevInstantEnter;
 @property (nonatomic, assign) BOOL prevUnlockAll;
 @property (nonatomic, assign) BOOL loggedNoPlayer;
+@property (nonatomic, assign) BOOL prevFreeCamera;
+@property (nonatomic, assign) float appliedTimeScale;
+@property (nonatomic, assign) float lastTimeOfDay;
+@property (nonatomic, assign) NSInteger lastWeather;
 @end
 
 @implementation OSMods
@@ -198,10 +221,20 @@ static void OSResolveRigidbody(void) {
     void *componentClass = os_il2cpp_class_any_namespace("Component");
     if (componentClass) {
         gGetComponent = (void *(*)(void *, void *))os_il2cpp_method_pointer(componentClass, "GetComponent", 1);
+        gGetGameObject = (void *(*)(void *))os_il2cpp_method_pointer(componentClass, "get_gameObject", 0);
     }
     if (gRigidbodyClass) {
         gRbGetVelocity = (OSVec3 (*)(void *))os_il2cpp_method_pointer(gRigidbodyClass, "get_velocity", 0);
         gRbSetVelocity = (void (*)(void *, OSVec3))os_il2cpp_method_pointer(gRigidbodyClass, "set_velocity", 1);
+    }
+    void *gameObjectClass = os_il2cpp_class_any_namespace("GameObject");
+    if (gameObjectClass) {
+        gSetActive = (void (*)(void *, bool))os_il2cpp_method_pointer(gameObjectClass, "SetActive", 1);
+    }
+    gAnimatorClass = os_il2cpp_class_any_namespace("Animator");
+    void *timeClass = os_il2cpp_class_any_namespace("Time");
+    if (timeClass) {
+        gSetTimeScale = (void (*)(float))os_il2cpp_method_pointer(timeClass, "set_timeScale", 1);
     }
 }
 
@@ -227,6 +260,17 @@ static void OSResolveRigidbody(void) {
     return NO;
 }
 
+- (BOOL)anyWorldModActive:(OSSettings *)settings {
+    if ([settings doubleForKey:@"world.timeScale" defaultValue:1.0] != 1.0) return YES;
+    if ([settings boolForKey:@"world.freezeNPCs" defaultValue:NO]) return YES;
+    if ([settings boolForKey:@"world.freeCamera" defaultValue:NO]) return YES;
+    float timeOfDay = (float)[settings doubleForKey:@"world.timeOfDay" defaultValue:12.0];
+    if (fabsf(timeOfDay - self.lastTimeOfDay) > 0.01f) return YES;
+    NSInteger weather = [settings integerForKey:@"world.weather" defaultValue:0];
+    if (weather != self.lastWeather) return YES;
+    return NO;
+}
+
 - (void)tick {
     CFTimeInterval now = CACurrentMediaTime();
     float dt = (float)(now - self.lastTick);
@@ -234,7 +278,7 @@ static void OSResolveRigidbody(void) {
     if (dt < 0.0f || dt > 0.25f) dt = 1.0f / 60.0f;
 
     OSSettings *settings = [OSSettings shared];
-    if (![self anyPlayerModActive:settings] && ![self anyVehicleModActive:settings]) {
+    if (![self anyPlayerModActive:settings] && ![self anyVehicleModActive:settings] && ![self anyWorldModActive:settings]) {
         self.prevInstantEnter = NO;
         self.prevUnlockAll = NO;
         return;
@@ -250,6 +294,7 @@ static void OSResolveRigidbody(void) {
 
     [self applyPlayerWithSettings:settings world:world dt:dt];
     [self applyVehicleWithSettings:settings world:world dt:dt];
+    [self applyWorldWithSettings:settings world:world];
 }
 
 #pragma mark - Jugador
@@ -412,6 +457,213 @@ static void OSResolveRigidbody(void) {
         position.z += forward.z * 6.0f * dt;
         [world setPosition:position of:vehicle.transform];
     }
+}
+
+#pragma mark - Mundo y economía
+
+- (instancetype)init {
+    self = [super init];
+    if (self) {
+        _appliedTimeScale = 1.0f;
+        _lastTimeOfDay = 12.0f;
+        _lastWeather = 0;
+    }
+    return self;
+}
+
+- (void)applyWorldWithSettings:(OSSettings *)settings world:(OSWorld *)world {
+    OSResolveRigidbody();
+
+    // Escala de tiempo y cámara lenta (Time.timeScale).
+    float timeScale = (float)[settings doubleForKey:@"world.timeScale" defaultValue:1.0];
+    if (gSetTimeScale) {
+        if (fabsf(timeScale - self.appliedTimeScale) > 0.001f || timeScale != 1.0f) {
+            gSetTimeScale(timeScale);
+            self.appliedTimeScale = timeScale;
+        }
+    }
+
+    // Hora del día: se aplica solo cuando se mueve el deslizador.
+    float timeOfDay = (float)[settings doubleForKey:@"world.timeOfDay" defaultValue:12.0];
+    if (fabsf(timeOfDay - self.lastTimeOfDay) > 0.01f) {
+        self.lastTimeOfDay = timeOfDay;
+        [self applyEnvironmentValue:timeOfDay fieldNames:OSTimeOfDayFields world:world label:"la hora del día"];
+    }
+
+    // Clima: se aplica solo cuando cambia el selector.
+    NSInteger weather = [settings integerForKey:@"world.weather" defaultValue:0];
+    if (weather != self.lastWeather) {
+        self.lastWeather = weather;
+        [self applyWeatherIndex:(int32_t)weather world:world];
+    }
+
+    // Congelar NPCs.
+    if ([settings boolForKey:@"world.freezeNPCs" defaultValue:NO]) {
+        [self freezeNPCsInWorld:world];
+    }
+
+    // Vista libre: se activa al encender el interruptor.
+    BOOL freeCamera = [settings boolForKey:@"world.freeCamera" defaultValue:NO];
+    if (freeCamera && !self.prevFreeCamera) {
+        [self activateFreeCamera:world];
+    }
+    self.prevFreeCamera = freeCamera;
+}
+
+- (void)applyEnvironmentValue:(double)value
+                   fieldNames:(const char *const *)fieldNames
+                        world:(OSWorld *)world
+                        label:(const char *)label {
+    NSArray<NSValue *> *objects = [world componentsForCandidates:OSEnvironmentClasses];
+    if (objects.count == 0) {
+        NSLog(@"[OneState] Mundo: no se encontró componente para %s", label);
+        return;
+    }
+    for (NSValue *value in objects) {
+        void *object = value.pointerValue;
+        void *klass = os_il2cpp_object_class(object);
+        if (!klass) continue;
+        long offset = OSFindTypedField(klass, fieldNames, "System.Single");
+        if (offset >= 0) {
+            OSWriteFloat(object, offset, (float)value);
+            NSLog(@"[OneState] Mundo: %s aplicada (%.2f)", label, value);
+            return;
+        }
+        offset = OSFindTypedField(klass, fieldNames, "System.Int32");
+        if (offset >= 0) {
+            OSWriteInt(object, offset, (int32_t)value);
+            NSLog(@"[OneState] Mundo: %s aplicada (%d)", label, (int32_t)value);
+            return;
+        }
+    }
+    NSLog(@"[OneState] Mundo: ningún campo reconocible para %s", label);
+}
+
+- (void)applyWeatherIndex:(int32_t)index world:(OSWorld *)world {
+    NSArray<NSValue *> *objects = [world componentsForCandidates:OSEnvironmentClasses];
+    for (NSValue *value in objects) {
+        void *object = value.pointerValue;
+        void *klass = os_il2cpp_object_class(object);
+        if (!klass) continue;
+        long offset = OSFindTypedField(klass, OSWeatherFields, "System.Int32");
+        if (offset >= 0) {
+            OSWriteInt(object, offset, index);
+            NSLog(@"[OneState] Mundo: clima aplicado (%d)", index);
+            return;
+        }
+        for (int i = 0; OSWeatherMethods[i]; i++) {
+            void *method = os_il2cpp_method_pointer(klass, OSWeatherMethods[i], 1);
+            if (method) {
+                ((void (*)(void *, int32_t))method)(object, index);
+                NSLog(@"[OneState] Mundo: clima aplicado con %s(%d)", OSWeatherMethods[i], index);
+                return;
+            }
+        }
+    }
+    NSLog(@"[OneState] Mundo: no se encontró cómo cambiar el clima");
+}
+
+- (void)freezeNPCsInWorld:(OSWorld *)world {
+    if (!gGetComponent || !gAnimatorClass) return;
+    if (!gAnimatorTypeObject) {
+        gAnimatorTypeObject = os_il2cpp_type_object(gAnimatorClass);
+    }
+    if (!gAnimatorTypeObject) return;
+    for (OSWorldEntity *entity in world.entities) {
+        if (!entity.isPlayer || !entity.hasNPCFlag || !entity.isNPC || !entity.object) continue;
+        void *animator = gGetComponent(entity.object, gAnimatorTypeObject);
+        if (!animator) continue;
+        void *klass = os_il2cpp_object_class(animator);
+        if (!klass) continue;
+        long offset = OSFindTypedField(klass, OSAnimatorSpeedFields, "System.Single");
+        if (offset >= 0) OSWriteFloat(animator, offset, 0.0f);
+    }
+}
+
+- (void)activateFreeCamera:(OSWorld *)world {
+    NSArray<NSValue *> *objects = [world componentsForCandidates:OSFreeCameraClasses];
+    if (objects.count == 0) {
+        NSLog(@"[OneState] Mundo: no se encontró componente de vista libre");
+        return;
+    }
+    void *component = objects.firstObject.pointerValue;
+    if (gGetGameObject && gSetActive) {
+        void *gameObject = gGetGameObject(component);
+        if (gameObject) {
+            gSetActive(gameObject, true);
+            NSLog(@"[OneState] Mundo: vista libre activada");
+            return;
+        }
+    }
+    void *klass = os_il2cpp_object_class(component);
+    if (klass) {
+        long offset = OSFindTypedField(klass, OSEnabledFields, "System.Boolean");
+        if (offset >= 0) {
+            OSWriteBool(component, offset, YES);
+            NSLog(@"[OneState] Mundo: vista libre activada por campo enabled");
+            return;
+        }
+    }
+}
+
+- (BOOL)teleportToX:(float)x y:(float)y z:(float)z {
+    OSWorld *world = [OSWorld shared];
+    if (![world prepare]) return NO;
+    [world refresh];
+    OSWorldEntity *local = world.localPlayer;
+    if (!local) return NO;
+    [world setPosition:(OSVec3){x, y, z} of:local.transform];
+    NSLog(@"[OneState] Mundo: teletransporte a (%.1f, %.1f, %.1f)", x, y, z);
+    return YES;
+}
+
+- (BOOL)writePlayerNumber:(double)value names:(const char *const *)names {
+    OSWorld *world = [OSWorld shared];
+    if (![world prepare]) return NO;
+    [world refresh];
+    OSWorldEntity *local = world.localPlayer;
+    if (!local || !local.object) return NO;
+    void *klass = os_il2cpp_object_class(local.object);
+    if (!klass) return NO;
+
+    long offset = OSFindTypedField(klass, names, "System.Int32");
+    if (offset >= 0) {
+        OSWriteInt(local.object, offset, (int32_t)value);
+        return YES;
+    }
+    offset = OSFindTypedField(klass, names, "System.Single");
+    if (offset >= 0) {
+        OSWriteFloat(local.object, offset, (float)value);
+        return YES;
+    }
+    return NO;
+}
+
+- (BOOL)setMoney:(double)value {
+    return [self writePlayerNumber:value names:OSMoneyPlayerFields];
+}
+
+- (BOOL)setLevel:(double)value {
+    return [self writePlayerNumber:value names:OSLevelPlayerFields];
+}
+
+- (BOOL)setXP:(double)value {
+    return [self writePlayerNumber:value names:OSXPPlayerFields];
+}
+
+- (BOOL)unlockAllItems {
+    OSWorld *world = [OSWorld shared];
+    if (![world prepare]) return NO;
+    [world refresh];
+
+    OSWorldEntity *local = world.localPlayer;
+    if (local && local.object && OSInvokeMethod(local.object, OSUnlockMethods)) return YES;
+
+    NSArray<NSValue *> *managers = [world componentsForCandidates:OSItemManagerClasses];
+    for (NSValue *value in managers) {
+        if (OSInvokeMethod(value.pointerValue, OSUnlockMethods)) return YES;
+    }
+    return NO;
 }
 
 #pragma mark - Diagnóstico

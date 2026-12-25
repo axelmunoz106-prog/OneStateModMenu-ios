@@ -160,6 +160,12 @@ static OSTab *OSMakeTab(NSString *key, NSString *title, NSString *symbol, NSArra
             OSToggle(@"world.freeCamera", @"Cámara libre", @"", NO),
             OSButton(@"world.teleportCoords", @"Teletransporte a coordenadas", @"", @"teleportCoords"),
         ]),
+        OSMakeSection(@"Economía", @[
+            OSButton(@"world.setMoney", @"Establecer dinero", @"Se sincroniza con el servidor", @"setMoney"),
+            OSButton(@"world.setLevel", @"Establecer nivel", @"Se sincroniza con el servidor", @"setLevel"),
+            OSButton(@"world.setXP", @"Establecer XP", @"Se sincroniza con el servidor", @"setXP"),
+            OSButton(@"world.unlockItems", @"Desbloquear objetos", @"Puede sincronizarse con el servidor", @"unlockItems"),
+        ]),
     ]);
 
     OSTab *account = OSMakeTab(@"account", @"Cuenta", @"person.crop.circle", @[

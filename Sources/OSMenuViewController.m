@@ -642,6 +642,53 @@ static UIColor *OSRowBackground(void) {
     return rows;
 }
 
+- (void)promptNumberWithTitle:(NSString *)title
+                      message:(NSString *)message
+                    onConfirm:(void (^)(double value))onConfirm {
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:title
+                                                                   message:message
+                                                            preferredStyle:UIAlertControllerStyleAlert];
+    [alert addTextFieldWithConfigurationHandler:^(UITextField *textField) {
+        textField.keyboardType = UIKeyboardTypeNumbersAndPunctuation;
+        textField.placeholder = @"Valor";
+        textField.textAlignment = NSTextAlignmentCenter;
+    }];
+    [alert addAction:[UIAlertAction actionWithTitle:@"Cancelar" style:UIAlertActionStyleCancel handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:@"Aplicar"
+                                              style:UIAlertActionStyleDefault
+                                            handler:^(UIAlertAction *action) {
+        NSString *text = [alert.textFields.firstObject.text ?: @"" stringByTrimmingCharactersInSet:
+                          [NSCharacterSet whitespaceAndNewlineCharacterSet]];
+        onConfirm(text.doubleValue);
+    }]];
+    [self presentViewController:alert animated:YES completion:nil];
+}
+
+- (void)promptTeleportCoordinates {
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Teletransporte"
+                                                                   message:@"Coordenadas del mundo (X, Y, Z)"
+                                                            preferredStyle:UIAlertControllerStyleAlert];
+    for (NSString *placeholder in @[@"X", @"Y", @"Z"]) {
+        [alert addTextFieldWithConfigurationHandler:^(UITextField *textField) {
+            textField.keyboardType = UIKeyboardTypeNumbersAndPunctuation;
+            textField.placeholder = placeholder;
+            textField.textAlignment = NSTextAlignmentCenter;
+        }];
+    }
+    [alert addAction:[UIAlertAction actionWithTitle:@"Cancelar" style:UIAlertActionStyleCancel handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:@"Ir"
+                                              style:UIAlertActionStyleDefault
+                                            handler:^(UIAlertAction *action) {
+        double x = [alert.textFields[0].text ?: @"0" doubleValue];
+        double y = [alert.textFields[1].text ?: @"0" doubleValue];
+        double z = [alert.textFields[2].text ?: @"0" doubleValue];
+        BOOL ok = [[OSMods shared] teleportToX:(float)x y:(float)y z:(float)z];
+        [self showToast:ok ? [NSString stringWithFormat:@"Teletransporte a %.1f, %.1f, %.1f", x, y, z]
+                           : @"No se encontró el jugador local"];
+    }]];
+    [self presentViewController:alert animated:YES completion:nil];
+}
+
 - (void)promptSaveProfile {
     UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Guardar perfil"
                                                                    message:@"Ponle un nombre a la configuración actual"
@@ -813,6 +860,46 @@ static UIColor *OSRowBackground(void) {
     }
     if ([action isEqualToString:@"saveProfile"]) {
         [self promptSaveProfile];
+        return;
+    }
+    if ([action isEqualToString:@"teleportCoords"]) {
+        [self promptTeleportCoordinates];
+        return;
+    }
+    if ([action isEqualToString:@"setMoney"]) {
+        [self promptNumberWithTitle:@"Dinero"
+                             message:@"Se escribe en el jugador local; puede sincronizarse con el servidor"
+                           onConfirm:^(double value) {
+            BOOL ok = [[OSMods shared] setMoney:value];
+            [self showToast:ok ? [NSString stringWithFormat:@"Dinero: %.0f (sincroniza con el servidor)", value]
+                               : @"No se encontró el campo de dinero"];
+        }];
+        return;
+    }
+    if ([action isEqualToString:@"setLevel"]) {
+        [self promptNumberWithTitle:@"Nivel"
+                             message:@"Se escribe en el jugador local; puede sincronizarse con el servidor"
+                           onConfirm:^(double value) {
+            BOOL ok = [[OSMods shared] setLevel:value];
+            [self showToast:ok ? [NSString stringWithFormat:@"Nivel: %.0f (sincroniza con el servidor)", value]
+                               : @"No se encontró el campo de nivel"];
+        }];
+        return;
+    }
+    if ([action isEqualToString:@"setXP"]) {
+        [self promptNumberWithTitle:@"XP"
+                             message:@"Se escribe en el jugador local; puede sincronizarse con el servidor"
+                           onConfirm:^(double value) {
+            BOOL ok = [[OSMods shared] setXP:value];
+            [self showToast:ok ? [NSString stringWithFormat:@"XP: %.0f (sincroniza con el servidor)", value]
+                               : @"No se encontró el campo de XP"];
+        }];
+        return;
+    }
+    if ([action isEqualToString:@"unlockItems"]) {
+        BOOL ok = [[OSMods shared] unlockAllItems];
+        [self showToast:ok ? @"Objetos desbloqueados (sincroniza con el servidor)"
+                           : @"No se encontró método para desbloquear"];
         return;
     }
     if ([action hasPrefix:@"loadProfile:"]) {

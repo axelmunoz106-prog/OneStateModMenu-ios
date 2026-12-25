@@ -32,6 +32,12 @@ siguientes fases.
   busca clases a partir de las listas de candidatos de
   `Sources/Generated/GameNames.h`. Al arrancar registra en el log qué clase
   encuentra para jugador, vehículo, cámara, armas, salud, dinero, cuenta y ban.
+- **Sección Mundo y economía** (`Sources/OSMods.h/.m`): escala de tiempo y
+  cámara lenta con `Time.timeScale`, hora del día y clima sobre los componentes
+  del entorno, congelar NPCs por su `Animator`, vista libre con el componente
+  `FreeCamera`, teletransporte por coordenadas y economía (dinero, nivel, XP en
+  los campos del jugador local y desbloqueo de objetos) avisando por toast de
+  que los cambios de economía pueden sincronizarse con el servidor.
 - **Perfiles, personalización e informe** (`Sources/OSSettings.h/.m`,
   `Sources/OSDebugReport.h/.m`): perfiles de ajustes con
   nombre (guardar con diálogo, cargar y borrar todos), escala y opacidad del
