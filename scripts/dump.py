@@ -75,7 +75,7 @@ CATEGORIES = [
     {
         "key": "Health",
         "title": "Salud",
-        "class_keywords": ["health", "damage", "hurt", "vital", "stat"],
+        "class_keywords": ["health", "damage", "hurt", "vital", "hp"],
         "class_prefer": ["Health", "HealthSystem", "Damageable", "IDamageable"],
         "member_keywords": ["health", "hp", "maxhealth", "currenthealth", "damage", "die", "heal"],
     },
@@ -376,8 +376,16 @@ def score_class(cls, category):
         score += 2
     if cls["kind"] == "enum":
         score *= 0.3
+    if cls["kind"] == "struct":
+        score *= 0.6
     if cls["name"].startswith("<"):
         score *= 0.2
+
+    namespaze = (cls["namespace"] or "").lower()
+    for noisy in ("system", "cysharp", "chillui", "fmod", "facebook", "animancer", "textcore", "unityengine.uielements"):
+        if namespaze.startswith(noisy):
+            score *= 0.5
+            break
     return score
 
 
