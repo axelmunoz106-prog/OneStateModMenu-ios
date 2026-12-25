@@ -1,6 +1,6 @@
 name: Build dylib
 
-# Compila OneStateMenu.dylib contra el SDK de iPhoneOS y la publica como artefacto.
+# Compila OneStateMenu.dylib para iOS (arm64) con clang y el SDK de iPhoneOS.
 on:
   push:
     paths:
@@ -13,10 +13,33 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Instalar herramientas
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang lld llvm git xz-utils file
+
+      - name: Caché del SDK de iPhoneOS
+        id: sdk-cache
+        uses: actions/cache@v4
+        with:
+          path: sdk
+          key: iphoneos-sdk-16.5
+
+      - name: Descargar el SDK de iPhoneOS (theos/sdks)
+        if: steps.sdk-cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/theos/sdks.git sdk-repo
+          cd sdk-repo
+          git sparse-checkout set iPhoneOS16.5.sdk
+          mv iPhoneOS16.5.sdk ../sdk
+          cd ..
+          rm -rf sdk-repo
+          ls sdk | head
 
       - name: Generar el catálogo de vehículos
         run: python3 scripts/gen_catalog.py assets/vehicles.json Sources/OSVehicleCatalog.h
@@ -24,26 +47,30 @@ jobs:
       - name: Compilar OneStateMenu.dylib
         run: |
           set -euo pipefail
-          SDK="$(xcrun --sdk iphoneos --show-sdk-path)"
           mkdir -p build
           SRCS="$(find Sources -type f \( -name '*.m' -o -name '*.mm' \) | sort)"
           echo "$SRCS"
-          xcrun --sdk iphoneos clang++ \
-            -arch arm64 \
-            -miphoneos-version-min=15.0 \
-            -isysroot "$SDK" \
+          clang++ \
+            -target arm64-apple-ios15.0 \
+            -isysroot "$PWD/sdk" \
             -fobjc-arc \
             -O2 \
             -dynamiclib \
-            -install_name @executable_path/Frameworks/OneStateMenu.dylib \
+            -fuse-ld=lld \
             -Wl,-adhoc_codesign \
+            -install_name @executable_path/Frameworks/OneStateMenu.dylib \
             -framework Foundation \
             -framework UIKit \
             -framework QuartzCore \
             -framework CoreGraphics \
             -o build/OneStateMenu.dylib $SRCS
           file build/OneStateMenu.dylib
-          xcrun otool -hv build/OneStateMenu.dylib | head -n 5
+
+      - name: Comprobar la dylib
+        run: |
+          set -euo pipefail
+          llvm-objdump --macho --private-headers build/OneStateMenu.dylib | grep -E 'LC_ID_DYLIB|LC_BUILD_VERSION' -A2 || true
+          ls -lh build/OneStateMenu.dylib
 
       - name: Publicar la dylib
         uses: actions/upload-artifact@v4
