@@ -4,6 +4,7 @@
 #import "OSMenuViewController.h"
 #import "OSMods.h"
 #import "OSSettings.h"
+#import "OSSJobs.h"
 
 @interface OSMenuWindow ()
 @property (nonatomic, strong) UIButton *bubbleButton;
