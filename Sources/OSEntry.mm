@@ -2,6 +2,7 @@
 #import <objc/runtime.h>
 
 #import "OSMenuWindow.h"
+#import "OSIL2CPP.h"
 
 static const void *OSThreeFingerKey = &OSThreeFingerKey;
 
@@ -39,6 +40,10 @@ static void OSAttachThreeFingerRecognizer(UIWindow *window) {
                         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(1.0 * NSEC_PER_SEC)),
                                        dispatch_get_main_queue(), ^{
                                            [OSBootstrap installOverlay];
+                                       });
+                        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(8.0 * NSEC_PER_SEC)),
+                                       dispatch_get_main_queue(), ^{
+                                           os_il2cpp_log_status();
                                        });
                     }];
 

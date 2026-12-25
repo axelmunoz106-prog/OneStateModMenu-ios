@@ -26,22 +26,37 @@ siguientes fases.
   de `assets/vehicles.json` (buscables desde el buscador) y cada fila encola la
   aparición del vehículo en `OSVehicleSpawner`, que es el punto donde se
   enganchará el spawn real en la fase de il2cpp.
+- **Lector de nombres il2cpp** (`Sources/OSIL2CPP.h/.mm`): resuelve por `dlsym`
+  las funciones de UnityFramework (`il2cpp_domain_get`, `class_from_name`,
+  `field_get_offset`, `class_get_method_from_name`, `resolve_icall`, etc.) y
+  busca clases a partir de las listas de candidatos de
+  `Sources/Generated/GameNames.h`. Al arrancar registra en el log qué clase
+  encuentra para jugador, vehículo, cámara, armas, salud, dinero, cuenta y ban.
+- **Dump automático** (`scripts/dump.py`): saca del IPA `UnityFramework` y
+  `global-metadata.dat` (troceando el binario si es fat), ejecuta Il2CppDumper,
+  analiza `dump.cs` y escribe `dumps/report.md`, `dumps/names.json`,
+  `dumps/dump.cs.gz` y `Sources/Generated/GameNames.h`. El workflow
+  **Dump il2cpp** hace todo eso y commitea el resultado.
 
 ## Estructura
 
 | Ruta | Qué es |
 | --- | --- |
-| `Sources/OSEntry.mm` | Constructor de la dylib: arranca la ventana y el gesto de tres dedos. |
+| `Sources/OSEntry.mm` | Constructor de la dylib: arranca la ventana, el gesto de tres dedos y el diagnóstico de il2cpp. |
 | `Sources/OSMenuWindow.h/.m` | Ventana superpuesta, burbuja flotante, apertura del panel. |
 | `Sources/OSMenuViewController.h/.m` | Interfaz del panel: celdas, pestañas, buscador, avisos. |
 | `Sources/OSSchema.h/.m` | Definición de pestañas, secciones y filas (ajustes). |
 | `Sources/OSSettings.h/.m` | Persistencia de ajustes en `NSUserDefaults`. |
 | `Sources/OSVehicleSpawner.h/.m` | Catálogo y cola de peticiones de aparición. |
+| `Sources/OSIL2CPP.h/.mm` | Resolvedor il2cpp por dlsym y diagnóstico de nombres. |
+| `Sources/Generated/GameNames.h` | Listas de clases y miembros candidatos (lo genera el dump). |
 | `assets/vehicles.json` | Lista de coches y motos que genera el catálogo. |
 | `scripts/gen_catalog.py` | Convierte el JSON en `Sources/OSVehicleCatalog.h`. |
+| `scripts/dump.py` | Dump de il2cpp: extrae del IPA, ejecuta Il2CppDumper y genera informe y nombres. |
 | `scripts/gofile_download.mjs` | Descarga el IPA de Gofile con Playwright. |
 | `scripts/inject.py` | Añade el `LC_LOAD_DYLIB` con lief y reempaqueta el IPA. |
 | `.github/workflows/build.yml` | Compila la dylib con clang contra el SDK de iPhoneOS. |
+| `.github/workflows/dump.yml` | Ejecuta el dump y guarda informe, dump.cs y GameNames.h. |
 | `.github/workflows/package.yml` | Compila, descarga el IPA, inyecta y publica el IPA. |
 
 ## Compilar e instalar
@@ -60,6 +75,22 @@ Para solo compilar la dylib: ejecuta **Build dylib** y descarga
 **OneStateMenu-dylib** (compila en Linux con clang + SDK de iPhoneOS de
 theos/sdks; una pasada tarda ~20 s).
 
+Para el dump de nombres: ejecuta **Dump il2cpp** en Actions. Descarga el IPA,
+descomprime solo lo necesario, corre Il2CppDumper, deja en el repo
+`dumps/report.md`, `dumps/names.json`, `dumps/dump.cs.gz` y
+`Sources/Generated/GameNames.h`, y publica además `dump.cs` como artefacto
+(`il2cpp-dump-cs`). En local, si ya tienes el IPA y `dotnet`:
+
+```bash
+python3 scripts/dump.py original.ipa --dumper build/dumper/Il2CppDumper.dll
+```
+
+Y para reanalizar un `dump.cs` ya existente sin tocar el IPA:
+
+```bash
+python3 scripts/dump.py --dump-cs dumps/dump.cs
+```
+
 ## Notas técnicas
 
 - La dylib se compila con `xcrun --sdk iphoneos clang++` para arm64, iOS 15 o
@@ -76,3 +107,8 @@ theos/sdks; una pasada tarda ~20 s).
 - La lista de vehículos de `assets/vehicles.json` es una lista semilla: se
   substituirá por el catálogo exacto de prefabs cuando se ejecute el dump de
   il2cpp.
+- `dumps/dump.cs.gz` y el artefacto `il2cpp-dump-cs` sirven para revisar clases
+  y para abrirlos con REA, que lee el mismo dump que produce Il2CppDumper.
+- `Sources/Generated/GameNames.h` se versiona con listas vacías: el workflow del
+  dump lo sustituye por los candidatos reales, y el resolvedor acepta listas
+  vacías sin fallar.

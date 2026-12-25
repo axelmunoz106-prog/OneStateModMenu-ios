@@ -1,0 +1,95 @@
+name: Dump il2cpp
+
+# Descarga el IPA, ejecuta Il2CppDumper con scripts/dump.py y guarda en el
+# repositorio el informe, names.json, dump.cs comprimido y GameNames.h.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/dump.py'
+      - '.github/workflows/dump.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Instalar Playwright y Chromium
+        run: |
+          npm init -y >/dev/null
+          npm install playwright@1.49.0
+          npx playwright install --with-deps chromium
+
+      - name: Descargar el IPA original de Gofile
+        run: node scripts/gofile_download.mjs "https://gofile.io/d/CUDbV7Jm" original.ipa
+
+      - name: Configurar .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Descargar Il2CppDumper
+        run: |
+          set -euo pipefail
+          mkdir -p build/dumper
+          curl -sSL -o build/dumper.zip \
+            https://github.com/Perfare/Il2CppDumper/releases/download/v6.7.46/Il2CppDumper-net7-v6.7.46.zip
+          unzip -q build/dumper.zip -d build/dumper
+          ls build/dumper
+
+      - name: Ejecutar el dump
+        env:
+          DOTNET_ROLL_FORWARD: LatestMajor
+        run: |
+          set -euo pipefail
+          DLL="$(find build/dumper -maxdepth 1 -name 'Il2CppDumper.dll' | head -n 1)"
+          echo "Dumper: $DLL"
+          python3 scripts/dump.py original.ipa \
+            --dumper "$DLL" \
+            --workdir build/dump \
+            --report dumps/report.md \
+            --names Sources/Generated/GameNames.h \
+            --names-json dumps/names.json \
+            --dump-gz dumps/dump.cs.gz
+
+      - name: Publicar el informe y los nombres
+        uses: actions/upload-artifact@v4
+        with:
+          name: il2cpp-dump
+          path: |
+            dumps/report.md
+            dumps/names.json
+            dumps/dump.cs.gz
+            Sources/Generated/GameNames.h
+          if-no-files-found: error
+
+      - name: Publicar dump.cs completo
+        uses: actions/upload-artifact@v4
+        with:
+          name: il2cpp-dump-cs
+          path: build/dump/dump.cs
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Guardar el dump en el repositorio
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dumps Sources/Generated/GameNames.h
+          if git diff --cached --quiet; then
+            echo "Sin cambios respecto al dump anterior"
+          else
+            git commit -m "Dump de il2cpp: informe de clases y nombres candidatos"
+            git push
+          fi

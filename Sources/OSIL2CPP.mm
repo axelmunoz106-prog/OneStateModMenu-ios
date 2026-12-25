@@ -1,0 +1,213 @@
+#import <Foundation/Foundation.h>
+#import <dlfcn.h>
+#import <stdlib.h>
+#import <string.h>
+
+#import "OSIL2CPP.h"
+#import "Generated/GameNames.h"
+
+namespace {
+
+typedef struct {
+    void *(*domain_get)(void);
+    void **(*domain_get_assemblies)(void *, size_t *);
+    void *(*assembly_get_image)(void *);
+    void *(*class_from_name)(void *, const char *, const char *);
+    void *(*class_get_field_from_name)(void *, const char *);
+    size_t (*field_get_offset)(void *);
+    void *(*class_get_method_from_name)(void *, const char *, int);
+    void *(*resolve_icall)(const char *);
+    const char *(*class_get_name)(void *);
+    size_t (*image_get_class_count)(void *);
+    void *(*image_get_class)(void *, size_t);
+    bool ready;
+} OSApi;
+
+OSApi gApi = {};
+
+bool resolveApi(void) {
+    if (gApi.ready) return true;
+
+    void *handle = RTLD_DEFAULT;
+    gApi.domain_get = (void *(*)(void))dlsym(handle, "il2cpp_domain_get");
+    gApi.domain_get_assemblies = (void **(*)(void *, size_t *))dlsym(handle, "il2cpp_domain_get_assemblies");
+    gApi.assembly_get_image = (void *(*)(void *))dlsym(handle, "il2cpp_assembly_get_image");
+    gApi.class_from_name = (void *(*)(void *, const char *, const char *))dlsym(handle, "il2cpp_class_from_name");
+    gApi.class_get_field_from_name = (void *(*)(void *, const char *))dlsym(handle, "il2cpp_class_get_field_from_name");
+    gApi.field_get_offset = (size_t(*)(void *))dlsym(handle, "il2cpp_field_get_offset");
+    gApi.class_get_method_from_name = (void *(*)(void *, const char *, int))dlsym(handle, "il2cpp_class_get_method_from_name");
+    gApi.resolve_icall = (void *(*)(const char *))dlsym(handle, "il2cpp_resolve_icall");
+    gApi.class_get_name = (const char *(*)(void *))dlsym(handle, "il2cpp_class_get_name");
+    gApi.image_get_class_count = (size_t(*)(void *))dlsym(handle, "il2cpp_image_get_class_count");
+    gApi.image_get_class = (void *(*)(void *, size_t))dlsym(handle, "il2cpp_image_get_class");
+
+    gApi.ready = gApi.domain_get && gApi.domain_get_assemblies && gApi.assembly_get_image &&
+                 gApi.class_from_name && gApi.class_get_field_from_name && gApi.field_get_offset &&
+                 gApi.class_get_method_from_name && gApi.resolve_icall && gApi.class_get_name;
+    return gApi.ready;
+}
+
+size_t assemblyCount(void) {
+    if (!resolveApi()) return 0;
+    void *domain = gApi.domain_get();
+    if (!domain) return 0;
+    size_t count = 0;
+    gApi.domain_get_assemblies(domain, &count);
+    return count;
+}
+
+void **assemblyImages(size_t *outCount) {
+    if (!resolveApi()) return NULL;
+    void *domain = gApi.domain_get();
+    if (!domain) return NULL;
+    size_t count = 0;
+    void **assemblies = gApi.domain_get_assemblies(domain, &count);
+    if (!assemblies || count == 0) return NULL;
+
+    static void **cache = NULL;
+    static size_t cacheCount = 0;
+    if (cache && cacheCount == count) {
+        if (outCount) *outCount = cacheCount;
+        return cache;
+    }
+    if (cache) free(cache);
+    cache = (void **)calloc(count, sizeof(void *));
+    if (!cache) return NULL;
+    size_t found = 0;
+    for (size_t i = 0; i < count; i++) {
+        void *image = gApi.assembly_get_image(assemblies[i]);
+        if (image) cache[found++] = image;
+    }
+    cacheCount = found;
+    if (outCount) *outCount = cacheCount;
+    return cache;
+}
+
+int candidateCount(const char *const *candidates) {
+    if (!candidates) return 0;
+    int count = 0;
+    while (candidates[count]) count++;
+    return count;
+}
+
+}  // namespace
+
+extern "C" bool os_il2cpp_available(void) {
+    return resolveApi() && assemblyCount() > 0;
+}
+
+extern "C" int os_il2cpp_assembly_count(void) {
+    return (int)assemblyCount();
+}
+
+extern "C" void *os_il2cpp_class_from_name(const char *namespaze, const char *name) {
+    if (!resolveApi() || !name) return NULL;
+    size_t count = 0;
+    void **images = assemblyImages(&count);
+    if (!images) return NULL;
+    const char *ns = namespaze ? namespaze : "";
+    for (size_t i = 0; i < count; i++) {
+        void *klass = gApi.class_from_name(images[i], ns, name);
+        if (klass) return klass;
+    }
+    return NULL;
+}
+
+extern "C" void *os_il2cpp_class_any_namespace(const char *name) {
+    if (!resolveApi() || !name) return NULL;
+
+    // Primero con espacio de nombres vacío, que es donde suelen estar las clases del juego.
+    void *klass = os_il2cpp_class_from_name("", name);
+    if (klass) return klass;
+
+    // Después recorriendo todas las clases de cada imagen.
+    if (!gApi.image_get_class_count || !gApi.image_get_class) return NULL;
+    size_t count = 0;
+    void **images = assemblyImages(&count);
+    if (!images) return NULL;
+    for (size_t i = 0; i < count; i++) {
+        size_t classCount = gApi.image_get_class_count(images[i]);
+        for (size_t j = 0; j < classCount; j++) {
+            void *candidate = gApi.image_get_class(images[i], j);
+            if (!candidate) continue;
+            const char *candidateName = gApi.class_get_name(candidate);
+            if (candidateName && strcmp(candidateName, name) == 0) {
+                return candidate;
+            }
+        }
+    }
+    return NULL;
+}
+
+extern "C" void *os_il2cpp_class_from_candidates(const char *const *candidates) {
+    if (!candidates) return NULL;
+    for (int i = 0; candidates[i]; i++) {
+        void *klass = os_il2cpp_class_any_namespace(candidates[i]);
+        if (klass) return klass;
+    }
+    return NULL;
+}
+
+extern "C" long os_il2cpp_field_offset(void *klass, const char *fieldName) {
+    if (!resolveApi() || !klass || !fieldName) return -1;
+    void *field = gApi.class_get_field_from_name(klass, fieldName);
+    if (!field) return -1;
+    return (long)gApi.field_get_offset(field);
+}
+
+extern "C" void *os_il2cpp_method_from_name(void *klass, const char *methodName, int argCount) {
+    if (!resolveApi() || !klass || !methodName) return NULL;
+    return gApi.class_get_method_from_name(klass, methodName, argCount);
+}
+
+extern "C" void *os_il2cpp_method_pointer(void *klass, const char *methodName, int argCount) {
+    void *method = os_il2cpp_method_from_name(klass, methodName, argCount);
+    if (!method) return NULL;
+    // El primer campo de MethodInfo es el puntero de código.
+    return *(void **)method;
+}
+
+extern "C" void *os_il2cpp_resolve_icall(const char *name) {
+    if (!resolveApi() || !name) return NULL;
+    return gApi.resolve_icall(name);
+}
+
+extern "C" const char *os_il2cpp_class_name(void *klass) {
+    if (!resolveApi() || !klass) return NULL;
+    return gApi.class_get_name(klass);
+}
+
+static void logCategory(const char *label, const char *const *candidates) {
+    int total = candidateCount(candidates);
+    if (total == 0) {
+        NSLog(@"[OneState] %s: sin candidatos en GameNames.h", [NSString stringWithUTF8String:label]);
+        return;
+    }
+    void *klass = os_il2cpp_class_from_candidates(candidates);
+    if (klass) {
+        const char *found = os_il2cpp_class_name(klass);
+        NSLog(@"[OneState] %s: %s (de %d candidatos)",
+              [NSString stringWithUTF8String:label],
+              found ? [NSString stringWithUTF8String:found] : @"?",
+              total);
+    } else {
+        NSLog(@"[OneState] %s: ninguna de las %d clases candidatas existe en este binario",
+              [NSString stringWithUTF8String:label], total);
+    }
+}
+
+extern "C" void os_il2cpp_log_status(void) {
+    if (!os_il2cpp_available()) {
+        NSLog(@"[OneState] il2cpp no disponible todavía (UnityFramework sin cargar o símbolos no exportados)");
+        return;
+    }
+    NSLog(@"[OneState] il2cpp listo: %d ensamblados", os_il2cpp_assembly_count());
+    logCategory("Player", OSPlayerClassNames);
+    logCategory("Vehicle", OSVehicleClassNames);
+    logCategory("Camera", OSCameraClassNames);
+    logCategory("Weapon", OSWeaponClassNames);
+    logCategory("Health", OSHealthClassNames);
+    logCategory("Money", OSMoneyClassNames);
+    logCategory("Account", OSAccountClassNames);
+    logCategory("Ban", OSBanClassNames);
+}
