@@ -86,4 +86,64 @@ static NSString *const OSSettingsSuite = @"com.onestate.osmenu";
     [self notifyChangeForKey:@"*"];
 }
 
+#pragma mark - Perfiles
+
+static NSString *const OSProfilesKey = @"profiles";
+
+- (NSDictionary *)snapshot {
+    NSDictionary *domain = [_defaults persistentDomainForName:OSSettingsSuite] ?: @{};
+    NSMutableDictionary *values = [NSMutableDictionary dictionary];
+    for (NSString *key in domain) {
+        if ([key isEqualToString:OSProfilesKey] || [key hasPrefix:@"account.uuidMap"]) continue;
+        id value = domain[key];
+        if ([value isKindOfClass:[NSNumber class]] || [value isKindOfClass:[NSString class]]) {
+            values[key] = value;
+        }
+    }
+    return values;
+}
+
+- (void)applySnapshot:(NSDictionary *)values {
+    for (NSString *key in values) {
+        id value = values[key];
+        if ([value isKindOfClass:[NSNumber class]] || [value isKindOfClass:[NSString class]]) {
+            [_defaults setObject:value forKey:key];
+        }
+    }
+    [_defaults synchronize];
+    [self notifyChangeForKey:@"*"];
+}
+
+- (NSDictionary *)profiles {
+    NSDictionary *stored = [_defaults dictionaryForKey:OSProfilesKey];
+    return [stored isKindOfClass:[NSDictionary class]] ? stored : @{};
+}
+
+- (NSArray<NSString *> *)profileNames {
+    return [[self.profiles allKeys] sortedArrayUsingSelector:@selector(localizedCaseInsensitiveCompare:)];
+}
+
+- (BOOL)saveCurrentAsProfile:(NSString *)name {
+    NSString *trimmed = [name stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceAndNewlineCharacterSet]];
+    if (trimmed.length == 0) return NO;
+    NSMutableDictionary *profiles = [NSMutableDictionary dictionaryWithDictionary:self.profiles];
+    profiles[trimmed] = [self snapshot];
+    [_defaults setObject:profiles forKey:OSProfilesKey];
+    [_defaults synchronize];
+    return YES;
+}
+
+- (BOOL)loadProfileNamed:(NSString *)name {
+    NSDictionary *profiles = [self profiles];
+    NSDictionary *values = profiles[name];
+    if (![values isKindOfClass:[NSDictionary class]]) return NO;
+    [self applySnapshot:values];
+    return YES;
+}
+
+- (void)deleteAllProfiles {
+    [_defaults removeObjectForKey:OSProfilesKey];
+    [_defaults synchronize];
+}
+
 @end

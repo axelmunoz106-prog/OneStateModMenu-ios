@@ -555,4 +555,31 @@ static void *OSFindBone(void *root, const char *const *names) {
     return NO;
 }
 
+- (NSString *)diagnostics {
+    NSMutableString *text = [NSMutableString string];
+    [text appendFormat:@"il2cpp disponible: %s · ensamblados: %d\n",
+     os_il2cpp_available() ? "sí" : "no", os_il2cpp_assembly_count()];
+    [text appendFormat:@"Unity API: cam=%d w2s=%d pos=%d transform=%d find=%d euler=%d setEuler=%d setPos=%d forward=%d linecast=%d\n",
+     gGetMainCamera != NULL, osw_world_to_screen != NULL, osw_transform_position != NULL,
+     gGetTransform != NULL, gFindObjectsOfType != NULL, gGetEulerAngles != NULL,
+     gSetEulerAngles != NULL, gSetPosition != NULL, gGetForward != NULL, gLinecast != NULL];
+    [text appendFormat:@"Cámara: %s · entidades: %lu · jugador local: %s · equipo local: %s\n",
+     [self camera] ? "sí" : "no", (unsigned long)self.entities.count,
+     self.localPlayer ? "sí" : "no", self.hasLocalTeam ? "sí" : "no"];
+
+    [text appendFormat:@"Clases de escena encontradas: %d\n", gTargetClassCount];
+    for (int i = 0; i < gTargetClassCount; i++) {
+        OSTargetClass *info = &gTargetClasses[i];
+        const char *name = os_il2cpp_class_name(info->klass);
+        [text appendFormat:@"  %s%s · nombre=%ld vida=%ld vidaMax=%ld equipo=%ld local=%ld npc=%ld\n",
+         name ? name : "?", info->isPlayer ? " (jugador)" : " (vehículo)",
+         info->nameOffset, info->healthOffset, info->maxHealthOffset, info->teamOffset,
+         info->localOffset, info->npcOffset];
+    }
+    if (gTargetClassCount == 0) {
+        [text appendString:@"  ninguna: revisa las listas de GameNames.h\n"];
+    }
+    return text;
+}
+
 @end

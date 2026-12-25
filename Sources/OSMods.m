@@ -414,6 +414,28 @@ static void OSResolveRigidbody(void) {
     }
 }
 
+#pragma mark - Diagnóstico
+
+- (NSString *)diagnostics {
+    NSMutableString *text = [NSMutableString string];
+    [text appendFormat:@"Jugador local: %s\n", self.loggedNoPlayer ? "no encontrado" : "encontrado (o aún sin comprobar)"];
+    [text appendFormat:@"Campo velocidad: %s (offset %ld)\n",
+     gSpeedScaler.found ? "sí" : "no", gSpeedScaler.offset];
+    [text appendFormat:@"Campo salto: %s (offset %ld)\n",
+     gJumpScaler.found ? "sí" : "no", gJumpScaler.offset];
+    [text appendFormat:@"Campo munición: %s (offset %ld)\n",
+     gAmmoCache.searched && gAmmoCache.offset >= 0 ? "sí" : "no", gAmmoCache.offset];
+    [text appendFormat:@"Campo retroceso: %s (offset %ld)\n",
+     gRecoilCache.searched && gRecoilCache.offset >= 0 ? "sí" : "no", gRecoilCache.offset];
+    [text appendFormat:@"Campo recarga: %s (offset %ld)\n",
+     gReloadScaler.found ? "sí" : "no", gReloadScaler.offset];
+    [text appendFormat:@"Campo bloqueo de vehículo: %s (offset %ld)\n",
+     gLockedCache.searched && gLockedCache.offset >= 0 ? "sí" : "no", gLockedCache.offset];
+    [text appendFormat:@"Rigidbody: clase=%d getVelocity=%d setVelocity=%d\n",
+     gRigidbodyClass != NULL, gRbGetVelocity != NULL, gRbSetVelocity != NULL];
+    return text;
+}
+
 #pragma mark - Marcador
 
 - (BOOL)teleportToMarker {

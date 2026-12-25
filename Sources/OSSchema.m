@@ -185,6 +185,7 @@ static OSTab *OSMakeTab(NSString *key, NSString *title, NSString *symbol, NSArra
             OSToggle(@"menu.threeFinger", @"Ocultar con tres dedos", @"", YES),
         ]),
         OSMakeSection(@"Aplicación", @[
+            OSButton(@"menu.debugReport", @"Guardar informe de depuración", @"Clases resueltas y pendientes", @"debugReport"),
             OSButton(@"menu.resetSettings", @"Restablecer ajustes", @"", @"resetSettings"),
             OSButton(@"menu.about", @"Acerca de", @"One State Mod Menu 1.0.0", @"about"),
         ]),

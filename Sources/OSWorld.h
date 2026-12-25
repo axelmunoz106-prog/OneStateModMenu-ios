@@ -92,6 +92,10 @@ extern OSVec3 (*osw_world_to_screen)(void *camera, OSVec3 position);
 /// Lee un campo booleano por lista de nombres candidatos; NO si no existe.
 - (BOOL)readBool:(BOOL *)outValue fromObject:(void *)object names:(const char *const *)names;
 
+/// Informe de depuración: funciones de Unity resueltas y clases de escena
+/// encontradas con los campos que se localizaron en cada una.
+- (NSString *)diagnostics;
+
 @end
 
 NS_ASSUME_NONNULL_END

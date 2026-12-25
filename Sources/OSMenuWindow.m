@@ -11,6 +11,7 @@
 @property (nonatomic, strong) UIView *panelContainer;
 @property (nonatomic, assign) BOOL panelVisible;
 @property (nonatomic, assign) BOOL overlayHidden;
+@property (nonatomic, assign) BOOL appearanceObserved;
 @property (nonatomic, strong) UIPanGestureRecognizer *bubblePan;
 @end
 
@@ -104,6 +105,23 @@
     self.hidden = NO;
     self.overlayHidden = NO;
     self.bubbleButton.hidden = NO;
+
+    if (!self.appearanceObserved) {
+        self.appearanceObserved = YES;
+        __weak OSMenuWindow *weakSelf = self;
+        [[NSNotificationCenter defaultCenter]
+            addObserverForName:OSSettingsDidChangeNotification
+                        object:nil
+                         queue:[NSOperationQueue mainQueue]
+                    usingBlock:^(NSNotification *note) {
+                        NSString *key = note.userInfo[@"key"];
+                        if ([key isEqualToString:@"menu.scale"] ||
+                            [key isEqualToString:@"menu.opacity"] ||
+                            [key isEqualToString:@"menu.accent"] || [key isEqualToString:@"*"]) {
+                            [weakSelf applyMenuAppearance];
+                        }
+                    }];
+    }
 }
 
 - (void)layoutSubviews {
@@ -160,6 +178,34 @@
 
 #pragma mark - Panel
 
+- (CGFloat)menuScale {
+    double value = [[OSSettings shared] doubleForKey:@"menu.scale" defaultValue:1.0];
+    if (value < 0.7) value = 0.7;
+    if (value > 1.3) value = 1.3;
+    return (CGFloat)value;
+}
+
+- (CGFloat)menuOpacity {
+    double value = [[OSSettings shared] doubleForKey:@"menu.opacity" defaultValue:0.95];
+    if (value < 0.5) value = 0.5;
+    if (value > 1.0) value = 1.0;
+    return (CGFloat)value;
+}
+
+- (CGAffineTransform)scaledTransform:(CGFloat)factor {
+    CGFloat scale = [self menuScale] * factor;
+    return CGAffineTransformMakeScale(scale, scale);
+}
+
+/// Aplica escala y opacidad del menú cuando cambian sus ajustes.
+- (void)applyMenuAppearance {
+    if (self.panelVisible) {
+        self.panelContainer.transform = [self scaledTransform:1.0];
+        self.panelContainer.alpha = [self menuOpacity];
+    }
+    [self.menu reloadFromSettings];
+}
+
 - (void)setPanelVisible:(BOOL)visible animated:(BOOL)animated {
     if (visible == self.panelVisible) return;
     self.panelVisible = visible;
@@ -167,23 +213,23 @@
     if (visible) {
         [self.menu reloadFromSettings];
         self.panelContainer.hidden = NO;
-        self.panelContainer.transform = CGAffineTransformMakeScale(0.94, 0.94);
-        [UIView animateWithDuration:0.22
+        self.panelContainer.transform = [self scaledTransform:0.94];
+        [UIView animateWithDuration:animated ? 0.22 : 0.0
                               delay:0
                             options:UIViewAnimationOptionCurveEaseOut
                          animations:^{
-                             self.panelContainer.alpha = 1.0;
-                             self.panelContainer.transform = CGAffineTransformIdentity;
+                             self.panelContainer.alpha = [self menuOpacity];
+                             self.panelContainer.transform = [self scaledTransform:1.0];
                          }
                          completion:nil];
     } else {
         [self.menu.view endEditing:YES];
-        [UIView animateWithDuration:0.18
+        [UIView animateWithDuration:animated ? 0.18 : 0.0
                               delay:0
                             options:UIViewAnimationOptionCurveEaseIn
                          animations:^{
                              self.panelContainer.alpha = 0.0;
-                             self.panelContainer.transform = CGAffineTransformMakeScale(0.94, 0.94);
+                             self.panelContainer.transform = [self scaledTransform:0.94];
                          }
                          completion:^(BOOL finished) {
                              if (!self.panelVisible) self.panelContainer.hidden = YES;

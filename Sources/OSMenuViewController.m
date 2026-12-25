@@ -1,5 +1,6 @@
 #import "OSMenuViewController.h"
 #import "OSAccount.h"
+#import "OSDebugReport.h"
 #import "OSMods.h"
 #import "OSSchema.h"
 #import "OSSettings.h"
@@ -344,6 +345,7 @@ static UIColor *OSRowBackground(void) {
 @property (nonatomic, strong) UILabel *toastLabel;
 @property (nonatomic, assign) NSInteger toastGeneration;
 @property (nonatomic, copy) NSArray<OSAccountKeychainEntry *> *keychainSnapshot;
+@property (nonatomic, copy) NSArray<NSString *> *profileSnapshot;
 @end
 
 @implementation OSMenuViewController
@@ -548,6 +550,12 @@ static UIColor *OSRowBackground(void) {
                 [result addObject:@{@"title": @"Claves del keychain", @"rows": keychainRows}];
             }
         }
+        if ([tab.key isEqualToString:@"settings"] && t == self.selectedTab) {
+            NSArray<OSRow *> *profileRows = [self profileRows];
+            if (profileRows.count > 0) {
+                [result addObject:@{@"title": @"Perfiles", @"rows": profileRows}];
+            }
+        }
     }
 
     if (query.length > 0 && result.count == 0) {
@@ -598,6 +606,61 @@ static UIColor *OSRowBackground(void) {
         [rows addObject:row];
     }
     return rows;
+}
+
+- (NSArray<OSRow *> *)profileRows {
+    self.profileSnapshot = [[OSSettings shared] profileNames];
+    NSMutableArray<OSRow *> *rows = [NSMutableArray array];
+
+    OSRow *save = [OSRow new];
+    save.kind = OSRowKindButton;
+    save.key = @"profile.save";
+    save.title = @"Guardar perfil actual…";
+    save.subtitle = [NSString stringWithFormat:@"%lu perfiles guardados",
+                     (unsigned long)self.profileSnapshot.count];
+    save.action = @"saveProfile";
+    [rows addObject:save];
+
+    for (NSString *name in self.profileSnapshot) {
+        OSRow *row = [OSRow new];
+        row.kind = OSRowKindButton;
+        row.key = [@"profile." stringByAppendingString:name];
+        row.title = name;
+        row.subtitle = @"Cargar perfil";
+        row.action = [@"loadProfile:" stringByAppendingString:name];
+        [rows addObject:row];
+    }
+
+    if (self.profileSnapshot.count > 0) {
+        OSRow *clear = [OSRow new];
+        clear.kind = OSRowKindButton;
+        clear.key = @"profile.deleteAll";
+        clear.title = @"Borrar todos los perfiles";
+        clear.action = @"deleteProfiles";
+        [rows addObject:clear];
+    }
+    return rows;
+}
+
+- (void)promptSaveProfile {
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"Guardar perfil"
+                                                                   message:@"Ponle un nombre a la configuración actual"
+                                                            preferredStyle:UIAlertControllerStyleAlert];
+    [alert addTextFieldWithConfigurationHandler:^(UITextField *textField) {
+        textField.placeholder = @"Nombre del perfil";
+        textField.autocapitalizationType = UITextAutocapitalizationTypeNone;
+    }];
+    __weak OSMenuViewController *weakSelf = self;
+    [alert addAction:[UIAlertAction actionWithTitle:@"Cancelar" style:UIAlertActionStyleCancel handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:@"Guardar"
+                                              style:UIAlertActionStyleDefault
+                                            handler:^(UIAlertAction *action) {
+        NSString *name = alert.textFields.firstObject.text ?: @"";
+        BOOL ok = [[OSSettings shared] saveCurrentAsProfile:name];
+        [weakSelf rebuildSections];
+        [weakSelf showToast:ok ? [NSString stringWithFormat:@"Perfil guardado: %@", name] : @"Nombre vacío"];
+    }]];
+    [self presentViewController:alert animated:YES completion:nil];
 }
 
 - (OSRow *)rowAtIndexPath:(NSIndexPath *)indexPath {
@@ -746,6 +809,32 @@ static UIColor *OSRowBackground(void) {
     if ([action isEqualToString:@"randomizeIDs"]) {
         [[OSAccount shared] randomizeIdentifiers];
         [self showToast:@"Identificadores aleatorizados"];
+        return;
+    }
+    if ([action isEqualToString:@"saveProfile"]) {
+        [self promptSaveProfile];
+        return;
+    }
+    if ([action hasPrefix:@"loadProfile:"]) {
+        NSString *name = [action substringFromIndex:[@"loadProfile:" length]];
+        BOOL ok = [[OSSettings shared] loadProfileNamed:name];
+        [self rebuildSections];
+        [self showToast:ok ? [NSString stringWithFormat:@"Perfil cargado: %@", name] : @"No se encontró el perfil"];
+        return;
+    }
+    if ([action isEqualToString:@"deleteProfiles"]) {
+        [[OSSettings shared] deleteAllProfiles];
+        [self rebuildSections];
+        [self showToast:@"Perfiles borrados"];
+        return;
+    }
+    if ([action isEqualToString:@"debugReport"]) {
+        NSString *path = [OSDebugReport writeReport];
+        if (path.length > 0) {
+            [self showToast:[NSString stringWithFormat:@"Informe guardado: %@", path.lastPathComponent]];
+        } else {
+            [self showToast:@"No se pudo guardar el informe"];
+        }
         return;
     }
     if ([action isEqualToString:@"refreshKeychain"]) {

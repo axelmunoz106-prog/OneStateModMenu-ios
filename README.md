@@ -32,6 +32,13 @@ siguientes fases.
   busca clases a partir de las listas de candidatos de
   `Sources/Generated/GameNames.h`. Al arrancar registra en el log qué clase
   encuentra para jugador, vehículo, cámara, armas, salud, dinero, cuenta y ban.
+- **Perfiles, personalización e informe** (`Sources/OSSettings.h/.m`,
+  `Sources/OSDebugReport.h/.m`): perfiles de ajustes con
+  nombre (guardar con diálogo, cargar y borrar todos), escala y opacidad del
+  panel aplicadas al instante, color de acento, gesto de tres dedos para ocultar
+  y botón de cerrar que minimiza a la burbuja, y botón que escribe
+  `Documents/OneStateMenu-debug.txt` con las clases resueltas y las que faltan
+  (más el diagnóstico de il2cpp, mundo y mods).
 - **Sección Cuenta: reseteo de ban y cuenta nueva** (`Sources/OSAccount.h/.m`):
   botones para limpiar el keychain, borrar `NSUserDefaults`, cachés y cookies,
   contenedores de grupo de la app y aleatorizar identificadores (swizzle de
@@ -87,6 +94,7 @@ siguientes fases.
 | `Sources/OSAimbot.h/.m` | Aimbot con FOV, suavizado, huesos y modo silencioso. |
 | `Sources/OSMods.h/.m` | Mods de jugador y vehículo. |
 | `Sources/OSAccount.h/.m` | Limpieza de cuenta, keychain, identificadores y bypass de ban. |
+| `Sources/OSDebugReport.h/.m` | Informe de depuración con clases resueltas y pendientes. |
 | `Sources/OSWorld.h/.m` | Acceso al mundo del juego (cámara, entidades, huesos, visión). |
 | `Sources/OSIL2CPP.h/.mm` | Resolvedor il2cpp por dlsym y diagnóstico de nombres. |
 | `Sources/Generated/GameNames.h` | Listas de clases y miembros candidatos (lo genera el dump). |

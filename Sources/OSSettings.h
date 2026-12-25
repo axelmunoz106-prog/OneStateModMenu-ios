@@ -25,6 +25,16 @@ extern NSString *const OSSettingsDidChangeNotification;
 
 - (void)resetAll;
 
+/// Instantánea de todos los ajustes (clave -> NSNumber/NSString).
+- (NSDictionary *)snapshot;
+- (void)applySnapshot:(NSDictionary *)values;
+
+/// Perfiles de configuración con nombre.
+- (NSArray<NSString *> *)profileNames;
+- (BOOL)saveCurrentAsProfile:(NSString *)name;
+- (BOOL)loadProfileNamed:(NSString *)name;
+- (void)deleteAllProfiles;
+
 @end
 
 NS_ASSUME_NONNULL_END

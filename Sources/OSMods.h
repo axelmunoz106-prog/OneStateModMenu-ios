@@ -14,6 +14,9 @@ NS_ASSUME_NONNULL_BEGIN
 /// Teletransporta al jugador local al marcador del mapa. NO si no lo encuentra.
 - (BOOL)teleportToMarker;
 
+/// Informe de depuración: campos encontrados para cada mod.
+- (NSString *)diagnostics;
+
 @end
 
 NS_ASSUME_NONNULL_END
