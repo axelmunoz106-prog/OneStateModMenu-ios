@@ -10,7 +10,7 @@
 //   node scripts/gofile_download.mjs https://gofile.io/d/CUDbV7Jm original.ipa
 
 import { chromium } from 'playwright';
-import { createWriteStream } from 'node:fs';
+import { createWriteStream, statSync } from 'node:fs';
 import { pipeline } from 'node:stream/promises';
 import { Readable } from 'node:stream';
 
@@ -89,23 +89,46 @@ async function main() {
   const cookies = await context.cookies('https://gofile.io');
   const cookieHeader = cookies.map((c) => `${c.name}=${c.value}`).join('; ');
   const userAgent = await page.evaluate(() => navigator.userAgent);
+  const baseHeaders = {
+    Cookie: cookieHeader,
+    Referer: pageUrl,
+    'User-Agent': userAgent,
+  };
 
-  const response = await fetch(found.value, {
-    headers: {
-      Cookie: cookieHeader,
-      Referer: pageUrl,
-      'User-Agent': userAgent,
-    },
-  });
+  const attempts = 5;
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    let start = 0;
+    try {
+      start = statSync(output).size;
+    } catch (error) {
+      start = 0;
+    }
 
-  if (!response.ok || !response.body) {
-    await browser.close();
-    throw new Error('La descarga falló con HTTP ' + response.status);
+    const headers = { ...baseHeaders };
+    if (start > 0) headers.Range = `bytes=${start}-`;
+
+    try {
+      const response = await fetch(found.value, { headers });
+      if ((!response.ok && response.status !== 206) || !response.body) {
+        throw new Error('HTTP ' + response.status);
+      }
+      const append = start > 0 && response.status === 206;
+      await pipeline(
+        Readable.fromWeb(response.body),
+        createWriteStream(output, { flags: append ? 'a' : 'w' })
+      );
+      await browser.close();
+      console.log('Descargado: ' + output);
+      return;
+    } catch (error) {
+      console.error(`Intento ${attempt}/${attempts} fallido: ${error.message}`);
+      if (attempt === attempts) {
+        await browser.close();
+        throw error;
+      }
+      await page.waitForTimeout(3000);
+    }
   }
-
-  await pipeline(Readable.fromWeb(response.body), createWriteStream(output));
-  await browser.close();
-  console.log('Descargado: ' + output);
 }
 
 main().catch((error) => {
