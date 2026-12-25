@@ -1,4 +1,5 @@
 #import "OSMenuWindow.h"
+#import "OSAimbot.h"
 #import "OSESP.h"
 #import "OSMenuViewController.h"
 #import "OSSettings.h"
@@ -35,6 +36,7 @@
     }
 
     [[OSESP shared] attachToRootView:self.rootViewController.view];
+    [[OSAimbot shared] attachToRootView:self.rootViewController.view];
 
     if (!self.bubbleButton) {
         UIButton *button = [UIButton buttonWithType:UIButtonTypeCustom];
@@ -197,6 +199,7 @@
 - (void)toggleVisibility {
     self.overlayHidden = !self.overlayHidden;
     [[OSESP shared] setHidden:self.overlayHidden];
+    [[OSAimbot shared] setHidden:self.overlayHidden];
     if (self.overlayHidden) {
         self.bubbleButton.hidden = YES;
         self.panelContainer.hidden = YES;

@@ -53,6 +53,9 @@ void *os_il2cpp_object_class(void *object);
 int os_il2cpp_array_length(void *array);
 void *os_il2cpp_array_get(void *array, int index);
 
+/// Crea una cadena administrada de il2cpp a partir de UTF-8.
+void *os_il2cpp_string_new(const char *utf8);
+
 /// Puntero al campo de un objeto a partir de su desplazamiento.
 static inline void *os_il2cpp_field_ptr(void *object, long offset) {
     if (!object || offset < 0) return NULL;

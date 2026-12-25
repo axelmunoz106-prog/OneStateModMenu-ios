@@ -32,6 +32,17 @@ siguientes fases.
   busca clases a partir de las listas de candidatos de
   `Sources/Generated/GameNames.h`. Al arrancar registra en el log qué clase
   encuentra para jugador, vehículo, cámara, armas, salud, dinero, cuenta y ban.
+- **Aimbot** (`Sources/OSAimbot.h/.m`): elige el objetivo más cercano al centro
+  dentro del círculo de FOV (visible cuando «Mostrar círculo FOV» está activo),
+  con radio deslizable, suavizado, hueso objetivo (cabeza, cuello, pecho o
+  pelvis; usa los huesos reales del rig si los encuentra por nombre y si no una
+  altura proporcional), modo silencioso (aplica la rotación solo en el
+  fotograma del disparo y devuelve la vista del jugador), prioridad de
+  vehículos, ignorar NPCs y comprobación de visibilidad con `Physics.Linecast`.
+  Se apaga sola si el resolvedor no encuentra cámara, jugadores o huesos.
+- **Mundo compartido** (`Sources/OSWorld.h/.m`): cámara principal, proyección a
+  pantalla, enumeración de jugadores y vehículos con sus campos (vida, equipo,
+  nombre, NPC) y búsqueda de huesos, usado por el ESP y por el aimbot.
 - **ESP de jugadores y vehículos** (`Sources/OSESP.h/.m`): capa transparente a
   pantalla completa sobre el juego que no bloquea los toques, con un
   `CADisplayLink` a 30 fps. Con la cámara principal (`Camera.get_main`) y
@@ -57,6 +68,8 @@ siguientes fases.
 | `Sources/OSSettings.h/.m` | Persistencia de ajustes en `NSUserDefaults`. |
 | `Sources/OSVehicleSpawner.h/.m` | Catálogo y cola de peticiones de aparición. |
 | `Sources/OSESP.h/.m` | ESP de jugadores y vehículos sobre la escena. |
+| `Sources/OSAimbot.h/.m` | Aimbot con FOV, suavizado, huesos y modo silencioso. |
+| `Sources/OSWorld.h/.m` | Acceso al mundo del juego (cámara, entidades, huesos, visión). |
 | `Sources/OSIL2CPP.h/.mm` | Resolvedor il2cpp por dlsym y diagnóstico de nombres. |
 | `Sources/Generated/GameNames.h` | Listas de clases y miembros candidatos (lo genera el dump). |
 | `assets/vehicles.json` | Lista de coches y motos que genera el catálogo. |

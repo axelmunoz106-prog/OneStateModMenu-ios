@@ -27,6 +27,7 @@ typedef struct {
     bool (*class_is_subclass_of)(void *, void *, bool);
     void *(*object_get_class)(void *);
     uint32_t (*array_length)(void *);
+    void *(*string_new)(const char *);
     bool ready;
 } OSApi;
 
@@ -53,6 +54,7 @@ bool resolveApi(void) {
     gApi.class_is_subclass_of = (bool (*)(void *, void *, bool))dlsym(handle, "il2cpp_class_is_subclass_of");
     gApi.object_get_class = (void *(*)(void *))dlsym(handle, "il2cpp_object_get_class");
     gApi.array_length = (uint32_t(*)(void *))dlsym(handle, "il2cpp_array_length");
+    gApi.string_new = (void *(*)(const char *))dlsym(handle, "il2cpp_string_new");
 
     gApi.ready = gApi.domain_get && gApi.domain_get_assemblies && gApi.assembly_get_image &&
                  gApi.class_from_name && gApi.class_get_field_from_name && gApi.field_get_offset &&
@@ -226,6 +228,11 @@ extern "C" void *os_il2cpp_array_get(void *array, int index) {
     if (length <= 0 || index < 0 || index >= length) return NULL;
     // En arrays de referencias los elementos empiezan tras 32 bytes de cabecera.
     return *(void **)((char *)array + 32 + (size_t)index * sizeof(void *));
+}
+
+extern "C" void *os_il2cpp_string_new(const char *utf8) {
+    if (!resolveApi() || !utf8 || !gApi.string_new) return NULL;
+    return gApi.string_new(utf8);
 }
 
 static void logCategory(const char *label, const char *const *candidates) {
