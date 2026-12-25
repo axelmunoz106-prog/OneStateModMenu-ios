@@ -1,0 +1,2461 @@
+{
+  "metadataVersion": 31,
+  "categories": [
+    {
+      "key": "Player",
+      "title": "Jugador",
+      "classes": [
+        {
+          "name": "Player",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.PlayersFeature.Components",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 70.0
+        },
+        {
+          "name": "LocalPlayer",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.PlayersFeature.Components",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 54.0
+        },
+        {
+          "name": "Avatar",
+          "namespace": "UnityEngine",
+          "kind": "class",
+          "base": "Object",
+          "fields": 0,
+          "methods": 32,
+          "interesting": [
+            "GetPreRotation",
+            "GetPostRotation",
+            "Internal_GetPreRotation",
+            "Internal_GetPostRotation",
+            "Internal_GetPreRotation_Injected",
+            "Internal_GetPostRotation_Injected"
+          ],
+          "score": 20.0
+        },
+        {
+          "name": "Entity",
+          "namespace": "Scellecs.Morpeh",
+          "kind": "struct",
+          "base": "IEquatable<Entity>",
+          "fields": 0,
+          "methods": 12,
+          "interesting": [],
+          "score": 20.0
+        },
+        {
+          "name": "Character",
+          "namespace": "UnityEngine.TextCore.Text",
+          "kind": "class",
+          "base": "TextElement",
+          "fields": 0,
+          "methods": 3,
+          "interesting": [],
+          "score": 20.0
+        },
+        {
+          "name": "SettingsPlayerPrefsKeys",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.SettingsFeature.Constants",
+          "kind": "class",
+          "base": "",
+          "fields": 75,
+          "methods": 0,
+          "interesting": [
+            "\"SETTINGS_OPTIMIZE_NICKNAMES\"",
+            "\"SETTINGS_PED_DAMAGE_INDICATOR\"",
+            "\"SETTINGS_VEHICLE_DAMAGE_INDICATOR\"",
+            "\"SETTINGS_WHEELS_SMOKE\"",
+            "\"WALKIE_TALKIE_AUTO_CONNECT_TO_FACTION_ON_LOGIN\"",
+            "\"SPEED_MEASUREMENT\"",
+            "\"PHOTO_MODE_SHOW_NICKNAMES_KEY\"",
+            "\"SETTINGS_OPTIMIZE_NICKNAMES_KEY\"",
+            "\"AUTO_SKIP_BANNERS\""
+          ],
+          "score": 13.0
+        },
+        {
+          "name": "PlayerRespawn",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.RespawnFeature.Components",
+          "kind": "struct",
+          "base": "ITagComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "PlayerRespawned",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.RespawnFeature.Components",
+          "kind": "struct",
+          "base": "ITagComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "PlayerRespawnCancel",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.RespawnFeature.Components",
+          "kind": "struct",
+          "base": "ITagComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "PlayerSpawnDatagram",
+          "namespace": "dev.Scripts.GameScripts.Main.Datagrams",
+          "kind": "struct",
+          "base": "INetworkDatagram, IWriteable, IReadable",
+          "fields": 0,
+          "methods": 2,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "PlayerDespawnAnyVehicleDatagram",
+          "namespace": "dev.Scripts.Networking.IBNet.IBNet_Datagrams",
+          "kind": "struct",
+          "base": "INetworkDatagram, IWriteable, IReadable",
+          "fields": 0,
+          "methods": 2,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "PlayerTrySpawnVehicleParkingDatagram",
+          "namespace": "dev.Scripts.GameScripts.Parking.Datagrams",
+          "kind": "struct",
+          "base": "INetworkDatagram, IWriteable, IReadable",
+          "fields": 0,
+          "methods": 2,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "PlayerFactionUtils",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.FactionsFeature.Systems",
+          "kind": "class",
+          "base": "IDirect, IInjectable",
+          "fields": 0,
+          "methods": 18,
+          "interesting": [
+            "TryGetInternshipFaction",
+            "GetLocalFactionRank",
+            "GetLocalFaction",
+            "GetFaction",
+            "GetInternshipFaction",
+            "TryGetFactionResource",
+            "TryGetFactionResource",
+            "HasLocalFactionVacation"
+          ],
+          "score": 11.0
+        },
+        {
+          "name": "PlayerRewardFlagsService",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.PlayerRewardFlagsFeature.Systems",
+          "kind": "class",
+          "base": "IDirect",
+          "fields": 10,
+          "methods": 17,
+          "interesting": [
+            "\"unlock_faction\"",
+            "IsUnlockFactionFlag"
+          ],
+          "score": 11.0
+        },
+        {
+          "name": "CharacterBody",
+          "namespace": "Lightbug.CharacterControllerPro.Core",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 13,
+          "interesting": [],
+          "score": 10.0
+        },
+        {
+          "name": "CharacterBrain",
+          "namespace": "Lightbug.CharacterControllerPro.Implementation",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 19,
+          "interesting": [],
+          "score": 10.0
+        },
+        {
+          "name": "CharacterDebug",
+          "namespace": "Lightbug.CharacterControllerPro.Core",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 18,
+          "interesting": [],
+          "score": 10.0
+        },
+        {
+          "name": "CharacterState",
+          "namespace": "Lightbug.CharacterControllerPro.Implementation",
+          "kind": "class",
+          "base": "MonoBehaviour, IUpdatable",
+          "fields": 0,
+          "methods": 25,
+          "interesting": [],
+          "score": 10.0
+        },
+        {
+          "name": "EntityProvider",
+          "namespace": "Scellecs.Morpeh.Providers",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 13,
+          "interesting": [],
+          "score": 10.0
+        },
+        {
+          "name": "CharacterDetector",
+          "namespace": "Lightbug.CharacterControllerPro.Demo",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 11,
+          "interesting": [],
+          "score": 10.0
+        },
+        {
+          "name": "CharacterGraphics",
+          "namespace": "Lightbug.CharacterControllerPro.Core",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 6,
+          "interesting": [],
+          "score": 10.0
+        },
+        {
+          "name": "CharacterCollisions",
+          "namespace": "Lightbug.CharacterControllerPro.Core",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 21,
+          "interesting": [],
+          "score": 10.0
+        },
+        {
+          "name": "CharacterAIBehaviour",
+          "namespace": "Lightbug.CharacterControllerPro.Implementation",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 8,
+          "interesting": [],
+          "score": 10.0
+        },
+        {
+          "name": "CharacterStateController",
+          "namespace": "Lightbug.CharacterControllerPro.Implementation",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 48,
+          "interesting": [
+            "get_UpdateRootPosition",
+            "set_UpdateRootPosition",
+            "get_UpdateRootRotation",
+            "set_UpdateRootRotation"
+          ],
+          "score": 10.0
+        }
+      ],
+      "members": [
+        "GetFaction",
+        "GetLocalFaction",
+        "GetInternshipFaction",
+        "TryGetFactionResource",
+        "TryGetInternshipFaction",
+        "\"unlock_faction\"",
+        "\"SPEED_MEASUREMENT\"",
+        "GetLocalFactionRank",
+        "IsUnlockFactionFlag",
+        "HasLocalFactionVacation",
+        "\"SETTINGS_OPTIMIZE_NICKNAMES\"",
+        "\"PHOTO_MODE_SHOW_NICKNAMES_KEY\"",
+        "\"SETTINGS_OPTIMIZE_NICKNAMES_KEY\"",
+        "\"WALKIE_TALKIE_AUTO_CONNECT_TO_FACTION_ON_LOGIN\""
+      ]
+    },
+    {
+      "key": "Vehicle",
+      "title": "Vehículo",
+      "classes": [
+        {
+          "name": "Vehicle",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.ElementsFeature.Components",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 70.0
+        },
+        {
+          "name": "VehicleFmodConstants",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Constants",
+          "kind": "class",
+          "base": "",
+          "fields": 25,
+          "methods": 0,
+          "interesting": [
+            "\"RPM_Unity\"",
+            "\"Speed_Universal\"",
+            "\"Reverse_Gear_Engine\"",
+            "\"Health_Car\"",
+            "\"Wheels_Rotate_Speed\"",
+            "\"Wheels_Surface_Type\""
+          ],
+          "score": 23.0
+        },
+        {
+          "name": "WheelCollider",
+          "namespace": "UnityEngine",
+          "kind": "class",
+          "base": "Collider",
+          "fields": 0,
+          "methods": 46,
+          "interesting": [
+            "get_wheelDampingRate",
+            "set_wheelDampingRate",
+            "get_rpm",
+            "get_rotationSpeed",
+            "set_rotationSpeed"
+          ],
+          "score": 17.0
+        },
+        {
+          "name": "VehicleWheelsChangeSystem",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.VehicleTuningFeature.Systems",
+          "kind": "class",
+          "base": "IDirect",
+          "fields": 0,
+          "methods": 11,
+          "interesting": [
+            "GetWheelsModelNameById"
+          ],
+          "score": 15.0
+        },
+        {
+          "name": "VehicleViewWheelSoundPlaySystem",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Systems.VehicleBody",
+          "kind": "class",
+          "base": "IInjectable, IDirect",
+          "fields": 1,
+          "methods": 13,
+          "interesting": [
+            "CreateWheelSoundEntity"
+          ],
+          "score": 15.0
+        },
+        {
+          "name": "VehicleViewSetCustomWheelsSystem",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Systems.VehicleBody",
+          "kind": "class",
+          "base": "IDirect, IInjectable",
+          "fields": 1,
+          "methods": 11,
+          "interesting": [
+            "\"vehicles_wheels\""
+          ],
+          "score": 15.0
+        },
+        {
+          "name": "VehicleViewInitWheelsAngularVelocitySystem",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Systems.VehicleWheel",
+          "kind": "class",
+          "base": "IDirect",
+          "fields": 0,
+          "methods": 11,
+          "interesting": [
+            "TryInitWheelAngularVelocity"
+          ],
+          "score": 15.0
+        },
+        {
+          "name": "VehicleChangeSeatState",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.PedViewFeature.StateMachine.States.Vechicle",
+          "kind": "class",
+          "base": "PedState, IInjectable",
+          "fields": 0,
+          "methods": 16,
+          "interesting": [
+            "TryGetSeatToExit",
+            "CanExitToSeat",
+            "CanSwitchToDriverSeat"
+          ],
+          "score": 14.0
+        },
+        {
+          "name": "VehicleViewSoundEvictSystem",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Systems.VehicleBody",
+          "kind": "class",
+          "base": "IDirect",
+          "fields": 0,
+          "methods": 14,
+          "interesting": [
+            "EvictEngine",
+            "EvictWheels"
+          ],
+          "score": 14.0
+        },
+        {
+          "name": "VehicleRecoveryStuckDetectionSystem",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.VehicleRecoveryFeature.Systems",
+          "kind": "class",
+          "base": "IInjectable, IDirect",
+          "fields": 0,
+          "methods": 21,
+          "interesting": [
+            "CheckSpeed",
+            "CheckWheelsAir",
+            "CheckWheelsStuck"
+          ],
+          "score": 14.0
+        },
+        {
+          "name": "VehicleWheels",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.VehiclesFeature.ComponentsExtended",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "VehicleViewWheels",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleBody",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "VehicleWheelsColor",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.VehiclesFeature.ComponentsExtended",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "VehicleWheelsUpdate",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.VehiclesFeature.ComponentsExtended",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "VehicleBehaviourBike",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleBody.Behaviour",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 3,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "VehicleMotoDroppedDown",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.VehiclesFeature.ComponentsExtended",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "VehicleViewSteeringWheel",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleBody",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 4,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "VehicleWheelsColorUpdate",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.VehiclesFeature.ComponentsExtended",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "WheelViewVehicleViewLink",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleWheel",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "VehicleViewWheelsColorSet",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleBody",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "VehicleBehaviourBikeSystem",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Systems.VehicleBody.Behaviours",
+          "kind": "class",
+          "base": "IDirect, IInjectable",
+          "fields": 0,
+          "methods": 15,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "VehicleBikeFallOnCollision",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.VehiclesFeature.SystemsExtended",
+          "kind": "class",
+          "base": "IDirect, IInjectable",
+          "fields": 1,
+          "methods": 11,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "VehicleViewSetCustomWheels",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleBody",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "VehicleViewWheelSoundLinks",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Components.VehicleBody",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 12.0
+        }
+      ],
+      "members": [
+        "get_rpm",
+        "CheckSpeed",
+        "EvictEngine",
+        "CanExitToSeat",
+        "get_rotationSpeed",
+        "set_rotationSpeed",
+        "CanSwitchToDriverSeat",
+        "\"RPM_Unity\"",
+        "EvictWheels",
+        "CheckWheelsAir",
+        "CheckWheelsStuck",
+        "TryGetSeatToExit",
+        "\"Speed_Universal\"",
+        "\"vehicles_wheels\"",
+        "get_wheelDampingRate",
+        "set_wheelDampingRate",
+        "\"Reverse_Gear_Engine\"",
+        "\"Wheels_Rotate_Speed\"",
+        "\"Wheels_Surface_Type\"",
+        "CreateWheelSoundEntity",
+        "GetWheelsModelNameById",
+        "TryInitWheelAngularVelocity"
+      ]
+    },
+    {
+      "key": "Camera",
+      "title": "Cámara",
+      "classes": [
+        {
+          "name": "Camera",
+          "namespace": "UnityEngine",
+          "kind": "class",
+          "base": "Behaviour",
+          "fields": 4,
+          "methods": 320,
+          "interesting": [
+            "get_nearClipPlane",
+            "set_nearClipPlane",
+            "get_farClipPlane",
+            "set_farClipPlane",
+            "get_fieldOfView",
+            "set_fieldOfView",
+            "get_shutterSpeed",
+            "set_shutterSpeed",
+            "get_barrelClipping",
+            "set_barrelClipping",
+            "GetGateFittedFieldOfView",
+            "FocalLengthToFieldOfView",
+            "FieldOfViewToFocalLength",
+            "HorizontalToVerticalFieldOfView",
+            "VerticalToHorizontalFieldOfView"
+          ],
+          "score": 73.0
+        },
+        {
+          "name": "FreeCamera",
+          "namespace": "UnityEngine.Rendering",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 1,
+          "methods": 6,
+          "interesting": [
+            "RegisterInputs"
+          ],
+          "score": 64.0
+        },
+        {
+          "name": "CameraStashStorage",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.MainCameraFeature.Systems",
+          "kind": "class",
+          "base": "IDirect, IInjectable",
+          "fields": 0,
+          "methods": 74,
+          "interesting": [
+            "get_CameraLookAtPosition",
+            "get_CameraLookAtPositionRaw",
+            "get_CameraWeaponRecoil",
+            "get_CameraFovInterpolationSpeed",
+            "get_VehicleCameraChangingGearEffect",
+            "get_VehicleCameraSpeedEffect",
+            "get_VehicleCameraSpeedShakeEffect",
+            "get_VehicleViewChangingGear",
+            "get_UnityTransform",
+            "get_VehicleViewSpeed",
+            "get_VehicleViewWheels",
+            "get_WheelViewGroundParams",
+            "get_CameraStaticRotation",
+            "get_VehicleCameraAccelerationFovEffect",
+            "get_VehicleViewInverseTransformAngularVelocity",
+            "get_VehicleViewInverseTransformDirection",
+            "TryGetVehicleMaxSpeed"
+          ],
+          "score": 20.0
+        },
+        {
+          "name": "CameraPath",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.MainCameraFeature.Utils",
+          "kind": "class",
+          "base": "",
+          "fields": 2,
+          "methods": 7,
+          "interesting": [
+            "get_EndPosition",
+            "get_EndRotation"
+          ],
+          "score": 14.0
+        },
+        {
+          "name": "SceneViewCameraFollower",
+          "namespace": "",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 14,
+          "interesting": [
+            "UpdateCameraTransform"
+          ],
+          "score": 13.0
+        },
+        {
+          "name": "CameraWithoutTargetViewPlacementSystem",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.MainCameraFeature.Systems",
+          "kind": "class",
+          "base": "IDirect, IInjectable",
+          "fields": 0,
+          "methods": 11,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "ViewFactory",
+          "namespace": "ChillUI.Spawners",
+          "kind": "class",
+          "base": "",
+          "fields": 0,
+          "methods": 43,
+          "interesting": [
+            "get_RootTransform"
+          ],
+          "score": 11.0
+        },
+        {
+          "name": "ViewBoundsTracker",
+          "namespace": "ChillUI.Scheduling.Frame",
+          "kind": "class",
+          "base": "ICanvasElement",
+          "fields": 0,
+          "methods": 13,
+          "interesting": [
+            "get_transform"
+          ],
+          "score": 11.0
+        },
+        {
+          "name": "CameraSwitcher",
+          "namespace": "UnityEngine.Rendering",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 10,
+          "interesting": [],
+          "score": 10.0
+        },
+        {
+          "name": "UniversalCameraSystem",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.MainCameraFeature.Systems.Universal",
+          "kind": "class",
+          "base": "IInjectable, IDirect",
+          "fields": 0,
+          "methods": 19,
+          "interesting": [
+            "CalculateCameraRotationWithBoundariesDamping",
+            "GetTargetLookAtPivotPosition",
+            "GetTargetRotation",
+            "ApplyHorizontalRotationLimit",
+            "ApplyInputWithVerticalRotationLimit"
+          ],
+          "score": 10.0
+        },
+        {
+          "name": "VehicleViewSeatUtility",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.VehicleViewFeature.Utils",
+          "kind": "class",
+          "base": "IInjectable",
+          "fields": 2,
+          "methods": 19,
+          "interesting": [
+            "GetSeatTransform",
+            "GetSeatStartOpenDoorTransform",
+            "GetSeatExitJumpTransform",
+            "GetSeatExitJumpPosition",
+            "GetSeatExitJumpLocalPosition",
+            "GetSeatEnterPointTransform",
+            "GetSeatCurveOffsets",
+            "SetSeat",
+            "ResetAllSeats",
+            "GetSeatCurveOffsetVector",
+            "GetOppositeSeatIndex"
+          ],
+          "score": 10.0
+        },
+        {
+          "name": "PedCustomizationWardrobeCameraService",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.PedCustomizationFeature.Systems",
+          "kind": "class",
+          "base": "IInjectable, IDirect",
+          "fields": 0,
+          "methods": 20,
+          "interesting": [
+            "get_ZoomInCameraPosition",
+            "get_ZoomOutCameraPosition",
+            "get_ZoomInCameraRotation",
+            "get_ZoomOutCameraRotation",
+            "SetPositionBySlotType",
+            "GetCameraPosition",
+            "GetCameraRotation"
+          ],
+          "score": 10.0
+        },
+        {
+          "name": "UniWebView",
+          "namespace": "",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 181,
+          "interesting": [
+            "get_ReferenceRectTransform",
+            "set_ReferenceRectTransform",
+            "Reload",
+            "ClearHttpAuthUsernamePassword",
+            "SetAllowHTTPAuthPopUpWindow",
+            "RegisterShouldHandleRequest",
+            "UnregisterShouldHandleRequest",
+            "RegisterOnRequestMediaCapturePermission",
+            "UnregisterOnRequestMediaCapturePermission"
+          ],
+          "score": 9.0
+        },
+        {
+          "name": "UserProfileEditPanelView",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.UserProfileUiFeature.Views",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 3,
+          "methods": 19,
+          "interesting": [
+            "CacheSlidePositions"
+          ],
+          "score": 9.0
+        },
+        {
+          "name": "FaceCameraHorizontallySlot",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.FaceCameraFeature.UnityComponents",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 6,
+          "interesting": [
+            "get_Transform"
+          ],
+          "score": 9.0
+        },
+        {
+          "name": "GuiChatChannelMessageViewComponent",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.ChatChannelsFeature.UnityComponents",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 5,
+          "interesting": [
+            "get_RectTransform"
+          ],
+          "score": 9.0
+        },
+        {
+          "name": "ViewData",
+          "namespace": "dev.Scripts.GUI.Components",
+          "kind": "struct",
+          "base": "",
+          "fields": 0,
+          "methods": 0,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "ViewData",
+          "namespace": "ChillUI.ViewData",
+          "kind": "class",
+          "base": "IViewData, IDisposable, ITickableViewData",
+          "fields": 0,
+          "methods": 6,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "CameraEye",
+          "namespace": "MipMasterRuntime",
+          "kind": "struct",
+          "base": "",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "ViewOrder",
+          "namespace": "ChillUI.Scheduling.Frame",
+          "kind": "class",
+          "base": "",
+          "fields": 0,
+          "methods": 4,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "CameraData",
+          "namespace": "UnityEngine.Rendering.Universal",
+          "kind": "struct",
+          "base": "",
+          "fields": 0,
+          "methods": 29,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "ViewSource",
+          "namespace": "ChillUI.Spawners",
+          "kind": "class",
+          "base": "CachedAsset",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "CameraBlend",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.MainCameraFeature.DataContainers",
+          "kind": "struct",
+          "base": "",
+          "fields": 0,
+          "methods": 0,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "CameraFocus",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.MainCameraFeature.Components.Effects",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 8.0
+        }
+      ],
+      "members": [
+        "get_transform",
+        "get_EndPosition",
+        "get_EndRotation",
+        "get_fieldOfView",
+        "set_fieldOfView",
+        "GetSeatTransform",
+        "GetCameraPosition",
+        "GetCameraRotation",
+        "GetTargetRotation",
+        "get_RectTransform",
+        "get_RootTransform",
+        "get_UnityTransform",
+        "UpdateCameraTransform",
+        "GetSeatExitJumpPosition",
+        "FieldOfViewToFocalLength",
+        "FocalLengthToFieldOfView",
+        "GetGateFittedFieldOfView",
+        "GetSeatExitJumpTransform",
+        "get_CameraLookAtPosition",
+        "get_CameraStaticRotation",
+        "get_ZoomInCameraPosition",
+        "get_ZoomInCameraRotation",
+        "get_ZoomOutCameraPosition",
+        "get_ZoomOutCameraRotation"
+      ]
+    },
+    {
+      "key": "Weapon",
+      "title": "Armas",
+      "classes": [
+        {
+          "name": "Weapon",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.WeaponFeature.Components",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 70.0
+        },
+        {
+          "name": "WeaponController",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.WeaponFeature.MonoBehaviours",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 3,
+          "interesting": [],
+          "score": 60.0
+        },
+        {
+          "name": "WeaponItem",
+          "namespace": "dev.Scripts.Inventory.Item.Items",
+          "kind": "class",
+          "base": "InventoryItem",
+          "fields": 0,
+          "methods": 7,
+          "interesting": [
+            "get_AmmoType",
+            "get_BulletDamage",
+            "get_MagazineSize",
+            "get_ReloadDuration",
+            "get_FireRate"
+          ],
+          "score": 27.0
+        },
+        {
+          "name": "InventoryItemExtensions.WeaponMaxParameters",
+          "namespace": "",
+          "kind": "struct",
+          "base": "",
+          "fields": 0,
+          "methods": 0,
+          "interesting": [],
+          "score": 16.0
+        },
+        {
+          "name": "InventoryAmmoStorageSystem",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.ItemsFeature.Systems.Inventory",
+          "kind": "class",
+          "base": "IDirect",
+          "fields": 0,
+          "methods": 9,
+          "interesting": [
+            "SetAmmo",
+            "GetAmmo"
+          ],
+          "score": 15.0
+        },
+        {
+          "name": "WeaponItemPanelDisplaySystem",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.ItemUpgradeScreenFeature.Systems.Panels.WeaponItem",
+          "kind": "class",
+          "base": "IInjectable, IDirect",
+          "fields": 0,
+          "methods": 17,
+          "interesting": [
+            "DisplayDamage"
+          ],
+          "score": 15.0
+        },
+        {
+          "name": "WeaponProduceAttackMeleeSystem",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.WeaponFeature.Systems",
+          "kind": "class",
+          "base": "IDirect, IInjectable",
+          "fields": 0,
+          "methods": 13,
+          "interesting": [
+            "PredictComboDamage"
+          ],
+          "score": 15.0
+        },
+        {
+          "name": "WeaponAmmoCounter",
+          "namespace": "dev.Scripts.GUI.MonoBehaviourComponents.NonGuiComponents.WeaponHud",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 3,
+          "interesting": [],
+          "score": 14.0
+        },
+        {
+          "name": "WeaponPerkItemGui",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.ItemUpgradeScreenFeature.UnityComponents.Panels",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 14.0
+        },
+        {
+          "name": "WeaponItemPanelGui",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.ItemUpgradeScreenFeature.UnityComponents.Panels",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 2,
+          "interesting": [],
+          "score": 14.0
+        },
+        {
+          "name": "InventoryItemsDropZone",
+          "namespace": "dev.Scripts.GUI.Inventory",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 14.0
+        },
+        {
+          "name": "WeaponRangeReloadState",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.PedViewFeature.StateMachine.States.Weapon",
+          "kind": "class",
+          "base": "PedState, IInjectable",
+          "fields": 3,
+          "methods": 15,
+          "interesting": [
+            "CreateClipTransition",
+            "PlayReloadSound"
+          ],
+          "score": 14.0
+        },
+        {
+          "name": "WeaponSlot",
+          "namespace": "dev.Scripts.GUI.MonoBehaviourComponents.NonGuiComponents.WeaponHud",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 16,
+          "interesting": [
+            "UpdateAmmoCount",
+            "SubscribeToAmmoChange"
+          ],
+          "score": 13.0
+        },
+        {
+          "name": "AmmoItem",
+          "namespace": "dev.Scripts.Inventory.Item.Items",
+          "kind": "class",
+          "base": "InventoryItem",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "WeaponAmmoUI",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.WeaponFeature.Components",
+          "kind": "struct",
+          "base": "ITagComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "InventoryItem",
+          "namespace": "dev.Scripts.Inventory.Item",
+          "kind": "class",
+          "base": "",
+          "fields": 0,
+          "methods": 6,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "ItemWeaponType",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.ItemsFeature.Components.Item",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "WeaponBeltItem",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.ItemsFeature.Components.WeaponBelt",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "AmmoItemFactory",
+          "namespace": "dev.Scripts.Inventory.Item.Factories",
+          "kind": "class",
+          "base": "ItemFactory",
+          "fields": 0,
+          "methods": 3,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "ItemRangeWeapon",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.ItemsFeature.Components.Item",
+          "kind": "struct",
+          "base": "ITagComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "WeaponItemPanel",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.ItemUpgradeScreenFeature.Components.Panels.WeaponItemPanel",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "WeaponMeleeType",
+          "namespace": "",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "InventoryItemData",
+          "namespace": "dev.Scripts.Inventory.Item",
+          "kind": "class",
+          "base": "",
+          "fields": 0,
+          "methods": 10,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "WeaponAttackMelee",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.WeaponFeature.Components",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 12.0
+        }
+      ],
+      "members": [
+        "GetAmmo",
+        "SetAmmo",
+        "get_FireRate",
+        "DisplayDamage",
+        "get_BulletDamage",
+        "PredictComboDamage",
+        "get_AmmoType",
+        "PlayReloadSound",
+        "UpdateAmmoCount",
+        "get_MagazineSize",
+        "get_ReloadDuration",
+        "CreateClipTransition",
+        "SubscribeToAmmoChange"
+      ]
+    },
+    {
+      "key": "Health",
+      "title": "Salud",
+      "classes": [
+        {
+          "name": "Health",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.ElementsFeature.Components",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 70.0
+        },
+        {
+          "name": "HealthDamageMultiplier",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.StatusEffectsFeature.Components.Effects",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 12.0
+        },
+        {
+          "name": "StateBehaviour",
+          "namespace": "Animancer.FSM",
+          "kind": "class",
+          "base": "MonoBehaviour, IState",
+          "fields": 0,
+          "methods": 5,
+          "interesting": [],
+          "score": 10.0
+        },
+        {
+          "name": "GuiHudDamageComponent",
+          "namespace": "dev.Scripts.GUI.MonoBehaviourComponents",
+          "kind": "class",
+          "base": "UiComponentMonoBehaviour<GuiHudDamageComponent>",
+          "fields": 0,
+          "methods": 7,
+          "interesting": [
+            "GetDamage",
+            "<GetDamage>b__7_0"
+          ],
+          "score": 9.0
+        },
+        {
+          "name": "GuiTransportServiceStationComponent",
+          "namespace": "dev.Scripts.GUI.MonoBehaviourComponents.TransportService",
+          "kind": "class",
+          "base": "UiComponentMonoBehaviour<GuiTransportServiceStationComponent>",
+          "fields": 0,
+          "methods": 28,
+          "interesting": [
+            "SetVehicleHP"
+          ],
+          "score": 9.0
+        },
+        {
+          "name": "State",
+          "namespace": "UnityEngine.UIElements.UIR",
+          "kind": "struct",
+          "base": "",
+          "fields": 0,
+          "methods": 0,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "State",
+          "namespace": "Animancer.FSM",
+          "kind": "class",
+          "base": "IState",
+          "fields": 0,
+          "methods": 5,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "StatePool",
+          "namespace": "Cysharp.Threading.Tasks.Internal",
+          "kind": "class",
+          "base": "",
+          "fields": 0,
+          "methods": 3,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "StatePool",
+          "namespace": "Cysharp.Threading.Tasks.Internal",
+          "kind": "class",
+          "base": "",
+          "fields": 0,
+          "methods": 3,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "StatePool",
+          "namespace": "Cysharp.Threading.Tasks.Internal",
+          "kind": "class",
+          "base": "",
+          "fields": 0,
+          "methods": 3,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "StateStep",
+          "namespace": "ChillUI.Runtime.Animations.Definitions",
+          "kind": "class",
+          "base": "",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "StateEntry",
+          "namespace": "ChillUI.Runtime.Animations.Definitions",
+          "kind": "class",
+          "base": "",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "StateTrack",
+          "namespace": "ChillUI.Runtime.Animations.Definitions",
+          "kind": "class",
+          "base": "",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "StateTuple",
+          "namespace": "Cysharp.Threading.Tasks.Internal",
+          "kind": "class",
+          "base": "",
+          "fields": 0,
+          "methods": 3,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "StateTuple",
+          "namespace": "Cysharp.Threading.Tasks.Internal",
+          "kind": "class",
+          "base": "IDisposable",
+          "fields": 0,
+          "methods": 2,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "StateTuple",
+          "namespace": "Cysharp.Threading.Tasks.Internal",
+          "kind": "class",
+          "base": "IDisposable",
+          "fields": 0,
+          "methods": 2,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "StateTuple",
+          "namespace": "Cysharp.Threading.Tasks.Internal",
+          "kind": "class",
+          "base": "IDisposable",
+          "fields": 0,
+          "methods": 2,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "StateTween",
+          "namespace": "ChillUI.Runtime.Animations.Tweens",
+          "kind": "struct",
+          "base": "",
+          "fields": 0,
+          "methods": 0,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "StateUnion",
+          "namespace": "System.Xml.Schema",
+          "kind": "struct",
+          "base": "",
+          "fields": 0,
+          "methods": 0,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "StatesData",
+          "namespace": "ChillUI.Runtime.Animations.Parsing",
+          "kind": "class",
+          "base": "",
+          "fields": 0,
+          "methods": 5,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "StateChange",
+          "namespace": "Animancer.FSM",
+          "kind": "struct",
+          "base": "IDisposable",
+          "fields": 0,
+          "methods": 8,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "StateEasing",
+          "namespace": "ChillUI.Runtime.Animations.Tweens",
+          "kind": "class",
+          "base": "",
+          "fields": 0,
+          "methods": 3,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "StateTiming",
+          "namespace": "ChillUI.Runtime.Animations.Definitions",
+          "kind": "struct",
+          "base": "",
+          "fields": 0,
+          "methods": 0,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "StateTweens",
+          "namespace": "ChillUI.Runtime.Animations.Tweens",
+          "kind": "class",
+          "base": "",
+          "fields": 1,
+          "methods": 11,
+          "interesting": [],
+          "score": 8.0
+        }
+      ],
+      "members": [
+        "GetDamage",
+        "SetVehicleHP",
+        "<GetDamage>b__7_0"
+      ]
+    },
+    {
+      "key": "Money",
+      "title": "Dinero",
+      "classes": [
+        {
+          "name": "Money",
+          "namespace": "",
+          "kind": "class",
+          "base": "",
+          "fields": 0,
+          "methods": 2,
+          "interesting": [],
+          "score": 70.0
+        },
+        {
+          "name": "Bank",
+          "namespace": "FMOD.Studio",
+          "kind": "struct",
+          "base": "",
+          "fields": 0,
+          "methods": 39,
+          "interesting": [
+            "FMOD_Studio_Bank_IsValid",
+            "FMOD_Studio_Bank_GetID",
+            "FMOD_Studio_Bank_GetPath",
+            "FMOD_Studio_Bank_Unload",
+            "FMOD_Studio_Bank_LoadSampleData",
+            "FMOD_Studio_Bank_UnloadSampleData",
+            "FMOD_Studio_Bank_GetLoadingState",
+            "FMOD_Studio_Bank_GetSampleLoadingState",
+            "FMOD_Studio_Bank_GetStringCount",
+            "FMOD_Studio_Bank_GetStringInfo",
+            "FMOD_Studio_Bank_GetEventCount",
+            "FMOD_Studio_Bank_GetEventList",
+            "FMOD_Studio_Bank_GetBusCount",
+            "FMOD_Studio_Bank_GetBusList",
+            "FMOD_Studio_Bank_GetVCACount",
+            "FMOD_Studio_Bank_GetVCAList",
+            "FMOD_Studio_Bank_GetUserData",
+            "FMOD_Studio_Bank_SetUserData"
+          ],
+          "score": 23.0
+        },
+        {
+          "name": "CurrencyAmount",
+          "namespace": "Facebook.Unity",
+          "kind": "class",
+          "base": "",
+          "fields": 0,
+          "methods": 6,
+          "interesting": [
+            "get_Currency",
+            "set_Currency"
+          ],
+          "score": 11.0
+        },
+        {
+          "name": "GuiCurrencyComponent",
+          "namespace": "dev.Scripts.GUI.MonoBehaviourComponents.ResourceManagement",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 13,
+          "interesting": [
+            "SetCurrencyType",
+            "SetCurrencyType",
+            "SetCurrencyType",
+            "SetCurrencyIcon",
+            "SetCurrencyIcon"
+          ],
+          "score": 9.0
+        },
+        {
+          "name": "BANK_INFO",
+          "namespace": "FMOD.Studio",
+          "kind": "struct",
+          "base": "",
+          "fields": 0,
+          "methods": 0,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "CurrencyData",
+          "namespace": "UI.Features.Settings.Code.ViewData",
+          "kind": "struct",
+          "base": "",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "BankRefAttribute",
+          "namespace": "FMODUnity",
+          "kind": "class",
+          "base": "PropertyAttribute",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "CurrencyViewData",
+          "namespace": "UI.Features.Settings.Code.ViewData",
+          "kind": "class",
+          "base": "ViewData<CurrencyData>",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "MoneyTransferHud",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.MoneyTransferFeature.Components",
+          "kind": "struct",
+          "base": "ITagComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "BankLoadException",
+          "namespace": "FMODUnity",
+          "kind": "class",
+          "base": "Exception",
+          "fields": 0,
+          "methods": 2,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "BalanceReplenishment",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.UiBalanceReplenishmentFeature.Components",
+          "kind": "struct",
+          "base": "ITagComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "CurrencyRelationsModel",
+          "namespace": "dev.Scripts.ECS.Extensions",
+          "kind": "class",
+          "base": "",
+          "fields": 0,
+          "methods": 2,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "CurrencyViewDataSource",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.SettingsFeature.DataSources",
+          "kind": "class",
+          "base": "ITriggerableDataSource<CurrencyData>, IViewDataSource<CurrencyData>, IInjectable",
+          "fields": 0,
+          "methods": 5,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "MoneyTransferInfoModel",
+          "namespace": "dev.Scripts.Models.MoneyTransfer",
+          "kind": "class",
+          "base": "",
+          "fields": 0,
+          "methods": 6,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "BalanceReplenishmentAccept",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.UiBalanceReplenishmentFeature.Components",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "BalanceReplenishmentCreate",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.UiBalanceReplenishmentFeature.Components",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "BalanceReplenishmentCreateSystem",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.UiBalanceReplenishmentFeature.Systems",
+          "kind": "class",
+          "base": "IDirect, IInjectable",
+          "fields": 0,
+          "methods": 11,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "BalanceReplenishmentInitializeUi",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.UiBalanceReplenishmentFeature.Components",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "BalanceReplenishmentCreateSystem.",
+          "namespace": "",
+          "kind": "class",
+          "base": "",
+          "fields": 0,
+          "methods": 2,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "MoneyTransferRequestNetworkMessage",
+          "namespace": "dev.Scripts.Models.Messages.SpecificMessages.MoneyTransfer",
+          "kind": "class",
+          "base": "INetworkMessage, IWriteable, IReadable",
+          "fields": 0,
+          "methods": 3,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "BalanceReplenishmentInitializeUiSystem",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.UiBalanceReplenishmentFeature.Systems",
+          "kind": "class",
+          "base": "IDirect",
+          "fields": 0,
+          "methods": 10,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "BalanceReplenishmentInitializeUiSystem.",
+          "namespace": "",
+          "kind": "class",
+          "base": "",
+          "fields": 0,
+          "methods": 2,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "GuiCurrencyComponent.",
+          "namespace": "",
+          "kind": "class",
+          "base": "",
+          "fields": 0,
+          "methods": 4,
+          "interesting": [
+            "<SetCurrencyIcon>b__13_1"
+          ],
+          "score": 7.0
+        },
+        {
+          "name": "GuiCurrencyComponent.",
+          "namespace": "",
+          "kind": "class",
+          "base": "",
+          "fields": 0,
+          "methods": 2,
+          "interesting": [
+            "<SetCurrencyIcon>g__StartLoading|0"
+          ],
+          "score": 7.0
+        }
+      ],
+      "members": [
+        "SetCurrencyType",
+        "get_Currency",
+        "set_Currency",
+        "SetCurrencyIcon",
+        "FMOD_Studio_Bank_GetID",
+        "FMOD_Studio_Bank_Unload",
+        "<SetCurrencyIcon>b__13_1",
+        "FMOD_Studio_Bank_GetPath",
+        "FMOD_Studio_Bank_IsValid",
+        "FMOD_Studio_Bank_GetBusList",
+        "FMOD_Studio_Bank_GetVCAList",
+        "FMOD_Studio_Bank_GetBusCount",
+        "FMOD_Studio_Bank_GetUserData",
+        "FMOD_Studio_Bank_GetVCACount",
+        "FMOD_Studio_Bank_SetUserData",
+        "FMOD_Studio_Bank_GetEventList",
+        "FMOD_Studio_Bank_GetEventCount",
+        "FMOD_Studio_Bank_GetStringInfo",
+        "FMOD_Studio_Bank_GetStringCount",
+        "FMOD_Studio_Bank_LoadSampleData",
+        "FMOD_Studio_Bank_GetLoadingState",
+        "FMOD_Studio_Bank_UnloadSampleData",
+        "<SetCurrencyIcon>g__StartLoading|0",
+        "FMOD_Studio_Bank_GetSampleLoadingState"
+      ]
+    },
+    {
+      "key": "Account",
+      "title": "Cuenta",
+      "classes": [
+        {
+          "name": "Session",
+          "namespace": "libflakeflow_csharp",
+          "kind": "class",
+          "base": "IDisposable",
+          "fields": 0,
+          "methods": 5,
+          "interesting": [],
+          "score": 70.0
+        },
+        {
+          "name": "Profile",
+          "namespace": "Facebook.Unity",
+          "kind": "class",
+          "base": "",
+          "fields": 0,
+          "methods": 30,
+          "interesting": [
+            "get_UserID",
+            "set_UserID"
+          ],
+          "score": 23.0
+        },
+        {
+          "name": "AuthorizationWebLinks",
+          "namespace": "dev.Scripts.Constants",
+          "kind": "class",
+          "base": "",
+          "fields": 18,
+          "methods": 0,
+          "interesting": [
+            "\"/auth0/login\"",
+            "\"/auth0/register\"",
+            "\"/auth0/refresh-token\"",
+            "\"/auth0/reset-password\"",
+            "\"/auth0/forgot-password\"",
+            "\"/auth0/oauth/token\""
+          ],
+          "score": 20.0
+        },
+        {
+          "name": "UserProfile",
+          "namespace": "UnityEngine.SocialPlatforms.Impl",
+          "kind": "class",
+          "base": "IUserProfile",
+          "fields": 0,
+          "methods": 12,
+          "interesting": [
+            "SetUserID",
+            "SetLegacyUserID"
+          ],
+          "score": 15.0
+        },
+        {
+          "name": "AuthAccountsStorage",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.AuthFeature.Systems",
+          "kind": "class",
+          "base": "IInjectable, IDirect",
+          "fields": 1,
+          "methods": 33,
+          "interesting": [
+            "GetLastLoginMethodName"
+          ],
+          "score": 15.0
+        },
+        {
+          "name": "AuthErrorsList",
+          "namespace": "dev.Scripts.GlobalUtils",
+          "kind": "class",
+          "base": "",
+          "fields": 0,
+          "methods": 7,
+          "interesting": [
+            "get_AuthErrorLoginFieldEmpty",
+            "get_AuthErrorPasswordFieldEmpty",
+            "get_AuthErrorRepeatPasswordInvalid",
+            "get_AuthErrorPasswordRequiresAtLeastOneNumber",
+            "get_AuthErrorPasswordRequiresAtLeastOneLetter",
+            "get_AuthErrorPasswordRequiresAtLeastEightSymbols"
+          ],
+          "score": 14.0
+        },
+        {
+          "name": "AuthStorageSystem",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.AuthFeature.Systems",
+          "kind": "class",
+          "base": "IAuthStorage, IInjectable, IDirect",
+          "fields": 0,
+          "methods": 21,
+          "interesting": [
+            "LoadCachedRefreshToken",
+            "TryGetAccessToken",
+            "TryGetAccessTokenExpirationTime",
+            "TryGetRefreshToken",
+            "LogoutPlayer",
+            "ApplyTokens",
+            "RestoreRefreshToken",
+            "ClearTokens",
+            "InvalidateAccessToken",
+            "PersistRefreshToken"
+          ],
+          "score": 14.0
+        },
+        {
+          "name": "UserProfilePopupView",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.UserProfileUiFeature.Views",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 14.0
+        },
+        {
+          "name": "UserProfileAvatarView",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.UserProfileUiFeature.Views",
+          "kind": "class",
+          "base": "MonoBehaviour, IPointerClickHandler, IEventSystemHandler",
+          "fields": 0,
+          "methods": 10,
+          "interesting": [],
+          "score": 14.0
+        },
+        {
+          "name": "UserProfileScreenView",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.UserProfileUiFeature.Views",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 2,
+          "methods": 14,
+          "interesting": [],
+          "score": 14.0
+        },
+        {
+          "name": "UserProfileWeaponView",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.UserProfileUiFeature.Views",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 6,
+          "interesting": [],
+          "score": 14.0
+        },
+        {
+          "name": "AuthDeciderSourceClass",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.AuthFeature.Constants",
+          "kind": "class",
+          "base": "",
+          "fields": 7,
+          "methods": 0,
+          "interesting": [
+            "\"token_exist\"",
+            "\"token_not_exist\"",
+            "\"token_rejected\"",
+            "\"relogin_popup_branch\""
+          ],
+          "score": 14.0
+        },
+        {
+          "name": "UserProfileCellItemView",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.UserProfileUiFeature.Views",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 17,
+          "interesting": [],
+          "score": 14.0
+        },
+        {
+          "name": "UserProfileEditPanelView",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.UserProfileUiFeature.Views",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 3,
+          "methods": 19,
+          "interesting": [
+            "CacheSlidePositions"
+          ],
+          "score": 14.0
+        },
+        {
+          "name": "UserProfileEditQuoteView",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.UserProfileUiFeature.Views",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 4,
+          "interesting": [],
+          "score": 14.0
+        },
+        {
+          "name": "UserProfileInfoPanelView",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.UserProfileUiFeature.Views",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 19,
+          "interesting": [],
+          "score": 14.0
+        },
+        {
+          "name": "AuthPersistentDataStorage",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.AuthFeature.Systems",
+          "kind": "class",
+          "base": "IDirect",
+          "fields": 6,
+          "methods": 37,
+          "interesting": [
+            "TryGetRefreshToken",
+            "SetRefreshToken",
+            "DeleteRefreshToken",
+            "ResolveStableDeviceId",
+            "CreateStableDeviceId"
+          ],
+          "score": 14.0
+        },
+        {
+          "name": "UserProfilePlayerCardView",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.UserProfileUiFeature.Views",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 22,
+          "interesting": [
+            "SetFactionInfo",
+            "HideClanOrFactionInfo"
+          ],
+          "score": 14.0
+        },
+        {
+          "name": "UserProfileTitlePanelView",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.UserProfileUiFeature.Views",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 3,
+          "interesting": [],
+          "score": 14.0
+        },
+        {
+          "name": "UserProfileVehicleEditView",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.UserProfileUiFeature.Views",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 12,
+          "interesting": [],
+          "score": 14.0
+        },
+        {
+          "name": "UserProfileActionButtonView",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.UserProfileUiFeature.Views",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 2,
+          "interesting": [],
+          "score": 14.0
+        },
+        {
+          "name": "UserProfileEditPanelTabView",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.UserProfileUiFeature.Views",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 4,
+          "interesting": [],
+          "score": 14.0
+        },
+        {
+          "name": "UserProfileFactionClanPanel",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.UserProfileUiFeature.Views",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 10,
+          "interesting": [
+            "SetFactionInfo"
+          ],
+          "score": 14.0
+        },
+        {
+          "name": "UserProfileInfoPanelTagView",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.UserProfileUiFeature.Views",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 2,
+          "interesting": [],
+          "score": 14.0
+        }
+      ],
+      "members": [
+        "TryGetRefreshToken",
+        "SetUserID",
+        "get_UserID",
+        "set_UserID",
+        "LogoutPlayer",
+        "SetLegacyUserID",
+        "SetRefreshToken",
+        "TryGetAccessToken",
+        "DeleteRefreshToken",
+        "PersistRefreshToken",
+        "RestoreRefreshToken",
+        "CreateStableDeviceId",
+        "InvalidateAccessToken",
+        "ResolveStableDeviceId",
+        "LoadCachedRefreshToken",
+        "ApplyTokens",
+        "ClearTokens",
+        "\"token_exist\"",
+        "\"/auth0/login\"",
+        "\"token_rejected\"",
+        "\"/auth0/register\"",
+        "\"token_not_exist\"",
+        "\"/auth0/oauth/token\"",
+        "\"/auth0/refresh-token\""
+      ]
+    },
+    {
+      "key": "Ban",
+      "title": "Ban",
+      "classes": [
+        {
+          "name": "BanListPanelGameScript",
+          "namespace": "dev.Scripts.GameScripts.AdminPanel",
+          "kind": "class",
+          "base": "GameScript, IInjectable",
+          "fields": 2,
+          "methods": 12,
+          "interesting": [
+            "OnBannedPlayersDatabaseLoadResult",
+            "OnPlayerInfoBanPlayerResult",
+            "OnPlayerInfoBanPlayerRequest",
+            "OnPlayerUnBan"
+          ],
+          "score": 17.0
+        },
+        {
+          "name": "BannedPlayersDatabaseLoadResultDatagram",
+          "namespace": "dev.Scripts.GameScripts.AdminPanel.Datagrams",
+          "kind": "struct",
+          "base": "INetworkDatagram, IWriteable, IReadable",
+          "fields": 0,
+          "methods": 2,
+          "interesting": [],
+          "score": 16.0
+        },
+        {
+          "name": "BannedPlayersDatabaseLoadRequestDatagram",
+          "namespace": "dev.Scripts.GameScripts.AdminPanel.Datagrams",
+          "kind": "struct",
+          "base": "INetworkDatagram, IWriteable, IReadable",
+          "fields": 0,
+          "methods": 2,
+          "interesting": [],
+          "score": 16.0
+        },
+        {
+          "name": "BannedPlayersDatabaseUpdateRequestDatagram",
+          "namespace": "dev.Scripts.GameScripts.AdminPanel.Datagrams",
+          "kind": "struct",
+          "base": "INetworkDatagram, IWriteable, IReadable",
+          "fields": 0,
+          "methods": 2,
+          "interesting": [],
+          "score": 16.0
+        },
+        {
+          "name": "BanListPanelGameScript.",
+          "namespace": "",
+          "kind": "class",
+          "base": "",
+          "fields": 0,
+          "methods": 2,
+          "interesting": [
+            "<OnBannedPlayersDatabaseLoadResult>b__0"
+          ],
+          "score": 14.0
+        },
+        {
+          "name": "TradingPlatformPlayerBlockStorage",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.TradingPlatformFeature.Systems.PlayerBlock",
+          "kind": "class",
+          "base": "IInjectable, IDirect",
+          "fields": 1,
+          "methods": 20,
+          "interesting": [
+            "get_TradeBanDurationStartDate",
+            "set_TradeBanDurationStartDate",
+            "get_TradeBanDuration",
+            "set_TradeBanDuration",
+            "IsBannedWithMessage",
+            "ShowBannedNotification"
+          ],
+          "score": 13.0
+        },
+        {
+          "name": "GuiBanListPanelComponent",
+          "namespace": "dev.Scripts.GameScripts.AdminPanel",
+          "kind": "class",
+          "base": "UiComponentMonoBehaviour<GuiBanListPanelComponent>",
+          "fields": 0,
+          "methods": 32,
+          "interesting": [
+            "UnbanHandler"
+          ],
+          "score": 12.0
+        },
+        {
+          "name": "Bank",
+          "namespace": "FMOD.Studio",
+          "kind": "struct",
+          "base": "",
+          "fields": 0,
+          "methods": 39,
+          "interesting": [
+            "FMOD_Studio_Bank_IsValid",
+            "FMOD_Studio_Bank_GetID",
+            "FMOD_Studio_Bank_GetPath",
+            "FMOD_Studio_Bank_Unload",
+            "FMOD_Studio_Bank_LoadSampleData",
+            "FMOD_Studio_Bank_UnloadSampleData",
+            "FMOD_Studio_Bank_GetLoadingState",
+            "FMOD_Studio_Bank_GetSampleLoadingState",
+            "FMOD_Studio_Bank_GetStringCount",
+            "FMOD_Studio_Bank_GetStringInfo",
+            "FMOD_Studio_Bank_GetEventCount",
+            "FMOD_Studio_Bank_GetEventList",
+            "FMOD_Studio_Bank_GetBusCount",
+            "FMOD_Studio_Bank_GetBusList",
+            "FMOD_Studio_Bank_GetVCACount",
+            "FMOD_Studio_Bank_GetVCAList",
+            "FMOD_Studio_Bank_GetUserData",
+            "FMOD_Studio_Bank_SetUserData"
+          ],
+          "score": 11.0
+        },
+        {
+          "name": "BannerManager",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.BannerShowFeature.Utils",
+          "kind": "class",
+          "base": "IInjectable",
+          "fields": 1,
+          "methods": 5,
+          "interesting": [
+            "HasBannerAsset",
+            "CreateBanner<T>",
+            "CreateBanner"
+          ],
+          "score": 11.0
+        },
+        {
+          "name": "BannerDeepLinkHandler",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.DeepLinksFeature.Services.Handlers",
+          "kind": "class",
+          "base": "IDeepLinkDestinationHandler, IInjectable",
+          "fields": 0,
+          "methods": 9,
+          "interesting": [
+            "TryResolveBannerType"
+          ],
+          "score": 11.0
+        },
+        {
+          "name": "BannerAddToQueueSystem",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.BannerShowFeature.Systems",
+          "kind": "class",
+          "base": "IDirect",
+          "fields": 0,
+          "methods": 12,
+          "interesting": [
+            "AddBannerToQueue"
+          ],
+          "score": 11.0
+        },
+        {
+          "name": "BannerMediationConfigService",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.BannerMediationFeature.Systems",
+          "kind": "class",
+          "base": "IDirect",
+          "fields": 0,
+          "methods": 10,
+          "interesting": [
+            "TryGetBannerMediationModel",
+            "TryGetBannerMediationModelDefault"
+          ],
+          "score": 11.0
+        },
+        {
+          "name": "BannerMediationStorageSystem",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.BannerMediationFeature.Systems",
+          "kind": "class",
+          "base": "IDirect",
+          "fields": 0,
+          "methods": 13,
+          "interesting": [
+            "AddBannerToMediation",
+            "RemoveBanner"
+          ],
+          "score": 11.0
+        },
+        {
+          "name": "BannerSpecialRotationSyncSystem",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.BannerSpecialRotationFeature.Systems",
+          "kind": "class",
+          "base": "IDirect, IInjectable",
+          "fields": 1,
+          "methods": 12,
+          "interesting": [
+            "\"SPECIAL_ROTATION_BANNER_{0}\"",
+            "CanShowBanner"
+          ],
+          "score": 11.0
+        },
+        {
+          "name": "AdminPanelBanSystem",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.AdminPanelFeature.Systems",
+          "kind": "class",
+          "base": "IDirect, IInjectable",
+          "fields": 1,
+          "methods": 15,
+          "interesting": [
+            "get__unbanRequests",
+            "set__unbanRequests",
+            "AddUnbanRequest"
+          ],
+          "score": 10.0
+        },
+        {
+          "name": "GuiBanPlayerInfoComponent",
+          "namespace": "dev.Scripts.GameScripts.AdminPanel",
+          "kind": "class",
+          "base": "UiComponentMonoBehaviour<GuiBanPlayerInfoComponent>",
+          "fields": 0,
+          "methods": 6,
+          "interesting": [
+            "set_BanInfo",
+            "get_BanInfo"
+          ],
+          "score": 9.0
+        },
+        {
+          "name": "RecruitmentEventBannerPopupGui",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.RecruitmentEventsFeature.UnityComponents",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 6,
+          "methods": 2,
+          "interesting": [
+            "\"$RECRUIMENTEVENT_FACTION_BANNER_TIME\"",
+            "\"$RECRUIMENTEVENT_FACTION_BANNER_NO_TIME\""
+          ],
+          "score": 9.0
+        },
+        {
+          "name": "LeaderboardsHubBanditsPanelView",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.LeaderboardsHubFeature.UnityComponents.Bandits",
+          "kind": "class",
+          "base": "MonoBehaviour",
+          "fields": 0,
+          "methods": 3,
+          "interesting": [
+            "ShowBanditsContent"
+          ],
+          "score": 9.0
+        },
+        {
+          "name": "Banner",
+          "namespace": "dev.Scripts.ECS.Morpeh.Features.BannerShowFeature.Components",
+          "kind": "struct",
+          "base": "IDataComponent, IComponent",
+          "fields": 0,
+          "methods": 1,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "Block2",
+          "namespace": "System.Linq.Expressions",
+          "kind": "class",
+          "base": "BlockExpression",
+          "fields": 0,
+          "methods": 5,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "Block3",
+          "namespace": "System.Linq.Expressions",
+          "kind": "class",
+          "base": "BlockExpression",
+          "fields": 0,
+          "methods": 5,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "Block4",
+          "namespace": "System.Linq.Expressions",
+          "kind": "class",
+          "base": "BlockExpression",
+          "fields": 0,
+          "methods": 5,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "Block5",
+          "namespace": "System.Linq.Expressions",
+          "kind": "class",
+          "base": "BlockExpression",
+          "fields": 0,
+          "methods": 5,
+          "interesting": [],
+          "score": 8.0
+        },
+        {
+          "name": "BlockN",
+          "namespace": "System.Linq.Expressions",
+          "kind": "class",
+          "base": "BlockExpression",
+          "fields": 0,
+          "methods": 5,
+          "interesting": [],
+          "score": 8.0
+        }
+      ],
+      "members": [
+        "UnbanHandler",
+        "OnPlayerUnBan",
+        "IsBannedWithMessage",
+        "get_BanInfo",
+        "set_BanInfo",
+        "CreateBanner",
+        "RemoveBanner",
+        "CanShowBanner",
+        "HasBannerAsset",
+        "AddUnbanRequest",
+        "CreateBanner<T>",
+        "AddBannerToQueue",
+        "ShowBanditsContent",
+        "get__unbanRequests",
+        "set__unbanRequests",
+        "AddBannerToMediation",
+        "TryResolveBannerType",
+        "get_TradeBanDuration",
+        "set_TradeBanDuration",
+        "FMOD_Studio_Bank_GetID",
+        "ShowBannedNotification",
+        "FMOD_Studio_Bank_Unload",
+        "FMOD_Studio_Bank_GetPath",
+        "FMOD_Studio_Bank_IsValid"
+      ]
+    }
+  ]
+}
