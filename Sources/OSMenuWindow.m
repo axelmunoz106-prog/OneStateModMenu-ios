@@ -1,4 +1,5 @@
 #import "OSMenuWindow.h"
+#import "OSESP.h"
 #import "OSMenuViewController.h"
 #import "OSSettings.h"
 
@@ -32,6 +33,8 @@
         root.view.userInteractionEnabled = YES;
         self.rootViewController = root;
     }
+
+    [[OSESP shared] attachToRootView:self.rootViewController.view];
 
     if (!self.bubbleButton) {
         UIButton *button = [UIButton buttonWithType:UIButtonTypeCustom];
@@ -193,6 +196,7 @@
 
 - (void)toggleVisibility {
     self.overlayHidden = !self.overlayHidden;
+    [[OSESP shared] setHidden:self.overlayHidden];
     if (self.overlayHidden) {
         self.bubbleButton.hidden = YES;
         self.panelContainer.hidden = YES;

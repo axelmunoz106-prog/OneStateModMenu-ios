@@ -32,6 +32,14 @@ siguientes fases.
   busca clases a partir de las listas de candidatos de
   `Sources/Generated/GameNames.h`. Al arrancar registra en el log qué clase
   encuentra para jugador, vehículo, cámara, armas, salud, dinero, cuenta y ban.
+- **ESP de jugadores y vehículos** (`Sources/OSESP.h/.m`): capa transparente a
+  pantalla completa sobre el juego que no bloquea los toques, con un
+  `CADisplayLink` a 30 fps. Con la cámara principal (`Camera.get_main`) y
+  `WorldToScreenPoint` dibuja cajas o figura de palo, nombre, barra de vida,
+  distancia, color por equipo/enemigo y líneas al centro para jugadores, y
+  nombre y distancia para vehículos. Respeta los ajustes de la pestaña ESP
+  (interruptores, distancia máxima y opacidad) y se apaga sola al desactivar
+  la función o con el gesto de tres dedos.
 - **Dump automático** (`scripts/dump.py`): saca del IPA `UnityFramework` y
   `global-metadata.dat` (troceando el binario si es fat), ejecuta Il2CppDumper,
   analiza `dump.cs` y escribe `dumps/report.md`, `dumps/names.json`,
@@ -48,6 +56,7 @@ siguientes fases.
 | `Sources/OSSchema.h/.m` | Definición de pestañas, secciones y filas (ajustes). |
 | `Sources/OSSettings.h/.m` | Persistencia de ajustes en `NSUserDefaults`. |
 | `Sources/OSVehicleSpawner.h/.m` | Catálogo y cola de peticiones de aparición. |
+| `Sources/OSESP.h/.m` | ESP de jugadores y vehículos sobre la escena. |
 | `Sources/OSIL2CPP.h/.mm` | Resolvedor il2cpp por dlsym y diagnóstico de nombres. |
 | `Sources/Generated/GameNames.h` | Listas de clases y miembros candidatos (lo genera el dump). |
 | `assets/vehicles.json` | Lista de coches y motos que genera el catálogo. |

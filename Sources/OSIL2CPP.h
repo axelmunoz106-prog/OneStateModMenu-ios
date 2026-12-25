@@ -41,6 +41,18 @@ void *os_il2cpp_resolve_icall(const char *name);
 const char *os_il2cpp_class_name(void *klass);
 int os_il2cpp_assembly_count(void);
 
+/// Objeto System.Type de una clase (para Object.FindObjectsOfType).
+void *os_il2cpp_type_object(void *klass);
+
+/// Herencia de clases y clases de un objeto.
+void *os_il2cpp_class_parent(void *klass);
+bool os_il2cpp_class_is_subclass(void *klass, void *parent);
+void *os_il2cpp_object_class(void *object);
+
+/// Arrays de il2cpp (listas devueltas por los métodos del juego).
+int os_il2cpp_array_length(void *array);
+void *os_il2cpp_array_get(void *array, int index);
+
 /// Puntero al campo de un objeto a partir de su desplazamiento.
 static inline void *os_il2cpp_field_ptr(void *object, long offset) {
     if (!object || offset < 0) return NULL;

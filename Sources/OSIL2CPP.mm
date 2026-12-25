@@ -1,5 +1,6 @@
 #import <Foundation/Foundation.h>
 #import <dlfcn.h>
+#import <stdint.h>
 #import <stdlib.h>
 #import <string.h>
 
@@ -20,6 +21,12 @@ typedef struct {
     const char *(*class_get_name)(void *);
     size_t (*image_get_class_count)(void *);
     void *(*image_get_class)(void *, size_t);
+    void *(*class_get_type)(void *);
+    void *(*type_get_object)(void *);
+    void *(*class_get_parent)(void *);
+    bool (*class_is_subclass_of)(void *, void *, bool);
+    void *(*object_get_class)(void *);
+    uint32_t (*array_length)(void *);
     bool ready;
 } OSApi;
 
@@ -40,6 +47,12 @@ bool resolveApi(void) {
     gApi.class_get_name = (const char *(*)(void *))dlsym(handle, "il2cpp_class_get_name");
     gApi.image_get_class_count = (size_t(*)(void *))dlsym(handle, "il2cpp_image_get_class_count");
     gApi.image_get_class = (void *(*)(void *, size_t))dlsym(handle, "il2cpp_image_get_class");
+    gApi.class_get_type = (void *(*)(void *))dlsym(handle, "il2cpp_class_get_type");
+    gApi.type_get_object = (void *(*)(void *))dlsym(handle, "il2cpp_type_get_object");
+    gApi.class_get_parent = (void *(*)(void *))dlsym(handle, "il2cpp_class_get_parent");
+    gApi.class_is_subclass_of = (bool (*)(void *, void *, bool))dlsym(handle, "il2cpp_class_is_subclass_of");
+    gApi.object_get_class = (void *(*)(void *))dlsym(handle, "il2cpp_object_get_class");
+    gApi.array_length = (uint32_t(*)(void *))dlsym(handle, "il2cpp_array_length");
 
     gApi.ready = gApi.domain_get && gApi.domain_get_assemblies && gApi.assembly_get_image &&
                  gApi.class_from_name && gApi.class_get_field_from_name && gApi.field_get_offset &&
@@ -175,6 +188,44 @@ extern "C" void *os_il2cpp_resolve_icall(const char *name) {
 extern "C" const char *os_il2cpp_class_name(void *klass) {
     if (!resolveApi() || !klass) return NULL;
     return gApi.class_get_name(klass);
+}
+
+extern "C" void *os_il2cpp_type_object(void *klass) {
+    if (!resolveApi() || !klass || !gApi.class_get_type || !gApi.type_get_object) return NULL;
+    void *type = gApi.class_get_type(klass);
+    if (!type) return NULL;
+    return gApi.type_get_object(type);
+}
+
+extern "C" void *os_il2cpp_class_parent(void *klass) {
+    if (!resolveApi() || !klass || !gApi.class_get_parent) return NULL;
+    return gApi.class_get_parent(klass);
+}
+
+extern "C" bool os_il2cpp_class_is_subclass(void *klass, void *parent) {
+    if (!resolveApi() || !klass || !parent || !gApi.class_is_subclass_of) return false;
+    return gApi.class_is_subclass_of(klass, parent, false);
+}
+
+extern "C" void *os_il2cpp_object_class(void *object) {
+    if (!resolveApi() || !object || !gApi.object_get_class) return NULL;
+    return gApi.object_get_class(object);
+}
+
+extern "C" int os_il2cpp_array_length(void *array) {
+    if (!array) return 0;
+    if (resolveApi() && gApi.array_length) {
+        return (int)gApi.array_length(array);
+    }
+    // Il2CppArray: cabecera de 16 bytes, bounds (8) y max_length en 24.
+    return *(int32_t *)((char *)array + 24);
+}
+
+extern "C" void *os_il2cpp_array_get(void *array, int index) {
+    int length = os_il2cpp_array_length(array);
+    if (length <= 0 || index < 0 || index >= length) return NULL;
+    // En arrays de referencias los elementos empiezan tras 32 bytes de cabecera.
+    return *(void **)((char *)array + 32 + (size_t)index * sizeof(void *));
 }
 
 static void logCategory(const char *label, const char *const *candidates) {
