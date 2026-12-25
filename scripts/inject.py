@@ -44,11 +44,12 @@ def find_targets(names):
     app = None
     for name in names:
         parts = name.split("/")
-        if len(parts) == 2 and parts[0] == "Payload" and parts[1].endswith(".app/"):
-            app = "Payload/" + parts[1][:-1]
+        if len(parts) >= 3 and parts[0] == "Payload" and parts[1].endswith(".app"):
+            app = "Payload/" + parts[1]
             break
     if app is None:
-        raise RuntimeError("No se encontró Payload/<App>.app en el IPA")
+        sample = ", ".join(sorted(names)[:12])
+        raise RuntimeError("No se encontró Payload/<App>.app en el IPA (primeras entradas: %s)" % sample)
 
     unity = app + "/Frameworks/UnityFramework.framework/UnityFramework"
     if unity in names:
