@@ -164,11 +164,76 @@ static BOOL OSInvokeMethod(void *object, const char *const *names) {
     for (int i = 0; names[i]; i++) {
         void *method = os_il2cpp_method_pointer(klass, names[i], 0);
         if (method) {
-            ((void (*)(void *))method)(object);
+            try {
+                ((void (*)(void *))method)(object);
+            } catch (...) {
+                return NO;
+            }
             return YES;
         }
     }
     return NO;
+}
+
+// Llamadas administradas protegidas: una excepción de il2cpp no debe tumbar la app.
+static void *OSModsGetComponent(void *object, void *type) {
+    if (!object || !type || !gGetComponent) return NULL;
+    try {
+        return gGetComponent(object, type);
+    } catch (...) {
+        return NULL;
+    }
+}
+
+static BOOL OSModsGetVelocity(void *rigidbody, OSVec3 *out) {
+    if (!rigidbody || !gRbGetVelocity) return NO;
+    try {
+        *out = gRbGetVelocity(rigidbody);
+        return YES;
+    } catch (...) {
+        return NO;
+    }
+}
+
+static void OSModsSetVelocity(void *rigidbody, OSVec3 velocity) {
+    if (!rigidbody || !gRbSetVelocity) return;
+    try {
+        gRbSetVelocity(rigidbody, velocity);
+    } catch (...) {
+    }
+}
+
+static void OSModsSetTimeScale(float scale) {
+    if (!gSetTimeScale) return;
+    try {
+        gSetTimeScale(scale);
+    } catch (...) {
+    }
+}
+
+static void OSModsCallMethodInt(void *object, void *method, int32_t value) {
+    if (!object || !method) return;
+    try {
+        ((void (*)(void *, int32_t))method)(object, value);
+    } catch (...) {
+    }
+}
+
+static void *OSModsGetGameObject(void *component) {
+    if (!component || !gGetGameObject) return NULL;
+    try {
+        return gGetGameObject(component);
+    } catch (...) {
+        return NULL;
+    }
+}
+
+static void OSModsSetActive(void *gameObject, bool active) {
+    if (!gameObject || !gSetActive) return;
+    try {
+        gSetActive(gameObject, active);
+    } catch (...) {
+    }
 }
 
 /// Aplica un multiplicador recordando el valor original del juego.
@@ -433,19 +498,20 @@ static void OSResolveRigidbody(void) {
     void *rigidbody = NULL;
     if (gGetComponent && gRigidbodyClass) {
         void *type = os_il2cpp_type_object(gRigidbodyClass);
-        if (type) rigidbody = gGetComponent(vehicle.object, type);
+        if (type) rigidbody = OSModsGetComponent(vehicle.object, type);
     }
 
     if (rigidbody && gRbGetVelocity && gRbSetVelocity) {
-        OSVec3 velocity = gRbGetVelocity(rigidbody);
+        OSVec3 velocity = (OSVec3){0, 0, 0};
+        if (!OSModsGetVelocity(rigidbody, &velocity)) return;
         if (accelerate) {
             velocity.x = forward.x * 12.0f;
             velocity.z = forward.z * 12.0f;
-            gRbSetVelocity(rigidbody, velocity);
+            OSModsSetVelocity(rigidbody, velocity);
         } else if (brake) {
             velocity.x = 0.0f;
             velocity.z = 0.0f;
-            gRbSetVelocity(rigidbody, velocity);
+            OSModsSetVelocity(rigidbody, velocity);
         }
         return;
     }
@@ -478,7 +544,7 @@ static void OSResolveRigidbody(void) {
     float timeScale = (float)[settings doubleForKey:@"world.timeScale" defaultValue:1.0];
     if (gSetTimeScale) {
         if (fabsf(timeScale - self.appliedTimeScale) > 0.001f || timeScale != 1.0f) {
-            gSetTimeScale(timeScale);
+            OSModsSetTimeScale(timeScale);
             self.appliedTimeScale = timeScale;
         }
     }
@@ -554,7 +620,7 @@ static void OSResolveRigidbody(void) {
         for (int i = 0; OSWeatherMethods[i]; i++) {
             void *method = os_il2cpp_method_pointer(klass, OSWeatherMethods[i], 1);
             if (method) {
-                ((void (*)(void *, int32_t))method)(object, index);
+                OSModsCallMethodInt(object, method, index);
                 NSLog(@"[OneState] Mundo: clima aplicado con %s(%d)", OSWeatherMethods[i], index);
                 return;
             }
@@ -571,7 +637,7 @@ static void OSResolveRigidbody(void) {
     if (!gAnimatorTypeObject) return;
     for (OSWorldEntity *entity in world.entities) {
         if (!entity.isPlayer || !entity.hasNPCFlag || !entity.isNPC || !entity.object) continue;
-        void *animator = gGetComponent(entity.object, gAnimatorTypeObject);
+        void *animator = OSModsGetComponent(entity.object, gAnimatorTypeObject);
         if (!animator) continue;
         void *klass = os_il2cpp_object_class(animator);
         if (!klass) continue;
@@ -588,9 +654,9 @@ static void OSResolveRigidbody(void) {
     }
     void *component = objects.firstObject.pointerValue;
     if (gGetGameObject && gSetActive) {
-        void *gameObject = gGetGameObject(component);
+        void *gameObject = OSModsGetGameObject(component);
         if (gameObject) {
-            gSetActive(gameObject, true);
+            OSModsSetActive(gameObject, true);
             NSLog(@"[OneState] Mundo: vista libre activada");
             return;
         }

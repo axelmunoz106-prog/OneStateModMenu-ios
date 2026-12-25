@@ -240,6 +240,142 @@ static BOOL OSReadBool(void *object, long offset, BOOL *out) {
     return YES;
 }
 
+// Llamadas a métodos administrados (il2cpp) envueltas en try/catch: si Unity
+// lanza una excepción (objeto destruido, etc.) no debe tumbar la app.
+static OSVec3 OSSafeTransformPosition(void *transform) {
+    if (!transform || !osw_transform_position) return (OSVec3){0, 0, 0};
+    try {
+        return osw_transform_position(transform);
+    } catch (...) {
+        return (OSVec3){0, 0, 0};
+    }
+}
+
+static bool OSIsTransformAlive(void *transform) {
+    if (!transform || !osw_transform_position) return false;
+    try {
+        osw_transform_position(transform);
+        return true;
+    } catch (...) {
+        return false;
+    }
+}
+
+static OSVec3 OSSafeWorldToScreen(void *camera, OSVec3 position) {
+    if (!camera || !osw_world_to_screen) return (OSVec3){0, 0, -1};
+    try {
+        return osw_world_to_screen(camera, position);
+    } catch (...) {
+        return (OSVec3){0, 0, -1};
+    }
+}
+
+static void *OSSafeGetTransform(void *object) {
+    if (!object || !gGetTransform) return NULL;
+    try {
+        return gGetTransform(object);
+    } catch (...) {
+        return NULL;
+    }
+}
+
+static NSString *OSSafeObjectName(void *object) {
+    if (!object || !gGetObjectName) return nil;
+    try {
+        return OSReadManagedString(gGetObjectName(object));
+    } catch (...) {
+        return nil;
+    }
+}
+
+static void *OSSafeGetMainCamera(void) {
+    if (!gGetMainCamera) return NULL;
+    try {
+        return gGetMainCamera();
+    } catch (...) {
+        return NULL;
+    }
+}
+
+static void *OSSafeFindObjectsOfType(void *type) {
+    if (!gFindObjectsOfType || !type) return NULL;
+    try {
+        return gFindObjectsOfType(type);
+    } catch (...) {
+        return NULL;
+    }
+}
+
+static OSVec3 OSSafeEulerAngles(void *transform) {
+    if (!transform || !gGetEulerAngles) return (OSVec3){0, 0, 0};
+    try {
+        return gGetEulerAngles(transform);
+    } catch (...) {
+        return (OSVec3){0, 0, 0};
+    }
+}
+
+static void OSSafeSetEulerAngles(void *transform, OSVec3 euler) {
+    if (!transform || !gSetEulerAngles) return;
+    try {
+        gSetEulerAngles(transform, euler);
+    } catch (...) {
+    }
+}
+
+static void OSSafeSetPosition(void *transform, OSVec3 position) {
+    if (!transform || !gSetPosition) return;
+    try {
+        gSetPosition(transform, position);
+    } catch (...) {
+    }
+}
+
+static OSVec3 OSSafeForward(void *transform) {
+    if (!transform || !gGetForward) return (OSVec3){0, 0, 1};
+    try {
+        return gGetForward(transform);
+    } catch (...) {
+        return (OSVec3){0, 0, 1};
+    }
+}
+
+static bool OSSafeLinecast(OSVec3 from, OSVec3 to) {
+    if (!gLinecast) return false;
+    try {
+        return gLinecast(from, to);
+    } catch (...) {
+        return false;
+    }
+}
+
+static int32_t OSSafeChildCount(void *transform) {
+    if (!transform || !gChildCount) return 0;
+    try {
+        return gChildCount(transform);
+    } catch (...) {
+        return 0;
+    }
+}
+
+static void *OSSafeGetChild(void *transform, int32_t index) {
+    if (!transform || !gGetChild) return NULL;
+    try {
+        return gGetChild(transform, index);
+    } catch (...) {
+        return NULL;
+    }
+}
+
+static void *OSSafeFindChild(void *transform, void *managedName) {
+    if (!transform || !gFindChild || !managedName) return NULL;
+    try {
+        return gFindChild(transform, managedName);
+    } catch (...) {
+        return NULL;
+    }
+}
+
 static void *OSFindBoneRecursive(void *transform, const char *name, int depth) {
     if (!transform || !name || depth < 0 || !gChildCount || !gGetChild) return NULL;
 
@@ -247,15 +383,15 @@ static void *OSFindBoneRecursive(void *transform, const char *name, int depth) {
     if (gFindChild) {
         void *managedName = os_il2cpp_string_new(name);
         if (managedName) {
-            found = gFindChild(transform, managedName);
+            found = OSSafeFindChild(transform, managedName);
             if (found) return found;
         }
     }
 
-    int32_t count = gChildCount(transform);
+    int32_t count = OSSafeChildCount(transform);
     if (count > 64) count = 64;
     for (int32_t i = 0; i < count; i++) {
-        void *child = gGetChild(transform, i);
+        void *child = OSSafeGetChild(transform, i);
         if (!child) continue;
         found = OSFindBoneRecursive(child, name, depth - 1);
         if (found) return found;
@@ -292,7 +428,7 @@ static void *OSFindBone(void *root, const char *const *names) {
         void *type = os_il2cpp_type_object(info->klass);
         if (!type || !gFindObjectsOfType) continue;
 
-        void *array = gFindObjectsOfType(type);
+        void *array = OSSafeFindObjectsOfType(type);
         int count = os_il2cpp_array_length(array);
         if (count <= 0) continue;
         if (count > 256) count = 256;
@@ -300,8 +436,9 @@ static void *OSFindBone(void *root, const char *const *names) {
         for (int j = 0; j < count; j++) {
             void *object = os_il2cpp_array_get(array, j);
             if (!object) continue;
-            void *transform = gGetTransform ? gGetTransform(object) : NULL;
+            void *transform = OSSafeGetTransform(object);
             if (!transform) continue;
+            if (!OSIsTransformAlive(transform)) continue;
 
             OSWorldEntity *entity = [OSWorldEntity new];
             entity.object = object;
@@ -348,7 +485,7 @@ static void *OSFindBone(void *root, const char *const *names) {
                 }
             }
             if (!entity.hasName && gGetObjectName) {
-                NSString *name = OSReadManagedString(gGetObjectName(object));
+                NSString *name = OSSafeObjectName(object);
                 if (name.length > 0) {
                     entity.hasName = YES;
                     entity.name = name;
@@ -432,7 +569,7 @@ static void *OSFindBone(void *root, const char *const *names) {
         entity.object = transform;
         entity.transform = transform;
         entity.isPlayer = isPlayer;
-        NSString *name = gGetObjectName ? OSReadManagedString(gGetObjectName(transform)) : nil;
+        NSString *name = OSSafeObjectName(transform);
         if (name.length > 0) {
             entity.hasName = YES;
             entity.name = name;
@@ -446,27 +583,27 @@ static void *OSFindBone(void *root, const char *const *names) {
 
 - (void *)camera {
     if (![self prepare] || !gGetMainCamera) return NULL;
-    return gGetMainCamera();
+    return OSSafeGetMainCamera();
 }
 
 - (void *)cameraTransform {
     void *camera = [self camera];
     if (!camera || !gGetTransform) return NULL;
-    return gGetTransform(camera);
+    return OSSafeGetTransform(camera);
 }
 
 - (OSVec3)cameraPosition {
     void *camera = [self camera];
     if (!camera || !gGetTransform) return (OSVec3){0, 0, 0};
-    void *transform = gGetTransform(camera);
+    void *transform = OSSafeGetTransform(camera);
     if (!transform || !osw_transform_position) return (OSVec3){0, 0, 0};
-    return osw_transform_position(transform);
+    return OSSafeTransformPosition(transform);
 }
 
 - (OSVec3)worldToScreen:(OSVec3)position {
     void *camera = [self camera];
     if (!camera || !osw_world_to_screen) return (OSVec3){0, 0, -1};
-    return osw_world_to_screen(camera, position);
+    return OSSafeWorldToScreen(camera, position);
 }
 
 - (CGSize)unityScreenSize {
@@ -481,27 +618,27 @@ static void *OSFindBone(void *root, const char *const *names) {
 
 - (OSVec3)positionOf:(OSWorldEntity *)entity {
     if (!entity || !entity.transform || !osw_transform_position) return (OSVec3){0, 0, 0};
-    return osw_transform_position(entity.transform);
+    return OSSafeTransformPosition(entity.transform);
 }
 
 - (void *)transformOfObject:(void *)object {
     if (!object || !gGetTransform) return NULL;
-    return gGetTransform(object);
+    return OSSafeGetTransform(object);
 }
 
 - (OSVec3)positionOfTransform:(void *)transform {
     if (!transform || !osw_transform_position) return (OSVec3){0, 0, 0};
-    return osw_transform_position(transform);
+    return OSSafeTransformPosition(transform);
 }
 
 - (void)setPosition:(OSVec3)position of:(void *)transform {
     if (!transform || !gSetPosition) return;
-    gSetPosition(transform, position);
+    OSSafeSetPosition(transform, position);
 }
 
 - (OSVec3)forwardOf:(void *)transform {
     if (!transform || !gGetForward) return (OSVec3){0, 0, 1};
-    return gGetForward(transform);
+    return OSSafeForward(transform);
 }
 
 - (NSArray<NSValue *> *)componentsForCandidates:(const char *const *)candidates {
@@ -536,7 +673,7 @@ static void *OSFindBone(void *root, const char *const *names) {
 
     void *type = os_il2cpp_type_object(klass);
     if (!type) return @[];
-    void *array = gFindObjectsOfType(type);
+    void *array = OSSafeFindObjectsOfType(type);
     int count = os_il2cpp_array_length(array);
     if (count <= 0) return @[];
     if (count > 64) count = 64;
@@ -586,7 +723,7 @@ static void *OSFindBone(void *root, const char *const *names) {
     }
 
     if (boneTransform && osw_transform_position) {
-        return osw_transform_position(boneTransform);
+        return OSSafeTransformPosition(boneTransform);
     }
     position.y += fallbackHeight;
     return position;
@@ -596,17 +733,17 @@ static void *OSFindBone(void *root, const char *const *names) {
 
 - (OSVec3)eulerAnglesOf:(void *)transform {
     if (!transform || !gGetEulerAngles) return (OSVec3){0, 0, 0};
-    return gGetEulerAngles(transform);
+    return OSSafeEulerAngles(transform);
 }
 
 - (void)setEulerAngles:(OSVec3)euler of:(void *)transform {
     if (!transform || !gSetEulerAngles) return;
-    gSetEulerAngles(transform, euler);
+    OSSafeSetEulerAngles(transform, euler);
 }
 
 - (BOOL)hasLineOfSightFrom:(OSVec3)from to:(OSVec3)to {
     if (!gLinecast) return YES;
-    bool blocked = gLinecast(from, to);
+    bool blocked = OSSafeLinecast(from, to);
     return !blocked;
 }
 
@@ -633,7 +770,7 @@ static void *OSFindBone(void *root, const char *const *names) {
     }
     void *type = os_il2cpp_type_object(gTransformClass);
     if (!type) return @[];
-    void *array = gFindObjectsOfType(type);
+    void *array = OSSafeFindObjectsOfType(type);
     int count = os_il2cpp_array_length(array);
     if (count <= 0) return @[];
     if (count > 8000) count = 8000;
@@ -642,7 +779,7 @@ static void *OSFindBone(void *root, const char *const *names) {
     for (int i = 0; i < count && (NSInteger)result.count < limit; i++) {
         void *transform = os_il2cpp_array_get(array, i);
         if (!transform) continue;
-        NSString *name = OSReadManagedString(gGetObjectName(transform));
+        NSString *name = OSSafeObjectName(transform);
         if (name.length == 0) continue;
         NSString *lower = name.lowercaseString;
         for (NSString *keyword in keywords) {
