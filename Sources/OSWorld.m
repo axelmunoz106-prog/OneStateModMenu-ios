@@ -1,5 +1,6 @@
 #import "OSWorld.h"
 
+#import <float.h>
 #import <math.h>
 #import <string.h>
 
@@ -24,6 +25,7 @@ static bool (*gLinecast)(OSVec3, OSVec3) = NULL;
 static void (*gSetPosition)(void *, OSVec3) = NULL;
 static OSVec3 (*gGetForward)(void *) = NULL;
 static void *gPhysicsClass = NULL;
+static void *gTransformClass = NULL;
 
 static BOOL gApiResolved = NO;
 
@@ -100,6 +102,7 @@ static void *OSClass(const char *name) {
 
     void *cameraClass = OSClass("Camera");
     void *transformClass = OSClass("Transform");
+    gTransformClass = transformClass;
     void *componentClass = OSClass("Component");
     void *objectClass = OSClass("Object");
     void *screenClass = OSClass("Screen");
@@ -368,6 +371,34 @@ static void *OSFindBone(void *root, const char *const *names) {
     self.hasLocalTeam = hasLocalTeam;
     self.localTeam = localTeam;
     self.localPlayer = localPlayer;
+
+    // Si ninguna entidad de jugador se marca como local, se toma la más
+    // cercana a la cámara como jugador local.
+    if (!self.localPlayer && found.count > 0) {
+        OSVec3 cameraPosition = [self cameraPosition];
+        OSWorldEntity *nearest = nil;
+        float bestDistance = FLT_MAX;
+        for (OSWorldEntity *entity in found) {
+            if (!entity.isPlayer) continue;
+            OSVec3 position = [self positionOf:entity];
+            float dx = position.x - cameraPosition.x;
+            float dy = position.y - cameraPosition.y;
+            float dz = position.z - cameraPosition.z;
+            float distance = dx * dx + dy * dy + dz * dz;
+            if (distance < bestDistance) {
+                bestDistance = distance;
+                nearest = entity;
+            }
+        }
+        if (nearest) {
+            nearest.isLocal = YES;
+            self.localPlayer = nearest;
+            if (nearest.hasTeam) {
+                self.hasLocalTeam = YES;
+                self.localTeam = nearest.team;
+            }
+        }
+    }
 }
 
 #pragma mark - Cámara y proyección
@@ -553,6 +584,34 @@ static void *OSFindBone(void *root, const char *const *names) {
         }
     }
     return NO;
+}
+
+- (NSArray<NSValue *> *)transformsWithNamesContaining:(NSArray<NSString *> *)keywords limit:(NSInteger)limit {
+    if (![self prepare] || keywords.count == 0 || !gFindObjectsOfType || !gTransformClass || !gGetObjectName) {
+        return @[];
+    }
+    void *type = os_il2cpp_type_object(gTransformClass);
+    if (!type) return @[];
+    void *array = gFindObjectsOfType(type);
+    int count = os_il2cpp_array_length(array);
+    if (count <= 0) return @[];
+    if (count > 8000) count = 8000;
+
+    NSMutableArray<NSValue *> *result = [NSMutableArray array];
+    for (int i = 0; i < count && (NSInteger)result.count < limit; i++) {
+        void *transform = os_il2cpp_array_get(array, i);
+        if (!transform) continue;
+        NSString *name = OSReadManagedString(gGetObjectName(transform));
+        if (name.length == 0) continue;
+        NSString *lower = name.lowercaseString;
+        for (NSString *keyword in keywords) {
+            if ([lower containsString:keyword]) {
+                [result addObject:[NSValue valueWithPointer:transform]];
+                break;
+            }
+        }
+    }
+    return result;
 }
 
 - (NSString *)diagnostics {

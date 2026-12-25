@@ -40,6 +40,7 @@
     [[OSESP shared] attachToRootView:self.rootViewController.view];
     [[OSAimbot shared] attachToRootView:self.rootViewController.view];
     [[OSMods shared] start];
+    [[OSSJobs shared] start];
 
     if (!self.bubbleButton) {
         UIButton *button = [UIButton buttonWithType:UIButtonTypeCustom];

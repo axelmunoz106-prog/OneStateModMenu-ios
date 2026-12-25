@@ -78,6 +78,10 @@ extern OSVec3 (*osw_world_to_screen)(void *camera, OSVec3 position);
 /// escena; devuelve NSValue con los punteros a los objetos (máximo 64).
 - (NSArray<NSValue *> *)componentsForCandidates:(const char *const *)candidates;
 
+/// Transforms de la escena cuyo GameObject contiene alguna de las palabras
+/// clave en su nombre (para localizar gemas, checkpoints y eventos).
+- (NSArray<NSValue *> *)transformsWithNamesContaining:(NSArray<NSString *> *)keywords limit:(NSInteger)limit;
+
 /// Punto del hueso pedido: usa el hueso real si se encuentra por nombre y,
 /// si no, una altura proporcional sobre la posición de la entidad.
 - (OSVec3)aimPointOf:(OSWorldEntity *)entity bone:(OSBone)bone;

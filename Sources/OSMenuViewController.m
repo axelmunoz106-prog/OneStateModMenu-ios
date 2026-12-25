@@ -4,6 +4,7 @@
 #import "OSMods.h"
 #import "OSSchema.h"
 #import "OSSettings.h"
+#import "OSSJobs.h"
 #import "OSVehicleSpawner.h"
 
 static UIColor *OSAccentColor(void) {
@@ -900,6 +901,11 @@ static UIColor *OSRowBackground(void) {
         BOOL ok = [[OSMods shared] unlockAllItems];
         [self showToast:ok ? @"Objetos desbloqueados (sincroniza con el servidor)"
                            : @"No se encontró método para desbloquear"];
+        return;
+    }
+    if ([action isEqualToString:@"jobsScan"]) {
+        NSString *summary = [[OSSJobs shared] scanSummary];
+        [self showToast:[NSString stringWithFormat:@"Puntos: %@", summary]];
         return;
     }
     if ([action hasPrefix:@"loadProfile:"]) {

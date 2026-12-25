@@ -32,6 +32,15 @@ siguientes fases.
   busca clases a partir de las listas de candidatos de
   `Sources/Generated/GameNames.h`. Al arrancar registra en el log qué clase
   encuentra para jugador, vehículo, cámara, armas, salud, dinero, cuenta y ban.
+- **Trabajos y eventos automáticos** (`Sources/OSSJobs.h/.m`): el dump mostró
+  que los trabajos (job types como `Miner`, `Logger`, `SmugglingFarm` para las
+  gemas/cristales, `Courier`, `TaxiDriver`, etc.) avanzan con checkpoints al
+  entrar en ellos; el mod lleva al jugador en secuencia por los objetos de la
+  escena que coinciden con las palabras clave (gemas: crystal/gem/diamond/
+  smuggling; todos los trabajos: además ore/mine/checkpoint/job/work/log/tree…)
+  y hace el evento militar desde lejos (army/military/war/battle/conquest/
+  event), devolviéndote a donde estabas al apagarlo. El botón «Contar puntos
+  encontrados» avisa cuántos objetos ve de cada tipo.
 - **Sección Mundo y economía** (`Sources/OSMods.h/.m`): escala de tiempo y
   cámara lenta con `Time.timeScale`, hora del día y clima sobre los componentes
   del entorno, congelar NPCs por su `Animator`, vista libre con el componente
@@ -99,6 +108,7 @@ siguientes fases.
 | `Sources/OSESP.h/.m` | ESP de jugadores y vehículos sobre la escena. |
 | `Sources/OSAimbot.h/.m` | Aimbot con FOV, suavizado, huesos y modo silencioso. |
 | `Sources/OSMods.h/.m` | Mods de jugador y vehículo. |
+| `Sources/OSSJobs.h/.m` | Trabajos (gemas y todos) y evento militar automáticos. |
 | `Sources/OSAccount.h/.m` | Limpieza de cuenta, keychain, identificadores y bypass de ban. |
 | `Sources/OSDebugReport.h/.m` | Informe de depuración con clases resueltas y pendientes. |
 | `Sources/OSWorld.h/.m` | Acceso al mundo del juego (cámara, entidades, huesos, visión). |
