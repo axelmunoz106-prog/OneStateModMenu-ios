@@ -2,6 +2,7 @@
 #import "OSAimbot.h"
 #import "OSESP.h"
 #import "OSMenuViewController.h"
+#import "OSMods.h"
 #import "OSSettings.h"
 
 @interface OSMenuWindow ()
@@ -37,6 +38,7 @@
 
     [[OSESP shared] attachToRootView:self.rootViewController.view];
     [[OSAimbot shared] attachToRootView:self.rootViewController.view];
+    [[OSMods shared] start];
 
     if (!self.bubbleButton) {
         UIButton *button = [UIButton buttonWithType:UIButtonTypeCustom];

@@ -138,6 +138,8 @@ static OSTab *OSMakeTab(NSString *key, NSString *title, NSString *symbol, NSArra
     OSTab *vehicle = OSMakeTab(@"vehicle", @"Vehículo", @"car.fill", @[
         OSMakeSection(@"Ajustes", @[
             OSSlider(@"vehicle.speed", @"Multiplicador de velocidad", 0.5, 5.0, 1.0, @"x", 1),
+            OSToggle(@"vehicle.accelerate", @"Acelerar", @"Avanza el vehículo automáticamente", NO),
+            OSToggle(@"vehicle.brake", @"Frenar", @"Detiene el vehículo", NO),
             OSToggle(@"vehicle.repair", @"Reparar siempre", @"", NO),
             OSToggle(@"vehicle.unlockAll", @"Desbloquear todos", @"", NO),
             OSToggle(@"vehicle.instantEnter", @"Entrar al instante", @"", NO),

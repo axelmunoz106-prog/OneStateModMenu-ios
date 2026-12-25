@@ -32,6 +32,13 @@ siguientes fases.
   busca clases a partir de las listas de candidatos de
   `Sources/Generated/GameNames.h`. Al arrancar registra en el log qué clase
   encuentra para jugador, vehículo, cámara, armas, salud, dinero, cuenta y ban.
+- **Mods de jugador y vehículo** (`Sources/OSMods.h/.m`): velocidad y salto
+  como multiplicador sobre el valor original del juego, modo dios, munición
+  infinita, sin retroceso, recarga rápida, volar y teletransporte al marcador;
+  en vehículos: acelerar y frenar (con `Rigidbody` si existe o moviendo el
+  Transform), reparar, entrar al instante y desbloquear todos. Todo se aplica
+  sobre campos y métodos con nombre candidato comprobando el tipo del campo
+  (`il2cpp_field_get_type`), y el catálogo de coches y motos encola la aparición.
 - **Aimbot** (`Sources/OSAimbot.h/.m`): elige el objetivo más cercano al centro
   dentro del círculo de FOV (visible cuando «Mostrar círculo FOV» está activo),
   con radio deslizable, suavizado, hueso objetivo (cabeza, cuello, pecho o
@@ -69,6 +76,7 @@ siguientes fases.
 | `Sources/OSVehicleSpawner.h/.m` | Catálogo y cola de peticiones de aparición. |
 | `Sources/OSESP.h/.m` | ESP de jugadores y vehículos sobre la escena. |
 | `Sources/OSAimbot.h/.m` | Aimbot con FOV, suavizado, huesos y modo silencioso. |
+| `Sources/OSMods.h/.m` | Mods de jugador y vehículo. |
 | `Sources/OSWorld.h/.m` | Acceso al mundo del juego (cámara, entidades, huesos, visión). |
 | `Sources/OSIL2CPP.h/.mm` | Resolvedor il2cpp por dlsym y diagnóstico de nombres. |
 | `Sources/Generated/GameNames.h` | Listas de clases y miembros candidatos (lo genera el dump). |

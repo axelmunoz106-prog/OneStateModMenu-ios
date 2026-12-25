@@ -1,4 +1,5 @@
 #import "OSMenuViewController.h"
+#import "OSMods.h"
 #import "OSSchema.h"
 #import "OSSettings.h"
 #import "OSVehicleSpawner.h"
@@ -678,6 +679,11 @@ static UIColor *OSRowBackground(void) {
     }
     if ([action isEqualToString:@"focusCatalog"]) {
         [self scrollToSectionWithTitle:@"Catálogo de vehículos"];
+        return;
+    }
+    if ([action isEqualToString:@"teleportMarker"]) {
+        BOOL done = [[OSMods shared] teleportToMarker];
+        [self showToast:done ? @"Teletransporte al marcador" : @"No se encontró el marcador"];
         return;
     }
     if ([action isEqualToString:@"resetSettings"]) {

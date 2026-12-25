@@ -21,6 +21,8 @@ static void *(*gFindChild)(void *, void *) = NULL;
 static int32_t (*gChildCount)(void *) = NULL;
 static void *(*gGetChild)(void *, int32_t) = NULL;
 static bool (*gLinecast)(OSVec3, OSVec3) = NULL;
+static void (*gSetPosition)(void *, OSVec3) = NULL;
+static OSVec3 (*gGetForward)(void *) = NULL;
 static void *gPhysicsClass = NULL;
 
 static BOOL gApiResolved = NO;
@@ -110,6 +112,8 @@ static void *OSClass(const char *name) {
     if (transformClass) {
         osw_transform_position = (OSVec3 (*)(void *))os_il2cpp_method_pointer(transformClass, "get_position", 0);
         gGetEulerAngles = (OSVec3 (*)(void *))os_il2cpp_method_pointer(transformClass, "get_eulerAngles", 0);
+        gSetPosition = (void (*)(void *, OSVec3))os_il2cpp_method_pointer(transformClass, "set_position", 1);
+        gGetForward = (OSVec3 (*)(void *))os_il2cpp_method_pointer(transformClass, "get_forward", 0);
         gSetEulerAngles = (void (*)(void *, OSVec3))os_il2cpp_method_pointer(transformClass, "set_eulerAngles", 1);
         gChildCount = (int32_t (*)(void *))os_il2cpp_method_pointer(transformClass, "get_childCount", 0);
         gGetChild = (void *(*)(void *, int32_t))os_il2cpp_method_pointer(transformClass, "GetChild", 1);
@@ -317,6 +321,7 @@ static void *OSFindBone(void *root, const char *const *names) {
                 if (OSReadFloat(object, info->healthOffset, &health)) {
                     entity.hasHealth = YES;
                     entity.health = health;
+                    entity.healthOffset = info->healthOffset;
                 }
             }
             if (info->maxHealthOffset >= 0) {
@@ -405,6 +410,71 @@ static void *OSFindBone(void *root, const char *const *names) {
 - (OSVec3)positionOf:(OSWorldEntity *)entity {
     if (!entity || !entity.transform || !osw_transform_position) return (OSVec3){0, 0, 0};
     return osw_transform_position(entity.transform);
+}
+
+- (void *)transformOfObject:(void *)object {
+    if (!object || !gGetTransform) return NULL;
+    return gGetTransform(object);
+}
+
+- (OSVec3)positionOfTransform:(void *)transform {
+    if (!transform || !osw_transform_position) return (OSVec3){0, 0, 0};
+    return osw_transform_position(transform);
+}
+
+- (void)setPosition:(OSVec3)position of:(void *)transform {
+    if (!transform || !gSetPosition) return;
+    gSetPosition(transform, position);
+}
+
+- (OSVec3)forwardOf:(void *)transform {
+    if (!transform || !gGetForward) return (OSVec3){0, 0, 1};
+    return gGetForward(transform);
+}
+
+- (NSArray<NSValue *> *)componentsForCandidates:(const char *const *)candidates {
+    if (![self prepare] || !candidates || !gFindObjectsOfType) return @[];
+
+    static const char *const *sKeys[16];
+    static void *sClasses[16];
+    static int sCount = 0;
+
+    void *klass = NULL;
+    for (int i = 0; i < sCount; i++) {
+        if (sKeys[i] == candidates) {
+            klass = sClasses[i];
+            break;
+        }
+    }
+    if (!klass) {
+        for (int i = 0; candidates[i] && i < 12; i++) {
+            void *candidate = OSClass(candidates[i]);
+            if (candidate && OSIsUnityComponent(candidate)) {
+                klass = candidate;
+                break;
+            }
+        }
+        if (sCount < 16) {
+            sKeys[sCount] = candidates;
+            sClasses[sCount] = klass;
+            sCount++;
+        }
+    }
+    if (!klass) return @[];
+
+    void *type = os_il2cpp_type_object(klass);
+    if (!type) return @[];
+    void *array = gFindObjectsOfType(type);
+    int count = os_il2cpp_array_length(array);
+    if (count <= 0) return @[];
+    if (count > 64) count = 64;
+
+    NSMutableArray<NSValue *> *result = [NSMutableArray arrayWithCapacity:(NSUInteger)count];
+    for (int i = 0; i < count; i++) {
+        void *object = os_il2cpp_array_get(array, i);
+        if (object) [result addObject:[NSValue valueWithPointer:object]];
+    }
+    return result;
 }
 
 #pragma mark - Huesos

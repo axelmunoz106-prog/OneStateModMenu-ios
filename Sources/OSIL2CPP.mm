@@ -28,6 +28,8 @@ typedef struct {
     void *(*object_get_class)(void *);
     uint32_t (*array_length)(void *);
     void *(*string_new)(const char *);
+    void *(*field_get_type)(void *);
+    const char *(*type_get_name)(const void *);
     bool ready;
 } OSApi;
 
@@ -55,6 +57,8 @@ bool resolveApi(void) {
     gApi.object_get_class = (void *(*)(void *))dlsym(handle, "il2cpp_object_get_class");
     gApi.array_length = (uint32_t(*)(void *))dlsym(handle, "il2cpp_array_length");
     gApi.string_new = (void *(*)(const char *))dlsym(handle, "il2cpp_string_new");
+    gApi.field_get_type = (void *(*)(void *))dlsym(handle, "il2cpp_field_get_type");
+    gApi.type_get_name = (const char *(*)(const void *))dlsym(handle, "il2cpp_type_get_name");
 
     gApi.ready = gApi.domain_get && gApi.domain_get_assemblies && gApi.assembly_get_image &&
                  gApi.class_from_name && gApi.class_get_field_from_name && gApi.field_get_offset &&
@@ -233,6 +237,18 @@ extern "C" void *os_il2cpp_array_get(void *array, int index) {
 extern "C" void *os_il2cpp_string_new(const char *utf8) {
     if (!resolveApi() || !utf8 || !gApi.string_new) return NULL;
     return gApi.string_new(utf8);
+}
+
+extern "C" void *os_il2cpp_field_from_name(void *klass, const char *name) {
+    if (!resolveApi() || !klass || !name) return NULL;
+    return gApi.class_get_field_from_name(klass, name);
+}
+
+extern "C" const char *os_il2cpp_field_type_name(void *field) {
+    if (!resolveApi() || !field || !gApi.field_get_type || !gApi.type_get_name) return NULL;
+    const void *type = gApi.field_get_type(field);
+    if (!type) return NULL;
+    return gApi.type_get_name(type);
 }
 
 static void logCategory(const char *label, const char *const *candidates) {

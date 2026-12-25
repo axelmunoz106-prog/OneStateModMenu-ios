@@ -30,6 +30,7 @@ extern OSVec3 (*osw_world_to_screen)(void *camera, OSVec3 position);
 @property (nonatomic, assign) BOOL hasHealth;
 @property (nonatomic, assign) float health;
 @property (nonatomic, assign) float maxHealth;
+@property (nonatomic, assign) long healthOffset;
 @property (nonatomic, assign) BOOL hasName;
 @property (nonatomic, copy) NSString *name;
 @property (nonatomic, assign) BOOL hasNPCFlag;
@@ -66,6 +67,16 @@ extern OSVec3 (*osw_world_to_screen)(void *camera, OSVec3 position);
 
 /// Posición actual de la entidad (se lee en vivo cada fotograma).
 - (OSVec3)positionOf:(OSWorldEntity *)entity;
+
+/// Transform de un componente y posición a partir de un Transform.
+- (void *)transformOfObject:(void *)object;
+- (OSVec3)positionOfTransform:(void *)transform;
+- (void)setPosition:(OSVec3)position of:(void *)transform;
+- (OSVec3)forwardOf:(void *)transform;
+
+/// Componentes de la primera clase candidata que exista y tenga objetos en la
+/// escena; devuelve NSValue con los punteros a los objetos (máximo 64).
+- (NSArray<NSValue *> *)componentsForCandidates:(const char *const *)candidates;
 
 /// Punto del hueso pedido: usa el hueso real si se encuentra por nombre y,
 /// si no, una altura proporcional sobre la posición de la entidad.
