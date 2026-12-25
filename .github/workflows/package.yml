@@ -2,6 +2,7 @@ name: Package IPA
 
 # Compila la dylib, descarga el IPA de Gofile, inyecta OneStateMenu.dylib y
 # publica OneStateRP-1.5.1-ModMenu.ipa y la dylib suelta como artefactos.
+# Reejecutar tras cada cambio del menú para tener un IPA nuevo.
 on:
   workflow_dispatch:
     inputs:
