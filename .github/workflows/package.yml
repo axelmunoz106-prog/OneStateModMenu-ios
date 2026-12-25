@@ -7,6 +7,11 @@ on:
         description: 'Enlace de Gofile del IPA (por defecto One State RP 1.5.1)'
         required: false
         default: 'https://gofile.io/d/CUDbV7Jm'
+  push:
+    paths:
+      - '.github/workflows/package.yml'
+      - 'scripts/inject.py'
+      - 'scripts/gofile_download.mjs'
 
 jobs:
   build:
@@ -31,7 +36,7 @@ jobs:
           npx playwright install --with-deps chromium
 
       - name: Descargar el IPA original de Gofile
-        run: node scripts/gofile_download.mjs "${{ inputs.gofile_url }}" original.ipa
+        run: node scripts/gofile_download.mjs "${{ inputs.gofile_url || 'https://gofile.io/d/CUDbV7Jm' }}" original.ipa
 
       - name: Descargar la dylib compilada
         uses: actions/download-artifact@v4
