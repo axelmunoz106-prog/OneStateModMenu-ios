@@ -63,6 +63,8 @@ jobs:
             -framework UIKit \
             -framework QuartzCore \
             -framework CoreGraphics \
+            -framework Security \
+            -framework AdSupport \
             -o build/OneStateMenu.dylib $SRCS
           file build/OneStateMenu.dylib
 

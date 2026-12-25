@@ -167,8 +167,10 @@ static OSTab *OSMakeTab(NSString *key, NSString *title, NSString *symbol, NSArra
             OSToggle(@"account.newAccountMode", @"Modo cuenta nueva", @"Limpia el dispositivo al arrancar", NO),
             OSToggle(@"account.banBypass", @"Saltar comprobación de ban", @"", NO),
             OSButton(@"account.clearKeychain", @"Limpiar keychain", @"", @"clearKeychain"),
+            OSButton(@"account.clearDefaults", @"Borrar NSUserDefaults", @"", @"clearDefaults"),
+            OSButton(@"account.clearCaches", @"Borrar cachés y cookies", @"", @"clearCaches"),
+            OSButton(@"account.clearGroups", @"Borrar contenedores de grupo", @"", @"clearGroups"),
             OSButton(@"account.randomizeIDs", @"Aleatorizar identificadores", @"", @"randomizeIDs"),
-            OSButton(@"account.clearCaches", @"Borrar cachés y ajustes", @"", @"clearCaches"),
         ]),
         OSMakeSection(@"Sesión", @[
             OSButton(@"account.forceLogout", @"Cerrar sesión", @"", @"forceLogout"),

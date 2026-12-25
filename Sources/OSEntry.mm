@@ -1,8 +1,9 @@
 #import <UIKit/UIKit.h>
 #import <objc/runtime.h>
 
-#import "OSMenuWindow.h"
+#import "OSAccount.h"
 #import "OSIL2CPP.h"
+#import "OSMenuWindow.h"
 
 static const void *OSThreeFingerKey = &OSThreeFingerKey;
 
@@ -45,6 +46,7 @@ static void OSAttachThreeFingerRecognizer(UIWindow *window) {
                                        dispatch_get_main_queue(), ^{
                                            os_il2cpp_log_status();
                                        });
+                        [[OSAccount shared] startBanBypass];
                     }];
 
         [[NSNotificationCenter defaultCenter]
@@ -93,6 +95,9 @@ static void OSAttachThreeFingerRecognizer(UIWindow *window) {
 
 __attribute__((constructor)) static void OSEntryPoint(void) {
     @autoreleasepool {
+        // Antes del login: identificadores y limpieza de cuenta nueva.
+        [[OSAccount shared] installIdentifierOverrides];
+        [[OSAccount shared] applyNewAccountCleanupIfNeeded];
         dispatch_async(dispatch_get_main_queue(), ^{
             [OSBootstrap start];
         });

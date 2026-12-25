@@ -32,6 +32,15 @@ siguientes fases.
   busca clases a partir de las listas de candidatos de
   `Sources/Generated/GameNames.h`. Al arrancar registra en el log qué clase
   encuentra para jugador, vehículo, cámara, armas, salud, dinero, cuenta y ban.
+- **Sección Cuenta: reseteo de ban y cuenta nueva** (`Sources/OSAccount.h/.m`):
+  botones para limpiar el keychain, borrar `NSUserDefaults`, cachés y cookies,
+  contenedores de grupo de la app y aleatorizar identificadores (swizzle de
+  `UIDevice.identifierForVendor` y `ASIdentifierManager.advertisingIdentifier`
+  más reemplazo de los UUID propios guardados en los ajustes del juego). El
+  toggle «Modo cuenta nueva» aplica la limpieza al arrancar, antes del login.
+  «Saltar comprobación de ban» engancha los métodos `IsBanned`, `CheckBan`,
+  `HasBan`… de las clases de ban del dump para devolver `false`, y la lista del
+  keychain muestra las claves que guarda la app y permite borrarlas una a una.
 - **Mods de jugador y vehículo** (`Sources/OSMods.h/.m`): velocidad y salto
   como multiplicador sobre el valor original del juego, modo dios, munición
   infinita, sin retroceso, recarga rápida, volar y teletransporte al marcador;
@@ -77,6 +86,7 @@ siguientes fases.
 | `Sources/OSESP.h/.m` | ESP de jugadores y vehículos sobre la escena. |
 | `Sources/OSAimbot.h/.m` | Aimbot con FOV, suavizado, huesos y modo silencioso. |
 | `Sources/OSMods.h/.m` | Mods de jugador y vehículo. |
+| `Sources/OSAccount.h/.m` | Limpieza de cuenta, keychain, identificadores y bypass de ban. |
 | `Sources/OSWorld.h/.m` | Acceso al mundo del juego (cámara, entidades, huesos, visión). |
 | `Sources/OSIL2CPP.h/.mm` | Resolvedor il2cpp por dlsym y diagnóstico de nombres. |
 | `Sources/Generated/GameNames.h` | Listas de clases y miembros candidatos (lo genera el dump). |

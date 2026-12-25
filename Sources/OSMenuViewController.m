@@ -1,4 +1,5 @@
 #import "OSMenuViewController.h"
+#import "OSAccount.h"
 #import "OSMods.h"
 #import "OSSchema.h"
 #import "OSSettings.h"
@@ -342,6 +343,7 @@ static UIColor *OSRowBackground(void) {
 @property (nonatomic, copy) NSArray<NSDictionary *> *sections;
 @property (nonatomic, strong) UILabel *toastLabel;
 @property (nonatomic, assign) NSInteger toastGeneration;
+@property (nonatomic, copy) NSArray<OSAccountKeychainEntry *> *keychainSnapshot;
 @end
 
 @implementation OSMenuViewController
@@ -539,6 +541,13 @@ static UIColor *OSRowBackground(void) {
                 [result addObject:@{@"title": title ?: @"", @"rows": rows}];
             }
         }
+
+        if ([tab.key isEqualToString:@"account"] && t == self.selectedTab) {
+            NSArray<OSRow *> *keychainRows = [self keychainRows];
+            if (keychainRows.count > 0) {
+                [result addObject:@{@"title": @"Claves del keychain", @"rows": keychainRows}];
+            }
+        }
     }
 
     if (query.length > 0 && result.count == 0) {
@@ -562,6 +571,33 @@ static UIColor *OSRowBackground(void) {
 
     self.sections = result;
     [self.tableView reloadData];
+}
+
+- (NSArray<OSRow *> *)keychainRows {
+    self.keychainSnapshot = [[OSAccount shared] keychainEntries];
+    NSMutableArray<OSRow *> *rows = [NSMutableArray array];
+
+    OSRow *refresh = [OSRow new];
+    refresh.kind = OSRowKindButton;
+    refresh.key = @"account.refreshKeychain";
+    refresh.title = @"Actualizar lista del keychain";
+    refresh.subtitle = [NSString stringWithFormat:@"%lu claves guardadas",
+                        (unsigned long)self.keychainSnapshot.count];
+    refresh.action = @"refreshKeychain";
+    [rows addObject:refresh];
+
+    NSInteger limit = MIN((NSInteger)self.keychainSnapshot.count, 40);
+    for (NSInteger i = 0; i < limit; i++) {
+        OSAccountKeychainEntry *entry = self.keychainSnapshot[i];
+        OSRow *row = [OSRow new];
+        row.kind = OSRowKindButton;
+        row.key = [NSString stringWithFormat:@"account.keychain.%ld", (long)i];
+        row.title = entry.account.length > 0 ? entry.account : @"(sin cuenta)";
+        row.subtitle = entry.service.length > 0 ? entry.service : @"sin servicio";
+        row.action = [NSString stringWithFormat:@"deleteKeychain:%ld", (long)i];
+        [rows addObject:row];
+    }
+    return rows;
 }
 
 - (OSRow *)rowAtIndexPath:(NSIndexPath *)indexPath {
@@ -684,6 +720,47 @@ static UIColor *OSRowBackground(void) {
     if ([action isEqualToString:@"teleportMarker"]) {
         BOOL done = [[OSMods shared] teleportToMarker];
         [self showToast:done ? @"Teletransporte al marcador" : @"No se encontró el marcador"];
+        return;
+    }
+    if ([action isEqualToString:@"clearKeychain"]) {
+        [[OSAccount shared] clearKeychain];
+        [self rebuildSections];
+        [self showToast:@"Keychain limpiado"];
+        return;
+    }
+    if ([action isEqualToString:@"clearDefaults"]) {
+        [[OSAccount shared] clearDefaults];
+        [self showToast:@"NSUserDefaults borrado"];
+        return;
+    }
+    if ([action isEqualToString:@"clearCaches"]) {
+        [[OSAccount shared] clearCachesAndCookies];
+        [self showToast:@"Cachés y cookies borradas"];
+        return;
+    }
+    if ([action isEqualToString:@"clearGroups"]) {
+        [[OSAccount shared] clearGroupContainers];
+        [self showToast:@"Contenedores de grupo borrados"];
+        return;
+    }
+    if ([action isEqualToString:@"randomizeIDs"]) {
+        [[OSAccount shared] randomizeIdentifiers];
+        [self showToast:@"Identificadores aleatorizados"];
+        return;
+    }
+    if ([action isEqualToString:@"refreshKeychain"]) {
+        [self rebuildSections];
+        [self showToast:@"Lista del keychain actualizada"];
+        return;
+    }
+    if ([action hasPrefix:@"deleteKeychain:"]) {
+        NSInteger index = [[action substringFromIndex:[@"deleteKeychain:" length]] integerValue];
+        if (index >= 0 && index < (NSInteger)self.keychainSnapshot.count) {
+            OSAccountKeychainEntry *entry = self.keychainSnapshot[index];
+            [[OSAccount shared] deleteKeychainEntry:entry];
+            [self rebuildSections];
+            [self showToast:[NSString stringWithFormat:@"Clave borrada: %@", entry.account]];
+        }
         return;
     }
     if ([action isEqualToString:@"resetSettings"]) {
