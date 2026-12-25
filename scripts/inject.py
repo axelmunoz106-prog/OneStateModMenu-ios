@@ -13,6 +13,7 @@ import os
 import shutil
 import sys
 import tempfile
+import time
 import zipfile
 
 import lief
@@ -81,6 +82,22 @@ def find_targets(names):
     return biggest, app
 
 
+def entry_for(info: zipfile.ZipInfo, compress_type: int) -> zipfile.ZipInfo:
+    """Copia los metadatos de una entrada para escribirla en el zip nuevo."""
+    new_info = zipfile.ZipInfo(info.filename, date_time=info.date_time)
+    new_info.compress_type = compress_type
+    new_info.external_attr = info.external_attr
+    new_info.internal_attr = info.internal_attr
+    new_info.create_system = info.create_system
+    return new_info
+
+
+def stream_into(zout: zipfile.ZipFile, zinfo: zipfile.ZipInfo, source) -> None:
+    force_zip64 = zinfo.compress_type == zipfile.ZIP_STORED
+    with zout.open(zinfo, "w", force_zip64=force_zip64) as fout:
+        shutil.copyfileobj(source, fout, length=4 * 1024 * 1024)
+
+
 def main() -> int:
     if len(sys.argv) != 4:
         print(__doc__)
@@ -116,19 +133,29 @@ def main() -> int:
             with zipfile.ZipFile(out_ipa, "w", zipfile.ZIP_DEFLATED, allowZip64=True) as zout:
                 for info in infos:
                     if info.filename == target:
+                        new_info = entry_for(info, zipfile.ZIP_STORED)
                         with open(tmp_binary, "rb") as fin:
-                            zout.writestr(info, fin, compress_type=zipfile.ZIP_STORED)
+                            stream_into(zout, new_info, fin)
                     elif info.is_dir():
-                        zout.writestr(info, b"")
+                        zout.writestr(entry_for(info, zipfile.ZIP_STORED), b"")
                     else:
+                        new_info = entry_for(info, info.compress_type)
                         with zsrc.open(info) as fin:
-                            zout.writestr(info, fin, compress_type=info.compress_type)
+                            stream_into(zout, new_info, fin)
 
                 if dylib_entry not in names:
-                    zout.write(dylib_path, dylib_entry, compress_type=zipfile.ZIP_DEFLATED)
+                    new_info = zipfile.ZipInfo(dylib_entry, date_time=time.localtime()[:6])
+                    new_info.compress_type = zipfile.ZIP_DEFLATED
+                    new_info.external_attr = 0o100755 << 16
+                    with open(dylib_path, "rb") as fin:
+                        stream_into(zout, new_info, fin)
 
-                if "Payload/" not in "".join(zout.namelist()):
-                    raise RuntimeError("El IPA de salida no contiene Payload/")
+        with zipfile.ZipFile(out_ipa) as check:
+            names_out = check.namelist()
+            if dylib_entry not in names_out:
+                raise RuntimeError("La dylib no quedó dentro del IPA")
+            if "Payload/" not in "".join(names_out):
+                raise RuntimeError("El IPA de salida no contiene Payload/")
 
         print("IPA modificado: " + out_ipa)
         print("Dylib añadida en: " + dylib_entry)
