@@ -244,12 +244,18 @@ def run_dumper(dumper, binary_path, metadata_path, out_dir):
     result = subprocess.run(command, capture_output=True, text=True)
     if result.stdout:
         print(result.stdout[-4000:])
-    if result.returncode != 0:
-        if result.stderr:
-            print(result.stderr[-4000:], file=sys.stderr)
-        raise RuntimeError("Il2CppDumper terminó con código %d" % result.returncode)
 
     dump_cs = out_dir / "dump.cs"
+    if result.returncode != 0:
+        # Il2CppDumper termina con "Press any key to exit..." y falla al leer una
+        # tecla si no hay consola; el dump ya está escrito para entonces.
+        if dump_cs.exists():
+            print("Il2CppDumper terminó con código %d tras escribir dump.cs; se continúa" % result.returncode)
+        else:
+            if result.stderr:
+                print(result.stderr[-4000:], file=sys.stderr)
+            raise RuntimeError("Il2CppDumper terminó con código %d" % result.returncode)
+
     if not dump_cs.exists():
         raise RuntimeError("Il2CppDumper no generó dump.cs en %s" % out_dir)
     return dump_cs
