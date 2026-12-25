@@ -7,6 +7,8 @@ on:
   push:
     paths:
       - 'scripts/search_dump.py'
+      - 'scripts/probe_dump.py'
+      - 'scripts/dump.py'
       - '.github/workflows/search.yml'
 
 permissions:
