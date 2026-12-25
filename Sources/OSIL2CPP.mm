@@ -230,20 +230,18 @@ extern "C" void *os_il2cpp_array_get(void *array, int index) {
 
 static void logCategory(const char *label, const char *const *candidates) {
     int total = candidateCount(candidates);
+    NSString *category = [NSString stringWithUTF8String:label];
     if (total == 0) {
-        NSLog(@"[OneState] %s: sin candidatos en GameNames.h", [NSString stringWithUTF8String:label]);
+        NSLog(@"[OneState] %@: sin candidatos en GameNames.h", category);
         return;
     }
     void *klass = os_il2cpp_class_from_candidates(candidates);
     if (klass) {
         const char *found = os_il2cpp_class_name(klass);
-        NSLog(@"[OneState] %s: %s (de %d candidatos)",
-              [NSString stringWithUTF8String:label],
-              found ? [NSString stringWithUTF8String:found] : @"?",
-              total);
+        NSString *foundName = found ? [NSString stringWithUTF8String:found] : @"?";
+        NSLog(@"[OneState] %@: %@ (de %d candidatos)", category, foundName, total);
     } else {
-        NSLog(@"[OneState] %s: ninguna de las %d clases candidatas existe en este binario",
-              [NSString stringWithUTF8String:label], total);
+        NSLog(@"[OneState] %@: ninguna de las %d clases candidatas existe en este binario", category, total);
     }
 }
 

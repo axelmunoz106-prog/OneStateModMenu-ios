@@ -58,6 +58,9 @@ static const char *const OSExtraVehicleClasses[] = {"VehicleView", "VehicleBody"
 @implementation OSEntity
 @end
 
+@class OSESPOverlayView;
+static void OSESPDrawFrame(OSESP *engine, CGContextRef context, CGRect bounds);
+
 @interface OSESP ()
 @property (nonatomic, strong) OSESPOverlayView *overlay;
 @property (nonatomic, strong) CADisplayLink *link;
@@ -67,7 +70,6 @@ static const char *const OSExtraVehicleClasses[] = {"VehicleView", "VehicleBody"
 @property (nonatomic, assign) BOOL hidden;
 @property (nonatomic, assign) BOOL hasLocalTeam;
 @property (nonatomic, assign) int32_t localTeam;
-- (void)drawInContext:(CGContextRef)context bounds:(CGRect)bounds;
 @end
 
 @interface OSESPOverlayView : UIView
@@ -79,7 +81,7 @@ static const char *const OSExtraVehicleClasses[] = {"VehicleView", "VehicleBody"
 - (void)drawRect:(CGRect)rect {
     CGContextRef context = UIGraphicsGetCurrentContext();
     if (!context) return;
-    [self.engine drawInContext:context bounds:self.bounds];
+    OSESPDrawFrame(self.engine, context, self.bounds);
 }
 
 - (BOOL)pointInside:(CGPoint)point withEvent:(UIEvent *)event {
@@ -339,9 +341,11 @@ static BOOL OSReadBool(void *object, long offset) {
     self.localTeam = localTeam;
 }
 
+@end
+
 #pragma mark - Dibujo
 
-- (void)drawInContext:(CGContextRef)context bounds:(CGRect)bounds {
+static void OSESPDrawFrame(OSESP *self, CGContextRef context, CGRect bounds) {
     if (!self.drawing || self.hidden) return;
 
     OSSettings *settings = [OSSettings shared];
@@ -570,4 +574,3 @@ static BOOL OSReadBool(void *object, long offset) {
     }
 }
 
-@end
